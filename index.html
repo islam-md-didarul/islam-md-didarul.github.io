@@ -1,2714 +1,372 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Md. Didarul Islam" name="author"/>
-<meta content="Academic research portfolio of Md. Didarul Islam, focused on computational fluid dynamics, biofluids, turbomachinery, PIV validation, and data-driven reduced-order modeling." name="description"/>
-<meta content="#0b2545" name="theme-color"/>
-<link href="https://islam-md-didarul.github.io/" rel="canonical"/>
-<meta content="profile" property="og:type"/>
-<meta content="Md. Didarul Islam | CFD, Biofluids and Turbomachinery Researcher" property="og:title"/>
-<meta content="Research portfolio in CFD, biofluids, turbomachinery, PIV validation, and reduced-order modeling." property="og:description"/>
-<meta content="https://islam-md-didarul.github.io/" property="og:url"/>
-<meta content="https://islam-md-didarul.github.io/assets/profile.png" property="og:image"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Md. Didarul Islam">
+<meta name="description" content="Academic homepage of Md. Didarul Islam, Ph.D. student and doctoral researcher in computational fluid dynamics, biofluids, turbomachinery, PIV validation, and data-driven reduced-order modeling at Gyeongsang National University.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://islam-md-didarul.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Md. Didarul Islam | CFD, Biofluids and Turbomachinery Researcher">
+<meta property="og:description" content="Research portfolio in CFD, biofluids, turbomachinery, PIV validation, and reduced-order modeling.">
+<meta property="og:url" content="https://islam-md-didarul.github.io/">
+<meta property="og:image" content="https://islam-md-didarul.github.io/assets/profile.png">
 <title>Md. Didarul Islam | CFD, Biofluids and Turbomachinery Researcher</title>
-<script>document.documentElement.classList.add('js');</script>
 <style>
-    :root {
-      --navy: #0b2545;
-      --blue: #1769aa;
-      --blue-dark: #0f4f85;
-      --text: #202124;
-      --muted: #667085;
-      --border: #e4e7ec;
-      --page-bg: #f7f6f2; /* Main off-white page background */
-      --network-line: rgba(56, 118, 168, 0.16);
-      --network-line-strong: rgba(56, 118, 168, 0.26);
-      --network-dot: rgba(32, 84, 128, 0.58);
-      --network-glow: rgba(120, 186, 232, 0.22);
-      --section-line-1: rgba(48, 111, 160, 0.16);
-      --section-line-2: rgba(30, 92, 145, 0.52);
-      --section-line-3: rgba(133, 194, 232, 0.26);
-      --surface: #f8fafc;
-      --surface-blue: #f2f7fc;
-      --white: #ffffff;
-      --shadow: 0 12px 32px rgba(15, 35, 60, 0.08);
-      --radius: 12px;
-      --page-width: 1040px;
-      --nav-height: 66px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      background: var(--page-bg);
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--nav-height) + 18px);
-    }
-
-    body {
-      position: relative;
-      margin: 0;
-      overflow-x: hidden;
-      color: var(--text);
-      background: var(--page-bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Research-specific CFD–Koopman background. */
-    .background-network-svg {
-      position: fixed;
-      inset: -3px;
-      z-index: 0;
-      width: calc(100% + 6px);
-      height: calc(100% + 6px);
-      pointer-events: none;
-      overflow: hidden;
-      opacity: var(--flow-bg-opacity, 0.58);
-      filter: blur(1.65px) saturate(0.88);
-      transform: translate3d(0, var(--flow-bg-shift, 0px), 0) scale(1.01);
-      transition: opacity 0.45s ease;
-      will-change: transform, opacity;
-    }
-
-    .flow-streamline {
-      fill: none;
-      stroke: rgba(43, 101, 150, 0.22);
-      stroke-width: 1.6;
-      stroke-linecap: round;
-    }
-
-    .flow-streamline.secondary {
-      stroke: rgba(64, 126, 172, 0.14);
-      stroke-width: 1.15;
-    }
-
-    .flow-streamline.accent {
-      stroke: rgba(0, 161, 184, 0.44);
-      stroke-width: 2.15;
-      stroke-dasharray: 13 15;
-      animation: flow-dash 5.8s linear infinite;
-      filter: drop-shadow(0 0 6px rgba(0, 161, 184, 0.14));
-    }
-
-    .flow-particle {
-      fill: rgba(18, 113, 172, 0.76);
-      filter: drop-shadow(0 0 6px rgba(38, 126, 182, 0.26));
-    }
-
-    .flow-particle.cyan {
-      fill: rgba(0, 172, 190, 0.82);
-      filter: drop-shadow(0 0 7px rgba(0, 172, 190, 0.28));
-    }
-
-    .koopman-link {
-      fill: none;
-      stroke: rgba(39, 91, 141, 0.30);
-      stroke-width: 1.35;
-      stroke-dasharray: 4 7;
-      animation: koopman-link-flow 8.5s linear infinite;
-    }
-
-    .koopman-node {
-      fill: rgba(31, 79, 129, 0.72);
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: koopman-node-pulse 3.2s ease-in-out infinite alternate;
-    }
-
-    .koopman-node.cyan {
-      fill: rgba(0, 166, 184, 0.78);
-    }
-
-    .koopman-node.white {
-      fill: rgba(255, 255, 255, 0.95);
-      stroke: rgba(31, 79, 129, 0.66);
-      stroke-width: 1.15;
-    }
-
-    .koopman-halo {
-      fill: rgba(82, 153, 205, 0.14);
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: koopman-halo-pulse 4.5s ease-in-out infinite alternate;
-    }
-
-    .rim-ring {
-      fill: none;
-      stroke: rgba(30, 93, 146, 0.18);
-      stroke-width: 1.45;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: rim-ring-rotate 24s linear infinite;
-    }
-
-    .rim-ring .rim-blade {
-      stroke: rgba(0, 151, 176, 0.35);
-      stroke-width: 2;
-      stroke-linecap: round;
-    }
-
-    .breathing-wave {
-      fill: none;
-      stroke: rgba(37, 104, 154, 0.21);
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-dasharray: 8 10;
-      animation: breathing-wave-flow 9s linear infinite;
-    }
-
-    .breathing-pulse {
-      fill: rgba(0, 158, 180, 0.12);
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: breathing-pulse 5.4s ease-in-out infinite;
-    }
-
-    .flow-cluster-left {
-      transform-origin: 22% 46%;
-      animation: flow-cluster-left 15s ease-in-out infinite alternate;
-    }
-
-    .flow-cluster-center {
-      transform-origin: 52% 52%;
-      animation: flow-cluster-center 13s ease-in-out infinite alternate;
-    }
-
-    .flow-cluster-right {
-      transform-origin: 82% 44%;
-      animation: flow-cluster-right 17s ease-in-out infinite alternate;
-    }
-
-    @keyframes flow-dash {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: -112; }
-    }
-
-    @keyframes koopman-link-flow {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: -88; }
-    }
-
-    @keyframes koopman-node-pulse {
-      from { opacity: 0.58; transform: scale(0.88); }
-      to { opacity: 1; transform: scale(1.16); }
-    }
-
-    @keyframes koopman-halo-pulse {
-      from { opacity: 0.08; transform: scale(0.82); }
-      to { opacity: 0.26; transform: scale(1.2); }
-    }
-
-    @keyframes rim-ring-rotate {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes breathing-wave-flow {
-      to { stroke-dashoffset: -144; }
-    }
-
-    @keyframes breathing-pulse {
-      0%, 100% { opacity: 0.08; transform: scale(0.84); }
-      50% { opacity: 0.22; transform: scale(1.18); }
-    }
-
-    @keyframes flow-cluster-left {
-      from { transform: translate3d(-16px, 7px, 0); }
-      to { transform: translate3d(20px, -13px, 0); }
-    }
-
-    @keyframes flow-cluster-center {
-      from { transform: translate3d(-8px, 11px, 0); }
-      to { transform: translate3d(12px, -10px, 0); }
-    }
-
-    @keyframes flow-cluster-right {
-      from { transform: translate3d(16px, -8px, 0); }
-      to { transform: translate3d(-22px, 14px, 0); }
-    }
-
-    .site-nav,
-    main,
-    footer,
-    .skip-link {
-      position: relative;
-      z-index: 1;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: var(--blue);
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: var(--blue-dark);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 3px solid #69a7dd;
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    h1,
-    h2,
-    h3,
-    p,
-    ul {
-      margin-top: 0;
-    }
-
-    h1,
-    h2,
-    h3 {
-      color: var(--navy);
-      line-height: 1.25;
-    }
-
-    h1 {
-      margin-bottom: 8px;
-      font-size: clamp(2.1rem, 5vw, 3.25rem);
-      letter-spacing: -0.035em;
-    }
-
-    h2 {
-      margin-bottom: 12px;
-      font-size: clamp(1.55rem, 2.8vw, 2rem);
-      letter-spacing: -0.02em;
-    }
-
-    h3 {
-      margin-bottom: 8px;
-      font-size: 1.08rem;
-    }
-
-    p,
-    li {
-      text-align: left;
-      hyphens: none;
-      overflow-wrap: anywhere;
-    }
-
-    .page-shell {
-      width: min(calc(100% - 40px), var(--page-width));
-      margin: 0 auto;
-    }
-
-    .skip-link {
-      position: fixed;
-      left: 12px;
-      top: -60px;
-      z-index: 2000;
-      padding: 10px 14px;
-      color: var(--white);
-      background: var(--navy);
-      border-radius: 8px;
-      transition: top 0.2s ease;
-    }
-
-    .skip-link:focus {
-      top: 12px;
-    }
-
-    /* Navigation */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      min-height: var(--nav-height);
-      background: rgba(247, 246, 242, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .nav-inner {
-      min-height: var(--nav-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-
-    .site-mark {
-      color: var(--navy);
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .site-mark:hover {
-      color: var(--navy);
-      text-decoration: none;
-    }
-
-    .nav-toggle {
-      display: none;
-      min-width: 44px;
-      min-height: 42px;
-      padding: 8px 11px;
-      color: var(--navy);
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links li {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .nav-links li:not(:last-child)::after {
-      content: "";
-      width: 2px;
-      height: 25px;
-      margin: 0 3px;
-      border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        rgba(23, 105, 170, 0.08),
-        rgba(23, 105, 170, 0.5),
-        rgba(23, 105, 170, 0.08)
-      );
-      box-shadow: 0 0 8px rgba(23, 105, 170, 0.14);
-      transform-origin: center;
-      animation: nav-separator-pulse 3.2s ease-in-out infinite;
-    }
-
-    .nav-links li:nth-child(even)::after {
-      animation-delay: -1.6s;
-    }
-
-    .nav-link {
-      position: relative;
-      display: inline-block;
-      padding: 10px 12px 11px;
-      color: #3f4650;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 680;
-      white-space: nowrap;
-      transition:
-        color 0.22s ease,
-        background-color 0.22s ease,
-        transform 0.22s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link.active,
-    .nav-link[aria-current="location"] {
-      color: var(--blue);
-      background: var(--surface-blue);
-      text-decoration: none;
-    }
-
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      right: 4px;
-      bottom: 3px;
-      left: 4px;
-      height: 4px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--blue-dark), #4d9bd5, var(--blue-dark));
-      background-size: 220% 100%;
-      box-shadow:
-        0 2px 7px rgba(23, 105, 170, 0.28),
-        0 0 10px rgba(77, 155, 213, 0.18);
-      opacity: 0;
-      transform: scaleX(0.35);
-      transform-origin: center;
-      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after,
-    .nav-link[aria-current="location"]::after {
-      opacity: 1;
-      transform: scaleX(1);
-      animation: nav-underline-flow 2.4s linear infinite;
-    }
-
-    .nav-link:hover {
-      transform: translateY(-1px);
-    }
-
-    @keyframes nav-separator-pulse {
-      0%, 100% {
-        opacity: 0.42;
-        transform: scaleY(0.76);
-      }
-      50% {
-        opacity: 1;
-        transform: scaleY(1.08);
-      }
-    }
-
-    @keyframes nav-underline-flow {
-      from { background-position: 0% 50%; }
-      to { background-position: 220% 50%; }
-    }
-
-    /* Shared sections */
-    main section {
-      position: relative;
-      scroll-margin-top: calc(var(--nav-height) + 18px);
-      padding: 58px 0;
-      border-top: 0;
-    }
-
-    main section::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg,
-        transparent 0%,
-        var(--section-line-1) 6%,
-        var(--section-line-2) 26%,
-        var(--section-line-3) 50%,
-        var(--section-line-2) 74%,
-        var(--section-line-1) 94%,
-        transparent 100%);
-      background-size: 220% 100%;
-      animation: section-separator-flow 7.5s linear infinite;
-      box-shadow: 0 0 12px rgba(65, 138, 189, 0.14);
-      opacity: 0.95;
-    }
-
-    main section:first-child::before {
-      display: none;
-    }
-
-    .section-heading {
-      max-width: none;
-      margin-bottom: 28px;
-    }
-
-    .section-heading > p:not(.eyebrow) {
-      max-width: 96ch;
-    }
-
-    .section-heading p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .eyebrow {
-      margin-bottom: 8px;
-      color: var(--blue);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 27px;
-      padding: 3px 9px;
-      color: #495160;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 650;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 58px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 360px;
-      align-items: center;
-      gap: clamp(34px, 5vw, 56px);
-    }
-
-    .hero-role {
-      margin-bottom: 20px;
-      color: var(--blue);
-      font-size: clamp(1.02rem, 2vw, 1.22rem);
-      font-weight: 720;
-    }
-
-    .hero-copy {
-      max-width: 68ch;
-      margin-bottom: 24px;
-      font-size: 1.04rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 9px 15px;
-      border: 1px solid var(--navy);
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-weight: 750;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-    }
-
-    .button-primary {
-      color: var(--white);
-      background: var(--navy);
-    }
-
-    .button-primary:hover {
-      color: var(--white);
-      background: #071d36;
-      text-decoration: none;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(11, 37, 69, 0.15);
-    }
-
-    .button-secondary {
-      color: var(--navy);
-      background: var(--white);
-    }
-
-    .button-secondary:hover {
-      color: var(--navy);
-      background: var(--surface);
-      text-decoration: none;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .profile-frame {
-      position: relative;
-      width: 100%;
-      max-width: 360px;
-      margin-left: auto;
-    }
-
-    .profile-crop {
-      position: relative;
-      height: 410px;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .profile-frame::before {
-      content: "";
-      position: absolute;
-      inset: 18px -16px -16px 18px;
-      z-index: -1;
-      background: var(--surface-blue);
-      border: 1px solid #dbe9f5;
-      border-radius: 16px;
-    }
-
-    .profile-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 34%;
-      transform: scale(1.18);
-      transform-origin: 50% 35%;
-    }
-
-    /* Research */
-    .research-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .research-card,
-    .project-card,
-    .info-card {
-      padding: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    .research-card {
-      min-height: 240px;
-    }
-
-    .card-number {
-      display: inline-grid;
-      width: 38px;
-      height: 38px;
-      margin-bottom: 20px;
-      place-items: center;
-      color: var(--blue);
-      background: var(--white);
-      border: 1px solid #d6e4f0;
-      border-radius: 10px;
-      font-weight: 800;
-    }
-
-    .research-card p,
-    .project-card p,
-    .info-card p {
-      margin-bottom: 0;
-      color: #4f5866;
-    }
-
-    /* Publications */
-    .publication-list {
-      display: grid;
-      gap: 18px;
-    }
-
-    .publication-card {
-      display: grid;
-      grid-template-columns: 132px minmax(0, 1fr);
-      gap: 22px;
-      padding: 22px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-    }
-
-    .publication-card:hover {
-      border-color: #cbd9e6;
-      box-shadow: 0 10px 26px rgba(24, 49, 78, 0.07);
-      transform: translateY(-1px);
-    }
-
-    .publication-visual {
-      display: grid;
-      min-height: 118px;
-      padding: 14px;
-      place-items: center;
-      color: var(--navy);
-      background:
-        linear-gradient(145deg, rgba(23, 105, 170, 0.12), rgba(11, 37, 69, 0.03)),
-        var(--surface-blue);
-      border: 1px solid #d7e6f2;
-      border-radius: 10px;
-      text-align: center;
-    }
-
-    .publication-topic {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--navy);
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .publication-visual .muted {
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
-
-    .publication-title {
-      display: inline-block;
-      margin-bottom: 7px;
-      color: var(--navy);
-      font-size: 1.02rem;
-      font-weight: 760;
-      line-height: 1.42;
-    }
-
-    .publication-title:hover {
-      color: var(--blue);
-    }
-
-    .publication-authors,
-    .publication-meta,
-    .publication-note {
-      margin-bottom: 5px;
-      font-size: 0.91rem;
-    }
-
-    .publication-meta {
-      color: var(--muted);
-    }
-
-    .publication-note {
-      margin-top: 10px;
-      margin-bottom: 0;
-      color: #4f5866;
-    }
-
-    .inline-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-      font-weight: 680;
-    }
-
-    details.archive {
-      position: relative;
-      margin-top: 26px;
-      border-top: 0;
-    }
-
-    details.archive::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg,
-        transparent 0%,
-        var(--section-line-1) 8%,
-        var(--section-line-2) 30%,
-        var(--section-line-3) 50%,
-        var(--section-line-2) 70%,
-        var(--section-line-1) 92%,
-        transparent 100%);
-      background-size: 220% 100%;
-      animation: section-separator-flow 6.6s linear infinite;
-      box-shadow: 0 0 10px rgba(65, 138, 189, 0.12);
-      opacity: 0.92;
-    }
-
-    details.archive summary {
-      padding: 18px 0;
-      color: var(--navy);
-      font-weight: 780;
-      cursor: pointer;
-      list-style-position: outside;
-    }
-
-    .all-publications {
-      display: grid;
-      gap: 16px;
-      padding-bottom: 4px;
-    }
-
-    .year-group {
-      display: grid;
-      grid-template-columns: 72px minmax(0, 1fr);
-      gap: 18px;
-    }
-
-    .year-label {
-      color: var(--blue);
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .year-publications {
-      display: grid;
-      gap: 13px;
-    }
-
-    .compact-publication {
-      padding-bottom: 13px;
-      border-bottom: 1px solid #edf0f3;
-    }
-
-    .compact-publication:last-child {
-      border-bottom: 0;
-    }
-
-    .compact-publication strong {
-      color: var(--navy);
-    }
-
-    .compact-publication p {
-      margin: 3px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Projects */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .project-card {
-      position: relative;
-      padding-top: 24px;
-    }
-
-    .project-card .tag {
-      margin-bottom: 14px;
-    }
-
-    .project-meta {
-      margin: 10px 0 12px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* News */
-    .updates-list {
-      display: grid;
-      gap: 8px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .updates-list li {
-      display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
-      gap: 14px;
-      align-items: start;
-      margin: 0;
-      line-height: 1.48;
-    }
-
-    .update-date {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 680;
-      white-space: nowrap;
-    }
-
-    .news-columns {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.45fr);
-      gap: 30px;
-      align-items: start;
-      width: 100%;
-    }
-
-    .presentation-card {
-      align-self: start;
-      padding: 20px 20px 16px;
-    }
-
-    .presentation-card h3 {
-      margin-bottom: 14px;
-    }
-
-    .presentation-list {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .presentation-list li {
-      margin-bottom: 14px;
-      line-height: 1.42;
-    }
-
-    .presentation-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .presentation-list .muted {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 0.9rem;
-    }
-
-    .presentation-showcase {
-      position: relative;
-      margin-top: 38px;
-      padding-top: 34px;
-      border-top: 0;
-    }
-
-    .presentation-showcase::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg,
-        transparent 0%,
-        var(--section-line-1) 8%,
-        var(--section-line-2) 30%,
-        var(--section-line-3) 50%,
-        var(--section-line-2) 70%,
-        var(--section-line-1) 92%,
-        transparent 100%);
-      background-size: 220% 100%;
-      animation: section-separator-flow 6.8s linear infinite;
-      box-shadow: 0 0 10px rgba(65, 138, 189, 0.12);
-      opacity: 0.92;
-    }
-
-    .presentation-showcase-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 20px;
-    }
-
-    .presentation-showcase-head h2,
-    .presentation-showcase-head h3 {
-      margin-bottom: 4px;
-      font-size: clamp(1.3rem, 2.3vw, 1.65rem);
-    }
-
-    .presentation-showcase-head p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .presentation-filters {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .presentation-filter {
-      min-height: 34px;
-      padding: 6px 11px;
-      color: #4d5664;
-      background: transparent;
-      border: 0;
-      border-radius: 7px;
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 730;
-      cursor: pointer;
-      transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .presentation-filter:hover,
-    .presentation-filter.active {
-      color: var(--navy);
-      background: var(--white);
-      box-shadow: 0 3px 10px rgba(15, 35, 60, 0.08);
-    }
-
-    .presentation-groups {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-
-    .presentation-groups.is-filtered {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .presentation-group {
-      overflow: hidden;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 8px 24px rgba(15, 35, 60, 0.04);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .presentation-group:hover {
-      transform: translateY(-2px);
-      border-color: #cbd9e6;
-      box-shadow: 0 14px 30px rgba(15, 35, 60, 0.08);
-    }
-
-    .presentation-group.is-hidden {
-      display: none;
-    }
-
-    .presentation-group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 20px;
-      background: var(--surface-blue);
-      border-bottom: 1px solid #dce8f2;
-    }
-
-    .presentation-group-header h4 {
-      margin: 0;
-      color: var(--navy);
-      font-size: 1.02rem;
-    }
-
-    .presentation-count {
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .presentation-timeline {
-      list-style: none;
-      margin: 0;
-      padding: 4px 20px 8px;
-    }
-
-    .presentation-entry {
-      display: grid;
-      grid-template-columns: 54px minmax(0, 1fr);
-      gap: 14px;
-      padding: 15px 0;
-      border-bottom: 1px solid #edf0f3;
-      transition: transform 0.18s ease, background-color 0.18s ease;
-    }
-
-    .presentation-entry:last-child {
-      border-bottom: 0;
-    }
-
-    .presentation-entry:hover {
-      transform: translateX(3px);
-    }
-
-    .presentation-year {
-      color: var(--blue);
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
-
-    .presentation-entry strong {
-      display: block;
-      color: var(--navy);
-      line-height: 1.4;
-    }
-
-    .presentation-meta {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.5;
-    }
-
-    .presentation-type {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 7px;
-      padding: 2px 7px;
-      color: var(--blue-dark);
-      background: #edf6fd;
-      border: 1px solid #d2e8f8;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 760;
-      letter-spacing: 0.02em;
-    }
-
-    .presentation-title-link {
-      color: inherit;
-      text-decoration: none;
-      text-underline-offset: 3px;
-    }
-
-    .presentation-title-link:hover {
-      color: var(--blue);
-      text-decoration: underline;
-    }
-
-    .presentation-meta a {
-      color: inherit;
-      font-weight: 650;
-      text-decoration: underline;
-      text-decoration-color: rgba(23, 105, 170, 0.32);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-    }
-
-    .presentation-meta a:hover {
-      color: var(--blue-dark);
-      text-decoration-color: currentColor;
-    }
-
-    .presentation-entry-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      margin-top: 7px;
-    }
-
-    .conference-site-button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 2px 8px;
-      color: #174f7d;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid #bfd7e9;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      line-height: 1.25;
-      text-decoration: none;
-      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .conference-site-button:hover {
-      color: #071d36;
-      background: #ffffff;
-      border-color: #8fbddd;
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-
-
-    /* Standalone milestones and conference sections */
-    .milestones-wrap {
-      width: 100%;
-      max-width: 920px;
-    }
-
-    .standalone-presentation-showcase {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: 0;
-    }
-
-    .standalone-presentation-showcase::before {
-      display: none;
-    }
-
-    #conferences .presentation-showcase-head {
-      margin-bottom: 24px;
-      padding: 16px 18px;
-      background: rgba(247, 246, 242, 0.88);
-      border: 1px solid rgba(205, 214, 223, 0.82);
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(15, 35, 60, 0.06);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    #conferences .presentation-showcase-head .eyebrow {
-      color: #315f88;
-      font-weight: 850;
-      letter-spacing: 0.12em;
-    }
-
-    #conferences .presentation-showcase-head h2 {
-      color: #071d36;
-      font-weight: 820;
-      letter-spacing: -0.025em;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
-
-    #conferences .presentation-showcase-head p:not(.eyebrow) {
-      color: #465466;
-      font-size: 0.98rem;
-      font-weight: 520;
-      line-height: 1.6;
-    }
-
-    #conferences .presentation-filters {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: #cbd5df;
-      box-shadow: 0 5px 16px rgba(15, 35, 60, 0.07);
-    }
-
-    #conferences .presentation-filter {
-      color: #344054;
-      font-weight: 780;
-    }
-
-    #conferences .presentation-filter:hover,
-    #conferences .presentation-filter.active {
-      color: #071d36;
-      background: #ffffff;
-      box-shadow: 0 3px 10px rgba(15, 35, 60, 0.10);
-    }
-
-    #conferences .presentation-group {
-      background: rgba(255, 255, 255, 0.96);
-      border-color: #cfd8e3;
-      box-shadow: 0 12px 30px rgba(15, 35, 60, 0.08);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    #conferences .presentation-group-header {
-      background: #edf4fa;
-      border-bottom-color: #cbdbe8;
-    }
-
-    #conferences .presentation-group-header h4 {
-      color: #0a2747;
-      font-weight: 820;
-      letter-spacing: -0.01em;
-    }
-
-    #conferences .presentation-count {
-      color: #526071;
-      font-weight: 760;
-    }
-
-    #conferences .presentation-year {
-      color: #0f67b1;
-      font-weight: 850;
-    }
-
-    #conferences .presentation-entry strong {
-      color: #102a43;
-      font-weight: 790;
-      line-height: 1.42;
-    }
-
-    #conferences .presentation-meta {
-      color: #596779;
-      font-size: 0.87rem;
-      font-weight: 500;
-    }
-
-    #conferences .presentation-type {
-      color: #0c568f;
-      background: #eaf5fc;
-      border-color: #bdddf1;
-      font-weight: 800;
-    }
-
-    /* Background */
-    .background-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .timeline-list,
-    .simple-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .timeline-list li {
-      padding: 0 0 15px;
-      margin-bottom: 15px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .timeline-list li:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .timeline-title {
-      display: block;
-      color: var(--navy);
-      font-weight: 750;
-    }
-
-    .timeline-meta {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 20px;
-      margin-top: 4px;
-    }
-
-    .skill-item strong {
-      display: block;
-      margin-bottom: 2px;
-      color: var(--navy);
-    }
-
-    .skill-item span {
-      color: var(--muted);
-      font-size: 0.91rem;
-    }
-
-    .honors-list {
-      display: grid;
-      gap: 10px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .honors-list li {
-      display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .honors-list time {
-      color: var(--blue);
-      font-weight: 780;
-    }
-
-    /* Contact */
-    .contact-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 248px;
-      gap: 34px;
-      padding: 34px 24px 34px 38px;
-      color: var(--white);
-      background: var(--navy);
-      border-radius: 16px;
-      box-shadow: 0 18px 44px rgba(11, 37, 69, 0.16);
-    }
-
-    .contact-panel h2,
-    .contact-panel h3 {
-      color: var(--white);
-    }
-
-    .contact-panel p {
-      color: #d9e4ef;
-    }
-
-    .contact-panel a {
-      color: #9fd2ff;
-    }
-
-    .contact-links {
-      display: grid;
-      align-content: start;
-      justify-items: start;
-      justify-self: end;
-      width: 100%;
-      max-width: 230px;
-      gap: 8px;
-      padding-left: 28px;
-      border-left: 1px solid rgba(217, 228, 239, 0.28);
-    }
-
-    /* Footer */
-    footer {
-      padding: 28px 0 40px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 1px solid var(--border);
-      padding-top: 22px;
-    }
-
-    /* Subtle motion and interaction */
-    .scroll-progress {
-      position: fixed;
-      top: var(--nav-height);
-      left: 0;
-      z-index: 1001;
-      width: 100%;
-      height: 5px;
-      pointer-events: none;
-      transform: scaleX(0);
-      transform-origin: left center;
-      background: linear-gradient(90deg, var(--blue), #62a8df);
-      box-shadow:
-        0 2px 8px rgba(23, 105, 170, 0.28),
-        0 0 14px rgba(98, 168, 223, 0.22);
-    }
-
-    .site-nav {
-      transition: box-shadow 0.22s ease, background-color 0.22s ease;
-    }
-
-    .site-nav.is-scrolled {
-      background: rgba(247, 246, 242, 0.985);
-      box-shadow: 0 8px 24px rgba(15, 35, 60, 0.08);
-    }
-
-    .profile-frame,
-    .profile-photo {
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .profile-frame:hover {
-      transform: translateY(-4px);
-    }
-
-    .profile-frame:hover .profile-photo {
-      transform: scale(1.205);
-    }
-
-    .research-card,
-    .project-card,
-    .info-card {
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .research-card:hover,
-    .project-card:hover,
-    .info-card:hover {
-      transform: translateY(-3px);
-      border-color: #cbd9e6;
-      box-shadow: 0 13px 28px rgba(15, 35, 60, 0.075);
-    }
-
-    .updates-list li {
-      transition: transform 0.18s ease;
-    }
-
-    .updates-list li:hover {
-      transform: translateX(3px);
-    }
-
-    .js [data-reveal] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition:
-        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-    }
-
-    .js [data-reveal].is-visible {
-      opacity: 1;
-      transform: none;
-    }
-
-        /* Responsive */
-    @media (max-width: 900px) {
-      .nav-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .nav-inner {
-        position: relative;
-      }
-
-      .nav-links {
-        position: absolute;
-        top: calc(100% + 1px);
-        right: 0;
-        left: 0;
-        display: none;
-        padding: 10px;
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-top: 0;
-        border-radius: 0 0 12px 12px;
-        box-shadow: var(--shadow);
-      }
-
-      .nav-links.open {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .nav-links li {
-        display: block;
-      }
-
-      .nav-links li::after {
-        display: none !important;
-      }
-
-      .nav-link {
-        width: 100%;
-      }
-
-      .nav-link::after,
-      .nav-link.active::after,
-      .nav-link[aria-current="location"]::after {
-        display: none;
-      }
-
-      .hero-grid,
-      .contact-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-frame {
-        width: min(100%, 360px);
-        margin: 0 auto;
-      }
-
-      .profile-crop {
-        height: 410px;
-      }
-
-      .contact-links {
-        justify-self: stretch;
-        width: 100%;
-        padding-top: 24px;
-        padding-left: 0;
-        border-top: 1px solid rgba(217, 228, 239, 0.28);
-        border-left: 0;
-      }
-
-      .research-grid,
-      .news-columns {
-        grid-template-columns: 1fr;
-      }
-
-      .research-card {
-        min-height: auto;
-      }
-
-      .presentation-card {
-        max-width: 620px;
-      }
-
-      .presentation-showcase-head {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      #conferences .presentation-showcase-head {
-        padding: 14px;
-      }
-
-      .presentation-groups {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .page-shell {
-        width: min(calc(100% - 28px), var(--page-width));
-      }
-
-      .hero {
-        padding-top: 42px;
-      }
-
-      main section {
-        padding: 44px 0;
-      }
-
-      .publication-card {
-        grid-template-columns: 1fr;
-      }
-
-      .publication-visual {
-        min-height: 92px;
-      }
-
-      .project-grid,
-      .background-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .year-group {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      .updates-list li {
-        grid-template-columns: 74px minmax(0, 1fr);
-        gap: 10px;
-      }
-
-      .presentation-filters {
-        width: 100%;
-      }
-
-      .presentation-filter {
-        flex: 1 1 auto;
-      }
-
-      .presentation-entry {
-        grid-template-columns: 48px minmax(0, 1fr);
-        gap: 10px;
-      }
-
-      .footer-inner {
-        display: block;
-      }
-
-      .footer-inner span {
-        display: block;
-        margin-bottom: 4px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .nav-links.open {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-actions .button {
-        width: 100%;
-      }
-
-      .profile-crop {
-        height: 360px;
-      }
-
-      .contact-panel {
-        padding: 24px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .background-network-svg * {
-        animation: none !important;
-      }
-
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-
-      /* Keep only the decorative network visibly moving in restrictive previews. */
-      .background-network-svg .network-line {
-        animation-duration: 7s !important;
-        animation-iteration-count: infinite !important;
-      }
-
-      .background-network-svg .network-line.strong {
-        animation-duration: 5.5s !important;
-      }
-
-      .background-network-svg .network-node-svg {
-        animation-duration: 2.6s !important;
-        animation-iteration-count: infinite !important;
-      }
-
-      .background-network-svg .network-halo-svg {
-        animation-duration: 3.2s !important;
-        animation-iteration-count: infinite !important;
-      }
-
-      .background-network-svg .network-cluster-a {
-        animation-duration: 8s !important;
-        animation-iteration-count: infinite !important;
-      }
-
-      .background-network-svg .network-cluster-b {
-        animation-duration: 10s !important;
-        animation-iteration-count: infinite !important;
-      }
-
-      .background-network-svg .network-cluster-c {
-        animation-duration: 9s !important;
-        animation-iteration-count: infinite !important;
-      }
-
-      .background-network-svg .network-cluster-d {
-        animation-duration: 11s !important;
-        animation-iteration-count: infinite !important;
-      }
-    }
-  </style>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Md. Didarul Islam",
-    "url": "https://islam-md-didarul.github.io/",
-    "image": "https://islam-md-didarul.github.io/assets/profile.png",
-    "jobTitle": "Doctoral Researcher",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Gyeongsang National University"
-    },
-    "sameAs": [
-      "https://scholar.google.com/citations?hl=en&user=re2yAfAAAAAJ",
-      "https://github.com/islam-md-didarul",
-      "https://www.linkedin.com/in/islam-md-didarul",
-      "https://sites.google.com/view/islam-md-didarul"
-    ]
+  :root {
+    --text: #1a1a1a;
+    --muted: #666;
+    --link: #0b4f9c;
+    --rule: #ddd;
+    --bg: #fff;
   }
-  </script>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top nav */
+  nav { border-bottom: 1px solid var(--rule); padding: 12px 0; font-size: 15px; }
+  nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+  nav .name { font-weight: 700; color: var(--text); margin-right: auto; }
+
+  /* Header / about */
+  header { display: flex; gap: 32px; align-items: flex-start; padding: 40px 0 8px; }
+  header .intro { flex: 1; min-width: 0; }
+  header img {
+    width: 170px; height: auto; flex-shrink: 0;
+    border: 1px solid var(--rule);
+  }
+  h1 { font-size: 30px; margin: 0 0 4px; line-height: 1.2; }
+  .role { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
+  .links { margin: 12px 0 0; font-size: 15px; }
+  .links a { white-space: nowrap; }
+  .links a:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 4px 0 9px; }
+
+  /* Sections */
+  section { padding: 28px 0 4px; }
+  h2 {
+    font-size: 21px; margin: 0 0 14px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  h3:first-of-type { margin-top: 6px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .muted { color: var(--muted); }
+  small, .meta { color: var(--muted); font-size: 14px; }
+
+  /* Dated list (milestones, honors) */
+  .dated { list-style: none; padding: 0; }
+  .dated li { display: grid; grid-template-columns: 82px 1fr; gap: 12px; }
+  .dated .d { color: var(--muted); white-space: nowrap; }
+
+  /* Publications */
+  .pubs { list-style: none; padding: 0; }
+  .pubs li { margin-bottom: 14px; padding-left: 22px; text-indent: -22px; }
+  .pubs .t { font-weight: 600; }
+  .year { font-size: 15px; font-weight: 700; color: var(--muted); margin: 18px 0 8px; letter-spacing: 0.02em; }
+  .year:first-child { margin-top: 0; }
+
+  /* Definition-style lists (education, experience, projects) */
+  .entries { list-style: none; padding: 0; }
+  .entries li { margin-bottom: 12px; }
+  .entries .t { font-weight: 600; display: block; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+
+  details summary { cursor: pointer; }
+  details summary:hover { text-decoration: underline; }
+
+  footer {
+    border-top: 1px solid var(--rule); margin-top: 36px; padding: 16px 0 32px;
+    font-size: 14px; color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    header { flex-direction: column-reverse; gap: 20px; padding-top: 28px; }
+    header img { width: 140px; }
+    h1 { font-size: 26px; }
+    .cols { grid-template-columns: 1fr; }
+    .dated li { grid-template-columns: 70px 1fr; gap: 8px; }
+    nav .name { width: 100%; }
+  }
+  @media print {
+    nav, .links { display: none; }
+    a { color: inherit; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Md. Didarul Islam",
+  "url": "https://islam-md-didarul.github.io/",
+  "image": "https://islam-md-didarul.github.io/assets/profile.png",
+  "email": "mailto:didarul@gnu.ac.kr",
+  "jobTitle": "Doctoral Researcher",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Gyeongsang National University" },
+  "sameAs": [
+    "https://scholar.google.com/citations?hl=en&user=re2yAfAAAAAJ",
+    "https://github.com/islam-md-didarul",
+    "https://www.linkedin.com/in/islam-md-didarul",
+    "https://sites.google.com/view/islam-md-didarul"
+  ]
+}
+</script>
 </head>
 <body>
-<svg aria-hidden="true" class="background-network-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <path id="streamline-a" d="M-120 305 C100 190, 260 230, 420 330 S760 500, 980 370 S1260 230, 1560 350"/>
-    <path id="streamline-b" d="M-120 410 C120 300, 300 350, 500 440 S820 600, 1040 485 S1300 350, 1560 455"/>
-    <path id="streamline-c" d="M-120 515 C80 430, 280 470, 470 565 S790 705, 1030 590 S1310 460, 1560 565"/>
-    <path id="latent-path" d="M505 480 L615 410 L735 462 L760 585 L646 648 L535 570 Z"/>
-  </defs>
 
-  <g class="flow-cluster-left">
-    <path class="flow-streamline" d="M-140 300 C110 170, 280 220, 450 330 S760 500, 980 370 S1280 220, 1560 340"/>
-    <path class="flow-streamline secondary" d="M-140 360 C80 245, 270 280, 460 380 S800 545, 1010 425 S1290 300, 1560 410"/>
-    <path class="flow-streamline accent" d="M-140 420 C100 310, 300 350, 500 440 S820 600, 1040 485 S1300 350, 1560 455"/>
-    <path class="flow-streamline secondary" d="M-140 480 C100 390, 300 420, 490 515 S805 665, 1030 550 S1320 420, 1560 525"/>
-    <path class="flow-streamline" d="M-140 540 C80 455, 280 490, 470 585 S790 725, 1040 610 S1320 480, 1560 585"/>
-
-    <circle class="flow-particle" r="4.2"><animateMotion dur="10s" repeatCount="indefinite" rotate="auto"><mpath href="#streamline-a"/></animateMotion></circle>
-    <circle class="flow-particle cyan" r="4.6"><animateMotion dur="8.2s" begin="-2.7s" repeatCount="indefinite" rotate="auto"><mpath href="#streamline-b"/></animateMotion></circle>
-    <circle class="flow-particle" r="3.8"><animateMotion dur="11.5s" begin="-6.1s" repeatCount="indefinite" rotate="auto"><mpath href="#streamline-c"/></animateMotion></circle>
-    <circle class="flow-particle cyan" r="3.6"><animateMotion dur="13s" begin="-8.4s" repeatCount="indefinite" rotate="auto"><mpath href="#streamline-a"/></animateMotion></circle>
-  </g>
-
-  <g class="flow-cluster-center">
-    <path class="koopman-link" d="M505 480 L615 410 L735 462 L760 585 L646 648 L535 570 Z"/>
-    <path class="koopman-link" d="M505 480 L735 462 M615 410 L646 648 M535 570 L760 585"/>
-    <circle class="koopman-halo" cx="615" cy="410" r="30"/>
-    <circle class="koopman-halo" cx="646" cy="648" r="34"/>
-    <circle class="koopman-node" cx="505" cy="480" r="5.5"/>
-    <circle class="koopman-node cyan" cx="615" cy="410" r="6.2"/>
-    <circle class="koopman-node white" cx="735" cy="462" r="6.6"/>
-    <circle class="koopman-node" cx="760" cy="585" r="5.8"/>
-    <circle class="koopman-node white" cx="646" cy="648" r="6.5"/>
-    <circle class="koopman-node cyan" cx="535" cy="570" r="5.6"/>
-    <circle class="flow-particle cyan" r="4"><animateMotion dur="7.2s" repeatCount="indefinite" rotate="auto"><mpath href="#latent-path"/></animateMotion></circle>
-    <circle class="flow-particle" r="3.5"><animateMotion dur="9.3s" begin="-4.2s" repeatCount="indefinite" rotate="auto"><mpath href="#latent-path"/></animateMotion></circle>
-  </g>
-
-  <g class="flow-cluster-right">
-    <g transform="translate(1125 300)">
-      <g class="rim-ring">
-        <circle cx="0" cy="0" r="82"/>
-        <circle cx="0" cy="0" r="55"/>
-        <line class="rim-blade" x1="0" y1="-55" x2="18" y2="-80"/>
-        <line class="rim-blade" x1="39" y1="-39" x2="67" y2="-54"/>
-        <line class="rim-blade" x1="55" y1="0" x2="82" y2="10"/>
-        <line class="rim-blade" x1="39" y1="39" x2="54" y2="67"/>
-        <line class="rim-blade" x1="0" y1="55" x2="-16" y2="80"/>
-        <line class="rim-blade" x1="-39" y1="39" x2="-67" y2="54"/>
-        <line class="rim-blade" x1="-55" y1="0" x2="-82" y2="-10"/>
-        <line class="rim-blade" x1="-39" y1="-39" x2="-54" y2="-67"/>
-      </g>
-    </g>
-  </g>
-
-  <g opacity="0.86">
-    <path class="breathing-wave" d="M70 730 C145 730, 175 665, 240 665 C315 665, 330 785, 410 785 C490 785, 510 700, 585 700 C660 700, 680 755, 755 755"/>
-    <circle class="breathing-pulse" cx="240" cy="665" r="34"/>
-    <circle class="breathing-pulse" cx="585" cy="700" r="30" style="animation-delay:-2.1s"/>
-  </g>
-</svg>
-<div aria-hidden="true" class="scroll-progress"></div>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-nav">
-<nav aria-label="Primary navigation" class="page-shell nav-inner">
-<a class="site-mark" href="#home">Md. Didarul Islam</a>
-<button aria-controls="primary-menu" aria-expanded="false" class="nav-toggle" type="button">
-        Menu
-      </button>
-<ul class="nav-links" id="primary-menu">
-<li><a aria-current="location" class="nav-link active" href="#home">Home</a></li>
-<li><a class="nav-link" href="#updates">Updates</a></li>
-<li><a class="nav-link" href="#research">Research</a></li>
-<li><a class="nav-link" href="#publications">Publications</a></li><li><a class="nav-link" href="#conferences">Conferences</a></li>
-<li><a class="nav-link" href="#projects">Projects</a></li>
-<li><a class="nav-link" href="#background">Background</a></li>
-<li><a class="nav-link" href="#contact">Contact</a></li>
-</ul>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="name" href="#top">Md. Didarul Islam</a>
+    <a href="#news">News</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#conferences">Conferences</a>
+    <a href="#projects">Projects</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </div>
 </nav>
+
+<main class="wrap" id="top">
+
+<header>
+  <div class="intro">
+    <h1>Md. Didarul Islam</h1>
+    <p class="role">Ph.D. Student and Doctoral Researcher in CFD, Biofluids and Turbomachinery</p>
+    <p>
+      I develop computational, experimental and data-driven methods for biomedical and engineering flow systems.
+      My current work focuses on upper-airway medical twins, obstructive sleep apnea, pseudoaneurysm treatment,
+      ureteral-stent flow, and rim-driven pump and propeller systems at the
+      <a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" target="_blank" rel="noopener">Flow Information Lab</a>,
+      Department of Mechanical and Aerospace Engineering,
+      <a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">Gyeongsang National University</a>, South Korea.
+    </p>
+    <p class="links">
+      <a href="mailto:didarul@gnu.ac.kr">Email</a>
+      <a href="assets/CV_Md_Didarul_Islam.pdf">CV</a>
+      <a href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://github.com/islam-md-didarul" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/islam-md-didarul" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://sites.google.com/view/islam-md-didarul" target="_blank" rel="noopener">Google Site</a>
+      <a href="https://me.iubat.edu/md-didarul-islam/" target="_blank" rel="noopener">IUBAT</a>
+    </p>
+  </div>
+  <img src="assets/profile.png" alt="Portrait of Md. Didarul Islam" width="1122" height="1402" fetchpriority="high">
 </header>
-<main id="main-content">
-<section aria-labelledby="home-title" class="hero" id="home">
-<div class="page-shell hero-grid">
-<div data-reveal="">
-<p class="eyebrow">Academic Research Portfolio</p>
-<h1 id="home-title">Md. Didarul Islam</h1>
-<p class="hero-role">Ph.D. Student and Doctoral Researcher in CFD, Biofluids and Turbomachinery</p>
-<p class="hero-copy">
-            I develop computational, experimental and data-driven methods for biomedical and engineering flow systems.
-            My current work focuses on upper-airway medical twins, obstructive sleep apnea, pseudoaneurysm treatment,
-            ureteral-stent flow and rim-driven pump and propeller systems at the
-            <a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" rel="noopener" target="_blank">Flow Information Lab</a>,
-            <a href="https://www.gnu.ac.kr/eng/main.do" rel="noopener" target="_blank">Gyeongsang National University</a>.
-          </p>
-<div aria-label="Primary profile links" class="hero-actions">
-<a class="button button-primary" href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ">Google Scholar</a>
-<a class="button button-secondary" href="assets/CV_Md_Didarul_Islam.pdf">Download CV</a>
-<a class="button button-secondary" href="mailto:didarul@gnu.ac.kr">Email</a>
-</div>
-<div aria-label="Additional profile links" class="hero-links">
-<a href="https://github.com/islam-md-didarul" rel="noopener" target="_blank">GitHub</a>
-<a href="https://www.linkedin.com/in/islam-md-didarul" rel="noopener" target="_blank">LinkedIn</a>
-<a href="https://sites.google.com/view/islam-md-didarul" rel="noopener" target="_blank">Google Site</a>
-<a href="https://me.iubat.edu/md-didarul-islam/" rel="noopener" target="_blank">IUBAT profile</a>
-</div>
-</div>
-<div class="profile-frame" data-reveal="" style="--reveal-delay:100ms;">
-<div class="profile-crop">
-<img alt="Portrait of Md. Didarul Islam" class="profile-photo" fetchpriority="high" height="1402" src="assets/profile.png" width="1122"/>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="updates-title" id="updates">
-<div class="page-shell">
-<div class="section-heading" data-reveal="">
-<p class="eyebrow">Academic and Professional Milestones</p>
-<h2 id="updates-title">Recent Milestones</h2>
-<p>Selected academic and professional milestones are shown first; earlier milestones remain available in the archive.</p>
-</div>
-<div class="milestones-wrap">
 
-<ul class="updates-list">
-<li><span class="update-date">Jul 2026</span><span>Selected as a member of <a href="https://k-club.kird.re.kr/bbs/BBSMSTR_000000000792/view.do?nttId=B000000006713Bt8oA9" rel="noopener" target="_blank">Group 7 — K-ResearChain</a> in the KIRD Global R&amp;D Career Salon in Korea.</span></li>
-<li><span class="update-date">Jul 2026</span><span>Delivered the keynote lecture <a href="https://isromac2026.com/" rel="noopener" target="_blank">“CFD–PIV Analysis and Performance Optimization of Hubless Rim-Driven Systems”</a> at ISROMAC19, Waseda University, Japan.</span></li>
-
-
-<li><span class="update-date">Jun 2026</span><span>Published <a href="https://doi.org/10.1016/j.jtha.2026.02.033" rel="noopener" target="_blank">“Experimental Investigation of Ultrasound-Guided Thrombin Injection Outcomes in Complex Morphologies of Iatrogenic Femoral Artery Pseudoaneurysms”</a> in the <em>Journal of Thrombosis and Haemostasis</em>.</span></li>
-<li><span class="update-date">May 2026</span><span>Received the <a href="https://chem.gnu.ac.kr/board/view?bd_id=news01&amp;wr_id=602&amp;main=1" rel="noopener" target="_blank">Young Pioneer Researcher Award</a> from Gyeongsang National University.</span></li>
-<li><span class="update-date">Apr 2026</span><span>Received <a href="https://news.iubat.ac.bd/article.php?post_id=bb7ba8e893b885b645697215d64dd68a" rel="noopener" target="_blank">Miyan Publications Rewards 2026</a> from IUBAT, Bangladesh.</span></li>
-<li><span class="update-date">Feb 2026</span><span>Published <a href="https://doi.org/10.1063/5.0315426" rel="noopener" target="_blank">“Koopman theory-based reduced-order modeling for diagnosing obstructive sleep apnea using breathing power diagram”</a> in <em>Physics of Fluids</em>.</span></li>
-<li><span class="update-date">Sep 2025</span><span>Started the Ph.D. program in Mechanical and Aerospace Engineering at <a href="https://www.gnu.ac.kr/eng/main.do" rel="noopener" target="_blank">Gyeongsang National University</a> and continued as a Doctoral Researcher at the <a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" rel="noopener" target="_blank">Flow Information Lab</a>.</span></li>
-</ul>
-<details class="archive">
-<summary>View detailed milestones archive, 2020–2025</summary>
-<ul class="updates-list">
-<li><span class="update-date">Aug 2025</span><span>Completed the <strong>M.Sc. in Mechanical Engineering</strong> at <a href="https://www.gnu.ac.kr/eng/main.do" rel="noopener" target="_blank">Gyeongsang National University</a>, South Korea, with a CGPA of 4.21/4.50.</span></li>
-<li><span class="update-date">Aug 2025</span><span>Published <a href="https://doi.org/10.1038/s41598-025-04248-1" rel="noopener" target="_blank">“Experimental and CFD analysis of flow impediments and encrustation in ureteral stents using in vitro urinary tract model”</a> in <em>Scientific Reports</em>.</span></li>
-<li><span class="update-date">Aug 2025</span><span>Received the <strong>Best Presentation Award</strong> at the 5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems, South Korea.</span></li>
-<li><span class="update-date">Aug 2025</span><span>Presented “Back-Turn Method for Energy Optimization in Booster Pump Systems” at the 5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems, South Korea.</span></li>
-<li><span class="update-date">Apr 2025</span><span>Published <a href="https://doi.org/10.1002/ird.3119" rel="noopener" target="_blank">“Numerical Simulation of Solid–Liquid Two-Phase Flow Analysis of Submersible Drainage Pumps”</a> in <em>Irrigation and Drainage</em>.</span></li>
-<li><span class="update-date">Mar 2025</span><span>Received the <strong>Miyan Publications Rewards 2025</strong> from IUBAT, Bangladesh, in recognition of research publication achievements.</span></li>
-<li><span class="update-date">Jan 2025</span><span>Presented “Effects of Cavitation and Erosion on the Hydraulic Performances of Submersible Drainage Pumps” at the 4th Asian Workshop on Hydraulic Machinery, Japan.</span></li>
-<li><span class="update-date">Dec 2024</span><span>Published <a href="https://doi.org/10.1063/5.0243408" rel="noopener" target="_blank">“Optimized impeller hydraulic performance of submersible drainage pumps: An experimental study”</a> in <em>Physics of Fluids</em>.</span></li>
-<li><span class="update-date">Nov 2024</span><span>Presented “Flow Performance and Encrustation Analysis of Ureteral Stents Using an In Vitro Urinary System” at the Korean Society of Mechanical Engineers Winter Conference, South Korea.</span></li>
-<li><span class="update-date">Sep 2024</span><span>Published <a href="https://doi.org/10.1063/5.0223081" rel="noopener" target="_blank">“A new approach to evaluate obstructive sleep apnea according to body mass index using breathing diagram”</a> in <em>Physics of Fluids</em>.</span></li>
-<li><span class="update-date">Aug 2024</span><span>Presented “Percutaneous Thrombin Injection Outcomes in Femoral Artery Pseudoaneurysms Using Complex Pseudoaneurysm Models” at ICTAM 2024, South Korea.</span></li>
-<li><span class="update-date">Aug 2024</span><span>Presented “Analysis of Encrustation Formation in Four Types of Ureteral Stents Using an In Vitro Urinary Model” at ICTAM 2024, South Korea.</span></li>
-<li><span class="update-date">Mar 2024</span><span>Presented “Analysis of Encrustation Formation at a Double J Stent with a Controlled Flow Rate Using an In Vitro Bladder Model” at the Biomedical Engineering Society for Circulatory Disorders Summer Conference, South Korea.</span></li>
-<li><span class="update-date">Feb 2024</span><span>Received the <strong>Miyan Publications Rewards 2024</strong> from IUBAT, Bangladesh, in recognition of research publication achievements.</span></li>
-<li><span class="update-date">Nov 2023</span><span>Presented “A Study on Renovated Double J Stent for Urine Drainage Performance” at the Korean Society of Mechanical Engineers Annual Meeting, South Korea.</span></li>
-<li><span class="update-date">Sep 2023</span><span>Started the <strong>M.Sc. program in Mechanical Engineering</strong> at <a href="https://www.gnu.ac.kr/eng/main.do" rel="noopener" target="_blank">Gyeongsang National University</a> and joined the <a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" rel="noopener" target="_blank">Flow Information Lab</a> as a Graduate Research Assistant.</span></li>
-<li><span class="update-date">Jan 2022</span><span>Promoted to <strong>Senior Lecturer</strong> in the Department of Mechanical Engineering at IUBAT, Bangladesh.</span></li>
-<li><span class="update-date">Jan 2020</span><span>Joined IUBAT as a <strong>Lecturer</strong> in the Department of Mechanical Engineering.</span></li>
-</ul>
-</details>
-
-
-</div>
-</div></section>
-<section aria-labelledby="research-title" id="research">
-<div class="page-shell">
-<div class="section-heading" data-reveal="">
-<p class="eyebrow">Research Focus</p>
-<h2 id="research-title">Connecting flow physics, experiments, and data-driven models</h2>
-<p>
-            My research combines high-fidelity CFD, in-vitro validation, PIV-based flow measurement and reduced-order modeling
-            to make complex flow systems more interpretable and useful for engineering and clinical decisions.
-          </p>
-</div>
-<div class="research-grid">
-<article class="research-card" data-reveal="">
-<span aria-hidden="true" class="card-number">01</span>
-<h3>Biofluid Mechanics</h3>
-<p>
-              Upper-airway airflow, obstructive sleep apnea, pseudoaneurysm treatment, ureteral stents,
-              thrombosis modeling and patient-specific medical-twin workflows.
-            </p>
-</article>
-<article class="research-card" data-reveal="">
-<span aria-hidden="true" class="card-number">02</span>
-<h3>Turbomachinery and Propulsion</h3>
-<p>
-              Rim-driven pumps and propellers, drainage and booster pumps, duct and blade optimization,
-              cavitation, erosion, hydraulic performance and CFD–PIV validation.
-            </p>
-</article>
-<article class="research-card" data-reveal="">
-<span aria-hidden="true" class="card-number">03</span>
-<h3>Data-Driven Flow Modeling</h3>
-<p>
-              Koopman theory, dynamic mode decomposition, CNN-based autoencoders, and reduced-order models
-              for faster prediction, diagnosis, and engineering design exploration.
-            </p>
-</article>
-</div>
-</div>
+<section id="news">
+  <h2>News</h2>
+  <ul class="dated">
+    <li><span class="d">Sep 2026</span><span>New Korea–Switzerland collaborative project, <a href="#projects">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems</a>, to run from November 2026 to October 2029.</span></li>
+    <li><span class="d">Jul 2026</span><span>Keynote lecture on CFD–PIV analysis of hubless rim-driven systems at <a href="https://isromac2026.com/" target="_blank" rel="noopener">ISROMAC19</a>, Waseda University, Japan.</span></li>
+    <li><span class="d">Jul 2026</span><span>Selected for <a href="https://k-club.kird.re.kr/bbs/BBSMSTR_000000000792/view.do?nttId=B000000006713Bt8oA9" target="_blank" rel="noopener">Group 7 — K-ResearChain</a>, KIRD Global R&amp;D Career Salon, Korea.</span></li>
+    <li><span class="d">Jun 2026</span><span>Paper on ultrasound-guided thrombin injection in complex femoral pseudoaneurysms published in <a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener"><em>Journal of Thrombosis and Haemostasis</em></a>.</span></li>
+    <li><span class="d">May 2026</span><span><a href="https://chem.gnu.ac.kr/board/view?bd_id=news01&amp;wr_id=602&amp;main=1" target="_blank" rel="noopener">Young Pioneer Researcher Award</a>, Gyeongsang National University.</span></li>
+    <li><span class="d">Apr 2026</span><span><a href="https://news.iubat.ac.bd/article.php?post_id=bb7ba8e893b885b645697215d64dd68a" target="_blank" rel="noopener">Miyan Publications Rewards 2026</a>, IUBAT, Bangladesh.</span></li>
+    <li><span class="d">Feb 2026</span><span>Co-first-author paper on Koopman reduced-order modeling for OSA diagnosis published in <a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener"><em>Physics of Fluids</em></a>.</span></li>
+    <li><span class="d">Sep 2025</span><span>Started the Ph.D. in Mechanical and Aerospace Engineering at Gyeongsang National University; Doctoral Researcher, Flow Information Lab.</span></li>
+    <li><span class="d">Aug 2025</span><span>Completed the M.Sc. at Gyeongsang National University (CGPA 4.21/4.50). Best Presentation Award at IAHR-Asia 2025. First-author paper on ureteral stents published in <a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener"><em>Scientific Reports</em></a>.</span></li>
+  </ul>
+  <details>
+    <summary class="meta">Earlier news, 2020–2025</summary>
+    <ul class="dated" style="margin-top:10px;">
+      <li><span class="d">Apr 2025</span><span>Paper on solid–liquid two-phase flow in submersible drainage pumps published in <a href="https://doi.org/10.1002/ird.3119" target="_blank" rel="noopener"><em>Irrigation and Drainage</em></a>.</span></li>
+      <li><span class="d">Mar 2025</span><span>Miyan Publications Rewards 2025, IUBAT.</span></li>
+      <li><span class="d">Jan 2025</span><span>Oral presentation at the 4th Asian Workshop on Hydraulic Machinery, Japan.</span></li>
+      <li><span class="d">Dec 2024</span><span>Paper on optimized impeller performance of drainage pumps published in <a href="https://doi.org/10.1063/5.0243408" target="_blank" rel="noopener"><em>Physics of Fluids</em></a>.</span></li>
+      <li><span class="d">Nov 2024</span><span>International-session presentation at the KSME Winter Conference, South Korea.</span></li>
+      <li><span class="d">Sep 2024</span><span>First-author paper on OSA evaluation by BMI using breathing diagrams published in <a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener"><em>Physics of Fluids</em></a>.</span></li>
+      <li><span class="d">Aug 2024</span><span>Two presentations at ICTAM 2024, South Korea.</span></li>
+      <li><span class="d">Mar 2024</span><span>Presentation at the Biomedical Engineering Society for Circulatory Disorders Summer Conference, South Korea.</span></li>
+      <li><span class="d">Feb 2024</span><span>Miyan Publications Rewards 2024, IUBAT.</span></li>
+      <li><span class="d">Nov 2023</span><span>International-session presentation at the KSME Annual Meeting, South Korea.</span></li>
+      <li><span class="d">Sep 2023</span><span>Started the M.Sc. at Gyeongsang National University; joined the Flow Information Lab as Graduate Research Assistant.</span></li>
+      <li><span class="d">Jan 2022</span><span>Promoted to Senior Lecturer, Department of Mechanical Engineering, IUBAT.</span></li>
+      <li><span class="d">Jan 2020</span><span>Joined IUBAT as Lecturer, Department of Mechanical Engineering.</span></li>
+    </ul>
+  </details>
 </section>
-<section aria-labelledby="publications-title" id="publications">
-<div class="page-shell">
-<div class="section-heading" data-reveal="">
-<p class="eyebrow">Selected Work</p>
-<h2 id="publications-title">Featured Publications</h2>
-<p>
-            A curated selection representing my main research directions. The complete chronological list is available below.
-          </p>
-</div>
-<div class="publication-list">
-<article class="publication-card" data-reveal="">
-<div class="publication-visual">
-<div><span class="publication-topic">Koopman ROM</span><span class="muted">OSA · Biofluids</span></div>
-</div>
-<div>
-<a class="publication-title" href="https://doi.org/10.1063/5.0315426" rel="noopener" target="_blank">Koopman theory-based reduced-order modeling for diagnosing obstructive sleep apnea using breathing power diagram</a>
-<p class="publication-authors">Kang, H.*, <strong>Islam, M. D.*</strong>, Choi, Y. H., Kim, H. H., &amp; Koo, B.</p>
-<p class="publication-meta"><em>Physics of Fluids</em>, 38(2), 021917, 2026 · Co-first author</p>
-<p class="publication-note">Introduces a Koopman-theory-based reduced-order modeling workflow for faster prediction of OSA-related breathing-power characteristics.</p>
-<div class="inline-links"><a href="https://doi.org/10.1063/5.0315426" rel="noopener" target="_blank">DOI</a></div>
-</div>
-</article>
-<article class="publication-card" data-reveal="">
-<div class="publication-visual">
-<div><span class="publication-topic">Stent CFD</span><span class="muted">CFD · Experiment</span></div>
-</div>
-<div>
-<a class="publication-title" href="https://doi.org/10.1038/s41598-025-04248-1" rel="noopener" target="_blank">Experimental and CFD analysis of flow impediments and encrustation in ureteral stents using in vitro urinary tract model</a>
-<p class="publication-authors"><strong>Islam, M. D.</strong>, Kang, H. J., Tae, S. J., Kim, K. W., Choi, Y. H., Lee, S. B., Rakibuzzaman, M., Kim, M. U., &amp; Kim, H. H.</p>
-<p class="publication-meta"><em>Scientific Reports</em>, 15(1), 22034, 2025 · First author</p>
-<p class="publication-note">Combines in-vitro testing and CFD to examine flow obstruction and encrustation behavior in ureteral stents.</p>
-<div class="inline-links"><a href="https://doi.org/10.1038/s41598-025-04248-1" rel="noopener" target="_blank">DOI</a></div>
-</div>
-</article>
-<article class="publication-card" data-reveal="">
-<div class="publication-visual">
-<div><span class="publication-topic">Thrombin Model</span><span class="muted">Pseudoaneurysm · Biofluids</span></div>
-</div>
-<div>
-<a class="publication-title" href="https://doi.org/10.1063/5.0279546" rel="noopener" target="_blank">Thrombin-induced thrombosis models for ultrasound-guided thrombin injection of femoral artery pseudoaneurysms</a>
-<p class="publication-authors">Kang, H. J.*, <strong>Islam, M. D.*</strong>, Choi, Y. H., Lee, Y. K., Song, M. J., &amp; Kim, H. H.</p>
-<p class="publication-meta"><em>Physics of Fluids</em>, 37(8), 2025 · Co-first author</p>
-<p class="publication-note">Develops biofluid and thrombosis models to support safer ultrasound-guided thrombin injection strategies.</p>
-<div class="inline-links"><a href="https://doi.org/10.1063/5.0279546" rel="noopener" target="_blank">DOI</a></div>
-</div>
-</article>
-<article class="publication-card" data-reveal="">
-<div class="publication-visual">
-<div><span class="publication-topic">Breathing Diagram</span><span class="muted">OSA · CFD</span></div>
-</div>
-<div>
-<a class="publication-title" href="https://doi.org/10.1063/5.0223081" rel="noopener" target="_blank">A new approach to evaluate obstructive sleep apnea according to body mass index using breathing diagram</a>
-<p class="publication-authors"><strong>Islam, M. D.</strong>, Kim, J. S., Jeon, S. J., Kang, H. J., Kim, K. W., Jeon, M. G., et al.</p>
-<p class="publication-meta"><em>Physics of Fluids</em>, 36(9), 091903, 2024 · First author</p>
-<p class="publication-note">Presents a breathing-diagram-based CFD framework for interpreting OSA-related airflow behavior across BMI groups.</p>
-<div class="inline-links"><a href="https://doi.org/10.1063/5.0223081" rel="noopener" target="_blank">DOI</a></div>
-</div>
-</article>
-<article class="publication-card" data-reveal="">
-<div class="publication-visual">
-<div><span class="publication-topic">Cavitation</span><span class="muted">Drainage Pump</span></div>
-</div>
-<div>
-<a class="publication-title" href="https://doi.org/10.1016/j.aej.2024.11.060" rel="noopener" target="_blank">Cavitation and erosion effects on hydraulic performances of a submersible drainage pump</a>
-<p class="publication-authors">Rakibuzzaman, M., Suh, S. H., Kim, H. H., <strong>Islam, M. D.</strong>, Zhou, L., &amp; El-Emam, M. A.</p>
-<p class="publication-meta"><em>Alexandria Engineering Journal</em>, 113, 431–450, 2025 · Co-author</p>
-<p class="publication-note">Investigates how cavitation and erosion alter hydraulic performance and operational stability in submersible drainage pumps.</p>
-<div class="inline-links"><a href="https://doi.org/10.1016/j.aej.2024.11.060" rel="noopener" target="_blank">DOI</a></div>
-</div>
-</article>
-<article class="publication-card" data-reveal="">
-<div class="publication-visual">
-<div><span class="publication-topic">Rim-Driven Systems</span><span class="muted">Propulsion · Pump</span></div>
-</div>
-<div>
-<span class="publication-title">Numerical Approach to Performance Analysis of Modified Duct Shapes for Electric Hubless Rim-Driven Propellers</span>
-<p class="publication-authors"><strong>Islam, M. D.</strong>, Lee, C. J., &amp; Kim, H. H.</p>
-<p class="publication-meta"><em>Journal of Mechanical Science and Technology</em>, accepted, 2026 · First author</p>
-<p class="publication-note">Evaluates duct-shape modifications for improved hydrodynamic performance of electric hubless rim-driven propellers.</p>
-</div>
-</article>
-</div>
-<details class="archive">
-<summary>View complete publication list</summary>
-<div class="all-publications">
-<div class="year-group">
-<div class="year-label">2026</div>
-<div class="year-publications">
-<div class="compact-publication"><strong>Numerical Approach to Performance Analysis of Modified Duct Shapes for Electric Hubless Rim-Driven Propellers.</strong><p><strong>Islam, M. D.</strong>, Lee, C. J., &amp; Kim, H. H. · <em>Journal of Mechanical Science and Technology</em> · Accepted.</p></div>
-<div class="compact-publication"><strong>Numerical Study on the Blade Shape Optimization of a Rim-Driven Pump for High-Rise Firefighting Drones.</strong><p>Jeong, J. M., Lee, C. J., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. · <em>Journal of Mechanical Science and Technology</em> · Accepted.</p></div>
-<div class="compact-publication"><strong>Design Optimization of a Double Volute Centrifugal Pump: A Numerical Study.</strong><p>Zhang Junhui, Rakibuzzaman, M., <strong>Islam, M. D.</strong>, Zhou, L., &amp; Kim, H. H. · <em>Irrigation and Drainage</em> · Accepted.</p></div>
-<div class="compact-publication"><strong>Experimental Investigation of Ultra-Guided Thrombin Injection Outcomes in Complex Morphologies of Iatrogenic Femoral Artery Pseudoaneurysms.</strong><p>Choi, Y. H., Cho, S., Tae, S. J., Kang, H. J., <strong>Islam, M. D.</strong>, et al. · <em>Journal of Thrombosis and Haemostasis</em>. <a href="https://doi.org/10.1016/j.jtha.2026.02.033" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Koopman theory-based reduced-order modeling for diagnosing obstructive sleep apnea using breathing power diagram.</strong><p>Kang, H.*, <strong>Islam, M. D.*</strong>, Choi, Y. H., Kim, H. H., &amp; Koo, B. · <em>Physics of Fluids</em>, 38(2), 021917. <a href="https://doi.org/10.1063/5.0315426" rel="noopener" target="_blank">DOI</a></p></div>
-</div>
-</div>
-<div class="year-group">
-<div class="year-label">2025</div>
-<div class="year-publications">
-<div class="compact-publication"><strong>Thrombin-induced thrombosis models for ultrasound-guided thrombin injection of femoral artery pseudoaneurysms.</strong><p>Kang, H. J.*, <strong>Islam, M. D.*</strong>, Choi, Y. H., Lee, Y. K., Song, M. J., &amp; Kim, H. H. · <em>Physics of Fluids</em>, 37(8). <a href="https://doi.org/10.1063/5.0279546" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Experimental and CFD analysis of flow impediments and encrustation in ureteral stents using in vitro urinary tract model.</strong><p><strong>Islam, M. D.</strong>, Kang, H. J., Tae, S. J., et al. · <em>Scientific Reports</em>, 15(1), 22034. <a href="https://doi.org/10.1038/s41598-025-04248-1" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Back-turn Approach for Optimal Operation of Booster Pump Systems.</strong><p>Bae, Y. S., <strong>Islam, M. D.</strong>, Choi, Y. D., Kang, H. J., Tae, S. J., &amp; Kim, H. H. · <em>Journal of Applied Fluid Mechanics</em>, 18(9), 2202–2211. <a href="https://doi.org/10.47176/jafm.18.9.3428" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Additive Manufacturing in Bone Science: A Cutting-Edge Review of Its Potential and Progress.</strong><p>Chowdhury, M. S., Oliullah, M. S., Hossen, M. Z., et al., &amp; <strong>Islam, M. D.</strong> · <em>Medicine in Novel Technology and Devices</em>, 100379. <a href="https://doi.org/10.1016/j.medntd.2025.100379" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Numerical Simulation of Solid–Liquid Two-Phase Flow Analysis of Submersible Drainage Pumps.</strong><p>Rakibuzzaman, M., <strong>Islam, M. D.</strong>, Kim, H. H., Suh, S. H., Zhou, L., &amp; Iqbal, A. P. · <em>Irrigation and Drainage</em>. <a href="https://doi.org/10.1002/ird.3119" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Synthesis and applications of natural fiber-reinforced epoxy composites: A comprehensive review.</strong><p>Mahmud, M. Z. A., Rabbi, S. F., <strong>Islam, M. D.</strong>, &amp; Hossain, N. · <em>SPE Polymers</em>, 6(1), e10161. <a href="https://doi.org/10.1002/pls2.10161" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Cavitation and erosion effects on hydraulic performances of a submersible drainage pump.</strong><p>Rakibuzzaman, M., Suh, S. H., Kim, H. H., <strong>Islam, M. D.</strong>, Zhou, L., &amp; El-Emam, M. A. · <em>Alexandria Engineering Journal</em>, 113, 431–450. <a href="https://doi.org/10.1016/j.aej.2024.11.060" rel="noopener" target="_blank">DOI</a></p></div>
-</div>
-</div>
-<div class="year-group">
-<div class="year-label">2024</div>
-<div class="year-publications">
-<div class="compact-publication"><strong>Optimized impeller hydraulic performance of submersible drainage pumps: An experimental study.</strong><p>Rakibuzzaman, M., Kim, H. H., <strong>Islam, M. D.</strong>, Suh, S. H., Zhou, L., &amp; Roshid, M. H. O. · <em>Physics of Fluids</em>, 36(12). <a href="https://doi.org/10.1063/5.0243408" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>A new approach to evaluate obstructive sleep apnea according to body mass index using breathing diagram.</strong><p><strong>Islam, M. D.</strong>, Kim, J. S., Jeon, S. J., et al. · <em>Physics of Fluids</em>, 36(9), 091903. <a href="https://doi.org/10.1063/5.0223081" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Effects of cavitation and erosion on submersible drainage pumps: A numerical study.</strong><p>Rakibuzzaman, M., Kim, H. H., Suh, S. H., <strong>Islam, M. D.</strong>, &amp; Zhou, L. · <em>Physics of Fluids</em>, 36(8). <a href="https://doi.org/10.1063/5.0223126" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Evaluation of renovated double J stents using ureter models with and without stenosis.</strong><p>Choi, Y. H., Kang, H. J., Kim, K. W., et al., <strong>Islam, M. D.</strong>, et al. · <em>World Journal of Urology</em>, 42(1), 228. <a href="https://doi.org/10.1007/s00345-024-04920-7" rel="noopener" target="_blank">DOI</a></p></div>
-</div>
-</div>
-<div class="year-group">
-<div class="year-label">2023</div>
-<div class="year-publications">
-<div class="compact-publication"><strong>The Development of Eco-Friendly Biopolymers for Use in Tissue Engineering and Drug Delivery.</strong><p>Mahmud, M. Z. A., <strong>Islam, M. D.</strong>, &amp; Mobarak, M. H. · <em>Journal of Nanomaterials</em>, 2023(1), 9270064. <a href="https://doi.org/10.1155/2023/9270064" rel="noopener" target="_blank">DOI</a></p></div>
-<div class="compact-publication"><strong>Analysis of epoxy composites reinforced with jute, banana, and coconut fibers and enhanced with Rubik's layer.</strong><p>Al Mahmud, M. Z., <strong>Islam, M. D.</strong>, &amp; Rabbi, S. F. · <em>Journal of the Mechanical Behavior of Biomedical Materials</em>, 147, 106151. <a href="https://doi.org/10.1016/j.jmbbm.2023.106151" rel="noopener" target="_blank">DOI</a></p></div>
-</div>
-</div>
-</div>
-</details>
-<details class="archive">
-<summary>Works in progress</summary>
-<div class="compact-publication">
-<strong>Efficiency Optimization of a Double Volute Centrifugal Pump based on Response Surface and Computational Fluid Dynamics.</strong>
-<p>Zhang Junhui, Rakibuzzaman, M., Zhou, L., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. · Manuscript in preparation.</p>
-</div>
-</details>
-</div>
-</section><section aria-labelledby="conferences-title" id="conferences"><div class="page-shell"><div aria-labelledby="conferences-title" class="presentation-showcase standalone-presentation-showcase" data-reveal="">
-<div class="presentation-showcase-head">
-<div>
-<p class="eyebrow">Conference Activity</p>
-<h2 id="conferences-title">Domestic and International Presentations</h2>
-<p>Oral presentations, international sessions, workshops, and a keynote lecture delivered from 2023 to 2026.</p>
-</div>
-<div aria-label="Filter conference presentations" class="presentation-filters" role="group">
-<button aria-pressed="true" class="presentation-filter active" data-presentation-filter="all" type="button">All</button>
-<button aria-pressed="false" class="presentation-filter" data-presentation-filter="international" type="button">International</button>
-<button aria-pressed="false" class="presentation-filter" data-presentation-filter="domestic" type="button">Domestic</button>
-</div>
-</div>
-<div class="presentation-groups">
-<article class="presentation-group" data-presentation-category="international" data-reveal="">
-<header class="presentation-group-header">
-<h4>International Conferences and Workshops</h4>
-<span class="presentation-count">5 presentations</span>
-</header>
-<ol class="presentation-timeline">
-<li class="presentation-entry">
-<span class="presentation-year">2026</span>
-<div>
-<strong><a class="presentation-title-link" href="https://isromac2026.com/" rel="noopener" target="_blank">CFD–PIV Analysis and Performance Optimization of Hubless Rim-Driven Systems</a></strong>
-<span class="presentation-meta"><a href="https://isromac2026.com/" rel="noopener" target="_blank">ISROMAC19</a> · Waseda University, Japan · July 5–7, 2026</span>
-<div class="presentation-entry-actions"><span class="presentation-type">Keynote Lecture</span><a class="conference-site-button" href="https://isromac2026.com/" rel="noopener" target="_blank" aria-label="Open the official conference site for ISROMAC19">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2025</span>
-<div>
-<strong><a class="presentation-title-link" href="https://iahr-asia2025.org/" rel="noopener" target="_blank">Back-Turn Method for Energy Optimization in Booster Pump Systems</a></strong>
-<span class="presentation-meta"><a href="https://iahr-asia2025.org/" rel="noopener" target="_blank">5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems</a> · South Korea · August 4–7, 2025</span>
-<div class="presentation-entry-actions"><span class="presentation-type">Oral Presentation</span><a class="conference-site-button" href="https://iahr-asia2025.org/" rel="noopener" target="_blank" aria-label="Open the official conference site for 5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2025</span>
-<div>
-<strong><a class="presentation-title-link" href="https://www.turbo-so.jp/" rel="noopener" target="_blank">Effects of Cavitation and Erosion on the Hydraulic Performances of Submersible Drainage Pumps</a></strong>
-<span class="presentation-meta"><a href="https://www.turbo-so.jp/" rel="noopener" target="_blank">4th Asian Workshop on Hydraulic Machinery</a> · Japan · January 4–6, 2025</span>
-<div class="presentation-entry-actions"><span class="presentation-type">Oral Presentation</span><a class="conference-site-button" href="https://www.turbo-so.jp/" rel="noopener" target="_blank" aria-label="Open the official conference site for 4th Asian Workshop on Hydraulic Machinery">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2024</span>
-<div>
-<strong><a class="presentation-title-link" href="https://www.ictam2024.org/" rel="noopener" target="_blank">Percutaneous Thrombin Injection Outcomes in Femoral Artery Pseudoaneurysms Using Complex Pseudoaneurysm Models</a></strong>
-<span class="presentation-meta"><a href="https://www.ictam2024.org/" rel="noopener" target="_blank">26th International Congress of Theoretical and Applied Mechanics (ICTAM 2024)</a> · South Korea · August 25–30, 2024</span>
-<div class="presentation-entry-actions"><span class="presentation-type">International Conference</span><a class="conference-site-button" href="https://www.ictam2024.org/" rel="noopener" target="_blank" aria-label="Open the official conference site for 26th International Congress of Theoretical and Applied Mechanics (ICTAM 2024)">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2024</span>
-<div>
-<strong><a class="presentation-title-link" href="https://www.ictam2024.org/" rel="noopener" target="_blank">Analysis of Encrustation Formation in Four Types of Ureteral Stents Using an In Vitro Urinary Model</a></strong>
-<span class="presentation-meta"><a href="https://www.ictam2024.org/" rel="noopener" target="_blank">26th International Congress of Theoretical and Applied Mechanics (ICTAM 2024)</a> · South Korea · August 25–30, 2024</span>
-<div class="presentation-entry-actions"><span class="presentation-type">International Conference</span><a class="conference-site-button" href="https://www.ictam2024.org/" rel="noopener" target="_blank" aria-label="Open the official conference site for 26th International Congress of Theoretical and Applied Mechanics (ICTAM 2024)">Conference site ↗</a></div>
-</div>
-</li>
-</ol>
-</article>
-<article class="presentation-group" data-presentation-category="domestic" data-reveal="">
-<header class="presentation-group-header">
-<h4>Domestic Conferences and Int. Sessions</h4>
-<span class="presentation-count">5 presentations</span>
-</header>
-<ol class="presentation-timeline">
-<li class="presentation-entry">
-<span class="presentation-year">2026</span>
-<div>
-<strong><a class="presentation-title-link" href="https://www.ncfe.or.kr/" rel="noopener" target="_blank">OSA Diagnostic Index Prediction Using CFD and CNN-KAE</a></strong>
-<span class="presentation-meta"><a href="https://www.ncfe.or.kr/" rel="noopener" target="_blank">14th National Congress on Fluids Engineering (14NCFE)</a> · South Korea · July 8–11, 2026</span>
-<div class="presentation-entry-actions"><span class="presentation-type">Domestic Oral Presentation</span><a class="conference-site-button" href="https://www.ncfe.or.kr/" rel="noopener" target="_blank" aria-label="Open the official conference site for 14th National Congress on Fluids Engineering (14NCFE)">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2025</span>
-<div>
-<strong><a class="presentation-title-link" href="https://ksfm.org/board/sevent/article/269993" rel="noopener" target="_blank">CFD Analysis of Duct Shape Effects on Thrust in Electric Hubless Rim-Driven Propellers</a></strong>
-<span class="presentation-meta"><a href="https://ksfm.org/board/sevent/article/269993" rel="noopener" target="_blank">Korean Society of Fluid Machinery Winter Conference</a> · South Korea · December 3–6, 2025</span>
-<div class="presentation-entry-actions"><span class="presentation-type">Domestic Conference</span><a class="conference-site-button" href="https://ksfm.org/board/sevent/article/269993" rel="noopener" target="_blank" aria-label="Open the official conference site for Korean Society of Fluid Machinery Winter Conference">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2024</span>
-<div>
-<strong><a class="presentation-title-link" href="https://ksme.or.kr/Proceedings/2024a/" rel="noopener" target="_blank">Flow Performance and Encrustation Analysis of Ureteral Stents Using an In Vitro Urinary System</a></strong>
-<span class="presentation-meta"><a href="https://ksme.or.kr/Proceedings/2024a/" rel="noopener" target="_blank">Korean Society of Mechanical Engineers Winter Conference</a> · South Korea · November 4–7, 2024</span>
-<div class="presentation-entry-actions"><span class="presentation-type">International Session</span><a class="conference-site-button" href="https://ksme.or.kr/Proceedings/2024a/" rel="noopener" target="_blank" aria-label="Open the official conference site for Korean Society of Mechanical Engineers Annual Meeting 2024">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2024</span>
-<div>
-<strong><a class="presentation-title-link" href="https://besco.or.kr/" rel="noopener" target="_blank">Analysis of Encrustation Formation at a Double J Stent with a Controlled Flow Rate Using an In Vitro Bladder Model</a></strong>
-<span class="presentation-meta"><a href="https://besco.or.kr/" rel="noopener" target="_blank">Biomedical Engineering Society for Circulatory Disorders Summer Conference</a> · South Korea · March 4–6, 2024</span>
-<div class="presentation-entry-actions"><span class="presentation-type">Domestic Conference</span><a class="conference-site-button" href="https://besco.or.kr/" rel="noopener" target="_blank" aria-label="Open the official conference site for Biomedical Engineering Society for Circulation Summer Conference">Conference site ↗</a></div>
-</div>
-</li>
-<li class="presentation-entry">
-<span class="presentation-year">2023</span>
-<div>
-<strong><a class="presentation-title-link" href="https://ksme.or.kr/conference/conference01_1.asp?AC=0&sub_param=1&top_param=1" rel="noopener" target="_blank">A Study on Renovated Double J Stent for Urine Drainage Performance</a></strong>
-<span class="presentation-meta"><a href="https://ksme.or.kr/conference/conference01_1.asp?AC=0&sub_param=1&top_param=1" rel="noopener" target="_blank">Korean Society of Mechanical Engineers Annual Meeting</a> · South Korea · November 1–4, 2023</span>
-<div class="presentation-entry-actions"><span class="presentation-type">International Session</span><a class="conference-site-button" href="https://ksme.or.kr/conference/conference01_1.asp?AC=0&sub_param=1&top_param=1" rel="noopener" target="_blank" aria-label="Open the official conference site for Korean Society of Mechanical Engineers Annual Meeting">Conference site ↗</a></div>
-</div>
-</li>
-</ol>
-</article>
-</div>
-</div></div></section>
-<section aria-labelledby="projects-title" id="projects">
-<div class="page-shell">
-<div class="section-heading" data-reveal="">
-<p class="eyebrow">Current and Recent Work</p>
-<h2 id="projects-title">Selected Research Projects</h2>
-<p>Projects that represent my current research direction and collaborative experience.</p>
-</div>
-<div class="project-grid">
-<article class="project-card" data-reveal="">
-<span class="tag">Ongoing · 2025–Present</span>
-<h3>3D Upper Airway Medical Twin for Non-invasive OSA Diagnosis</h3>
-<p class="project-meta">Glocal R&amp;D Research Center</p>
-<p>CFD-based upper-airway modeling, patient-specific breathing analysis, and reduced-order prediction using Koopman and CNN-based methods.</p>
-</article>
-<article class="project-card" data-reveal="">
-<span class="tag">Ongoing · 2025–Present</span>
-<h3>Global Aerospace Digital Composites Pioneering Research</h3>
-<p class="project-meta">GADIST Research Center, Gyeongsang National University</p>
-<p>Research support at the intersection of computational engineering, aerospace systems, digital analysis, and advanced composite applications.</p>
-</article>
-<article class="project-card" data-reveal="">
-<span class="tag">Completed · 2025–2026</span>
-<h3>Rim-Driven Pump Equipped Firefighting Drone</h3>
-<p class="project-meta">College of Space and Aeronautics Research Center, GNU</p>
-<p>Hydraulic performance analysis and shape optimization of rim-driven pumping systems for high-rise firefighting applications.</p>
-</article>
-<article class="project-card" data-reveal="">
-<span class="tag">Completed · 2025</span>
-<h3>CFD Analysis for Small-Hydropower By-Pass Piping</h3>
-<p class="project-meta">K-water</p>
-<p>Computational assessment of internal flow behavior and hydraulic performance for small-hydropower by-pass piping systems.</p>
-</article>
-<article class="project-card" data-reveal="">
-<span class="tag">Completed · 2023–2025</span>
-<h3>Optimal Thrombin Injection for Femoral Artery Pseudoaneurysm</h3>
-<p class="project-meta">National Research Foundation of Korea</p>
-<p>In-vitro and computational investigation of injection location, thrombosis behavior, treatment success, and embolism risk.</p>
-</article>
-<article class="project-card" data-reveal="">
-<span class="tag">Completed · 2023–2024</span>
-<h3>Double J Ureteral Stent Improvement Study</h3>
-<p class="project-meta">National Research Foundation of Korea</p>
-<p>Experimental and CFD evaluation of urine drainage, flow obstruction, stenosis effects, and encrustation behavior in ureteral stents.</p>
-</article>
-</div>
-</div>
+
+<section id="research">
+  <h2>Research</h2>
+  <p>
+    My research combines high-fidelity CFD, in-vitro validation, PIV-based flow measurement and reduced-order modeling
+    to make complex flow systems more interpretable and useful for engineering and clinical decisions.
+  </p>
+  <ul>
+    <li><strong>Biofluid mechanics.</strong> Upper-airway airflow, obstructive sleep apnea, pseudoaneurysm treatment, ureteral stents, thrombosis modeling and patient-specific medical-twin workflows.</li>
+    <li><strong>Turbomachinery and propulsion.</strong> Rim-driven pumps and propellers, drainage and booster pumps, duct and blade optimization, cavitation, erosion, hydraulic performance and CFD–PIV validation.</li>
+    <li><strong>Data-driven flow modeling.</strong> Koopman theory, dynamic mode decomposition, CNN-based autoencoders, and reduced-order models for faster prediction, diagnosis, and design exploration.</li>
+  </ul>
 </section>
-<section aria-labelledby="background-title" id="background">
-<div class="page-shell">
-<div class="section-heading" data-reveal="">
-<p class="eyebrow">Academic Background</p>
-<h2 id="background-title">Education, Experience, Skills, and Honors</h2>
-<p>Selected background information is shown here; the complete record is available in the downloadable CV.</p>
-</div>
-<div class="background-grid">
-<article class="info-card" data-reveal="">
-<h3>Education</h3>
-<ul class="timeline-list">
-<li><span class="timeline-title">Ph.D. in Mechanical and Aerospace Engineering</span><span class="timeline-meta">Gyeongsang National University, South Korea · 2025–Present</span></li>
-<li><span class="timeline-title">M.Sc. in Mechanical Engineering</span><span class="timeline-meta">Gyeongsang National University · 2023–2025 · CGPA 4.21/4.50</span></li>
-<li><span class="timeline-title">M.Sc. Coursework in Mechanical Engineering</span><span class="timeline-meta">Dhaka University of Engineering &amp; Technology · 2019–2021 · CGPA 3.83/4.00</span></li>
-<li><span class="timeline-title">B.Sc. in Mechanical Engineering</span><span class="timeline-meta">IUBAT · 2014–2017 · CGPA 3.84/4.00 · Ranked 1st of 92</span></li>
-</ul>
-</article>
-<article class="info-card" data-reveal="">
-<h3>Experience</h3>
-<ul class="timeline-list">
-<li><span class="timeline-title">Doctoral Researcher</span><span class="timeline-meta">Flow Information Lab, GNU · Sep 2025–Present</span></li>
-<li><span class="timeline-title">Graduate Research Assistant</span><span class="timeline-meta">Flow Information Lab, GNU · Sep 2023–Aug 2025</span></li>
-<li><span class="timeline-title">Senior Lecturer</span><span class="timeline-meta">IUBAT, Bangladesh · Jan 2022–Aug 2023</span></li>
-<li><span class="timeline-title">Lecturer</span><span class="timeline-meta">IUBAT, Bangladesh · Jan 2020–Dec 2021</span></li>
-<li><span class="timeline-title">Assistant Engineer, Mechanical</span><span class="timeline-meta">Shams Engineering, Bangladesh · Jan–Dec 2019</span></li>
-</ul>
-</article>
-<article class="info-card" data-reveal="">
-<h3>Research Skills</h3>
-<div class="skills-grid">
-<div class="skill-item"><strong>CFD</strong><span>ANSYS CFX, ICEM CFD, SpaceClaim, Workbench</span></div>
-<div class="skill-item"><strong>Experimental</strong><span>PIV, in-vitro flow testing, model validation</span></div>
-<div class="skill-item"><strong>Programming and Data</strong><span>Python, MATLAB, R, Minitab</span></div>
-<div class="skill-item"><strong>Reduced-Order Modeling</strong><span>DMD, Koopman methods, CNN autoencoders</span></div>
-<div class="skill-item"><strong>CAD</strong><span>NX, SolidWorks, AutoCAD, SpaceClaim</span></div>
-<div class="skill-item"><strong>Scientific Communication</strong><span>LaTeX, Overleaf, technical figures and diagrams</span></div>
-</div>
-</article>
-<article class="info-card" data-reveal="">
-<h3>Selected Honors</h3>
-<ul class="honors-list">
-<li><time>2026</time><span><strong>Young Pioneer Researcher Award</strong><br/><span class="muted">Gyeongsang National University</span></span></li>
-<li><time>2026</time><span><strong>Miyan Publications Rewards</strong><br/><span class="muted">IUBAT, Bangladesh</span></span></li>
-<li><time>2025</time><span><strong>Best Presentation Award</strong><br/><span class="muted">IAHR-Asia 2025</span></span></li>
-<li><time>2025</time><span><strong>Young Pioneer Researcher Award</strong><br/><span class="muted">Gyeongsang National University</span></span></li>
-<li><time>2025–</time><span><strong>GNU Fellowship</strong><br/><span class="muted">Gyeongsang National University</span></span></li>
-</ul>
-</article>
-</div>
-</div>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <p class="meta">Peer-reviewed journal articles. * denotes co-first authorship. See also <a href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+
+  <div class="year">2026</div>
+  <ol class="pubs">
+    <li><span class="t">Numerical Approach to Performance Analysis of Modified Duct Shapes for Electric Hubless Rim-Driven Propellers.</span> <strong>Islam, M. D.</strong>, Lee, C. J., &amp; Kim, H. H. <em>Journal of Mechanical Science and Technology</em>. <a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">doi:10.1007/s12206-026-0817-5</a></li>
+    <li><span class="t">Numerical Study on the Blade Shape Optimization of a Rim-Driven Pump for High-Rise Firefighting Drones.</span> Jeong, J. M., Lee, C. J., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. <em>Journal of Mechanical Science and Technology</em>. <a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">doi:10.1007/s12206-026-0820-x</a></li>
+    <li><span class="t">Optimization of microclimate uniformity in a multi-layer container-type strawberry smart farm using CFD and the Taguchi method.</span> Jung, M. G.*, <strong>Islam, M. D.*</strong>, Jeong, J. M., Jeon, B. J., Lee, Y. K., Jeon, M. G., &amp; Kim, H. H. <em>Journal of Mechanical Science and Technology</em>. <a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">doi:10.1007/s12206-026-0820-x</a></li>  
+    <li><span class="t">Design Optimization of a Double Volute Centrifugal Pump: A Numerical Study.</span> Zhang, J., Rakibuzzaman, M., <strong>Islam, M. D.</strong>, Zhou, L., &amp; Kim, H. H. <em>Irrigation and Drainage</em>. <a href="https://doi.org/10.1002/ird.70189" target="_blank" rel="noopener">doi:10.1002/ird.70189</a></li>
+    <li><span class="t">Experimental Investigation of Ultrasound-Guided Thrombin Injection Outcomes in Complex Morphologies of Iatrogenic Femoral Artery Pseudoaneurysms.</span> Choi, Y. H., Cho, S., Tae, S. J., Kang, H. J., <strong>Islam, M. D.</strong>, et al. <em>Journal of Thrombosis and Haemostasis</em>. <a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener">doi:10.1016/j.jtha.2026.02.033</a></li>
+    <li><span class="t">Koopman theory-based reduced-order modeling for diagnosing obstructive sleep apnea using breathing power diagram.</span> Kang, H.*, <strong>Islam, M. D.*</strong>, Choi, Y. H., Kim, H. H., &amp; Koo, B. <em>Physics of Fluids</em>, 38(2), 021917. <a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">doi:10.1063/5.0315426</a></li>
+  </ol>
+
+  <div class="year">2025</div>
+  <ol class="pubs">
+    <li><span class="t">Thrombin-induced thrombosis models for ultrasound-guided thrombin injection of femoral artery pseudoaneurysms.</span> Kang, H. J.*, <strong>Islam, M. D.*</strong>, Choi, Y. H., Lee, Y. K., Song, M. J., &amp; Kim, H. H. <em>Physics of Fluids</em>, 37(8). <a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">doi:10.1063/5.0279546</a></li>
+    <li><span class="t">Experimental and CFD analysis of flow impediments and encrustation in ureteral stents using in vitro urinary tract model.</span> <strong>Islam, M. D.</strong>, Kang, H. J., Tae, S. J., Kim, K. W., Choi, Y. H., Lee, S. B., Rakibuzzaman, M., Kim, M. U., &amp; Kim, H. H. <em>Scientific Reports</em>, 15(1), 22034. <a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">doi:10.1038/s41598-025-04248-1</a></li>
+    <li><span class="t">Back-turn Approach for Optimal Operation of Booster Pump Systems.</span> Bae, Y. S., <strong>Islam, M. D.</strong>, Choi, Y. D., Kang, H. J., Tae, S. J., &amp; Kim, H. H. <em>Journal of Applied Fluid Mechanics</em>, 18(9), 2202–2211. <a href="https://doi.org/10.47176/jafm.18.9.3428" target="_blank" rel="noopener">doi:10.47176/jafm.18.9.3428</a></li>
+    <li><span class="t">Additive Manufacturing in Bone Science: A Cutting-Edge Review of Its Potential and Progress.</span> Chowdhury, M. S., Oliullah, M. S., Hossen, M. Z., et al., &amp; <strong>Islam, M. D.</strong> <em>Medicine in Novel Technology and Devices</em>, 100379. <a href="https://doi.org/10.1016/j.medntd.2025.100379" target="_blank" rel="noopener">doi:10.1016/j.medntd.2025.100379</a></li>
+    <li><span class="t">Numerical Simulation of Solid–Liquid Two-Phase Flow Analysis of Submersible Drainage Pumps.</span> Rakibuzzaman, M., <strong>Islam, M. D.</strong>, Kim, H. H., Suh, S. H., Zhou, L., &amp; Iqbal, A. P. <em>Irrigation and Drainage</em>. <a href="https://doi.org/10.1002/ird.3119" target="_blank" rel="noopener">doi:10.1002/ird.3119</a></li>
+    <li><span class="t">Synthesis and applications of natural fiber-reinforced epoxy composites: A comprehensive review.</span> Mahmud, M. Z. A., Rabbi, S. F., <strong>Islam, M. D.</strong>, &amp; Hossain, N. <em>SPE Polymers</em>, 6(1), e10161. <a href="https://doi.org/10.1002/pls2.10161" target="_blank" rel="noopener">doi:10.1002/pls2.10161</a></li>
+    <li><span class="t">Cavitation and erosion effects on hydraulic performances of a submersible drainage pump.</span> Rakibuzzaman, M., Suh, S. H., Kim, H. H., <strong>Islam, M. D.</strong>, Zhou, L., &amp; El-Emam, M. A. <em>Alexandria Engineering Journal</em>, 113, 431–450. <a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">doi:10.1016/j.aej.2024.11.060</a></li>
+  </ol>
+
+  <div class="year">2024</div>
+  <ol class="pubs">
+    <li><span class="t">Optimized impeller hydraulic performance of submersible drainage pumps: An experimental study.</span> Rakibuzzaman, M., Kim, H. H., <strong>Islam, M. D.</strong>, Suh, S. H., Zhou, L., &amp; Roshid, M. H. O. <em>Physics of Fluids</em>, 36(12). <a href="https://doi.org/10.1063/5.0243408" target="_blank" rel="noopener">doi:10.1063/5.0243408</a></li>
+    <li><span class="t">A new approach to evaluate obstructive sleep apnea according to body mass index using breathing diagram.</span> <strong>Islam, M. D.</strong>, Kim, J. S., Jeon, S. J., Kang, H. J., Kim, K. W., Jeon, M. G., et al. <em>Physics of Fluids</em>, 36(9), 091903. <a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">doi:10.1063/5.0223081</a></li>
+    <li><span class="t">Effects of cavitation and erosion on submersible drainage pumps: A numerical study.</span> Rakibuzzaman, M., Kim, H. H., Suh, S. H., <strong>Islam, M. D.</strong>, &amp; Zhou, L. <em>Physics of Fluids</em>, 36(8). <a href="https://doi.org/10.1063/5.0223126" target="_blank" rel="noopener">doi:10.1063/5.0223126</a></li>
+    <li><span class="t">Evaluation of renovated double J stents using ureter models with and without stenosis.</span> Choi, Y. H., Kang, H. J., Kim, K. W., et al., <strong>Islam, M. D.</strong>, et al. <em>World Journal of Urology</em>, 42(1), 228. <a href="https://doi.org/10.1007/s00345-024-04920-7" target="_blank" rel="noopener">doi:10.1007/s00345-024-04920-7</a></li>
+  </ol>
+
+  <div class="year">2023</div>
+  <ol class="pubs">
+    <li><span class="t">The Development of Eco-Friendly Biopolymers for Use in Tissue Engineering and Drug Delivery.</span> Mahmud, M. Z. A., <strong>Islam, M. D.</strong>, &amp; Mobarak, M. H. <em>Journal of Nanomaterials</em>, 2023(1), 9270064. <a href="https://doi.org/10.1155/2023/9270064" target="_blank" rel="noopener">doi:10.1155/2023/9270064</a></li>
+    <li><span class="t">Analysis of epoxy composites reinforced with jute, banana, and coconut fibers and enhanced with Rubik's layer.</span> Al Mahmud, M. Z., <strong>Islam, M. D.</strong>, &amp; Rabbi, S. F. <em>Journal of the Mechanical Behavior of Biomedical Materials</em>, 147, 106151. <a href="https://doi.org/10.1016/j.jmbbm.2023.106151" target="_blank" rel="noopener">doi:10.1016/j.jmbbm.2023.106151</a></li>
+  </ol>
+
+  <div class="year">Manuscripts in preparation and under review</div>
+  <ol class="pubs">
+    <li><span class="t">Efficiency Optimization of a Double Volute Centrifugal Pump based on Response Surface and Computational Fluid Dynamics.</span> </li>
+    <li><span class="t">Comparative Multi-Surrogate Optimization of a Double-Volute Centrifugal Pump.</span> </li>
+    <li><span class="t">Coupled effects of phase migration and viscous dissipation on the thermo-hydrodynamic performance of a high-viscosity multiphase crushing pump.</span> </li>
+  </ol>
 </section>
-<section aria-labelledby="contact-title" id="contact">
-<div class="page-shell">
-<div class="contact-panel" data-reveal="">
-<div>
-<p class="eyebrow" style="color:#9fd2ff;">Contact</p>
-<h2 id="contact-title">Research collaboration and academic communication</h2>
-<p>
-              Flow Information Lab<br/>
-              Department of Mechanical and Aerospace Engineering<br/>
-              Gyeongsang National University, Jinju-si, South Korea
-            </p>
-</div>
-<div class="contact-links">
-<h3>Connect</h3>
-<a href="mailto:didarul@gnu.ac.kr">didarul@gnu.ac.kr</a>
-<a href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ" rel="noopener" target="_blank">Google Scholar</a>
-<a href="https://github.com/islam-md-didarul" rel="noopener" target="_blank">GitHub</a>
-<a href="https://www.linkedin.com/in/islam-md-didarul" rel="noopener" target="_blank">LinkedIn</a>
-<a href="assets/CV_Md_Didarul_Islam.pdf">Download CV</a>
-</div>
-</div>
-</div>
+
+<section id="conferences">
+  <h2>Conference Presentations</h2>
+
+  <h3>International conferences and workshops</h3>
+  <ul class="dated">
+    <li><span class="d">2026</span><span><strong>CFD–PIV Analysis and Performance Optimization of Hubless Rim-Driven Systems.</strong> Keynote lecture, <a href="https://isromac2026.com/" target="_blank" rel="noopener">ISROMAC19</a>, Waseda University, Japan, July 5–7, 2026.</span></li>
+    <li><span class="d">2025</span><span><strong>Back-Turn Method for Energy Optimization in Booster Pump Systems.</strong> Oral presentation, <a href="https://iahr-asia2025.org/" target="_blank" rel="noopener">5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems</a>, South Korea, August 4–7, 2025. <span class="muted">Best Presentation Award.</span></span></li>
+    <li><span class="d">2025</span><span><strong>Effects of Cavitation and Erosion on the Hydraulic Performances of Submersible Drainage Pumps.</strong> Oral presentation, <a href="https://www.turbo-so.jp/" target="_blank" rel="noopener">4th Asian Workshop on Hydraulic Machinery</a>, Japan, January 4–6, 2025.</span></li>
+    <li><span class="d">2024</span><span><strong>Percutaneous Thrombin Injection Outcomes in Femoral Artery Pseudoaneurysms Using Complex Pseudoaneurysm Models.</strong> <a href="https://www.ictam2024.org/" target="_blank" rel="noopener">26th International Congress of Theoretical and Applied Mechanics (ICTAM 2024)</a>, South Korea, August 25–30, 2024.</span></li>
+    <li><span class="d">2024</span><span><strong>Analysis of Encrustation Formation in Four Types of Ureteral Stents Using an In Vitro Urinary Model.</strong> <a href="https://www.ictam2024.org/" target="_blank" rel="noopener">ICTAM 2024</a>, South Korea, August 25–30, 2024.</span></li>
+  </ul>
+
+  <h3>Domestic conferences and international sessions</h3>
+  <ul class="dated">
+    <li><span class="d">2026</span><span><strong>OSA Diagnostic Index Prediction Using CFD and CNN-KAE.</strong> Oral presentation, <a href="https://www.ncfe.or.kr/" target="_blank" rel="noopener">14th National Congress on Fluids Engineering (14NCFE)</a>, South Korea, July 8–11, 2026.</span></li>
+    <li><span class="d">2025</span><span><strong>CFD Analysis of Duct Shape Effects on Thrust in Electric Hubless Rim-Driven Propellers.</strong> <a href="https://ksfm.org/board/sevent/article/269993" target="_blank" rel="noopener">Korean Society of Fluid Machinery Winter Conference</a>, South Korea, December 3–6, 2025.</span></li>
+    <li><span class="d">2024</span><span><strong>Flow Performance and Encrustation Analysis of Ureteral Stents Using an In Vitro Urinary System.</strong> International session, <a href="https://ksme.or.kr/Proceedings/2024a/" target="_blank" rel="noopener">Korean Society of Mechanical Engineers Winter Conference</a>, South Korea, November 4–7, 2024.</span></li>
+    <li><span class="d">2024</span><span><strong>Analysis of Encrustation Formation at a Double J Stent with a Controlled Flow Rate Using an In Vitro Bladder Model.</strong> <a href="https://besco.or.kr/" target="_blank" rel="noopener">Biomedical Engineering Society for Circulatory Disorders Summer Conference</a>, South Korea, March 4–6, 2024.</span></li>
+    <li><span class="d">2023</span><span><strong>A Study on Renovated Double J Stent for Urine Drainage Performance.</strong> International session, <a href="https://ksme.or.kr/conference/conference01_1.asp?AC=0&amp;sub_param=1&amp;top_param=1" target="_blank" rel="noopener">Korean Society of Mechanical Engineers Annual Meeting</a>, South Korea, November 1–4, 2023.</span></li>
+  </ul>
 </section>
+
+<section id="projects">
+  <h2>Research Projects</h2>
+  <ul class="entries">
+    <li><span class="t">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems</span><span class="meta">Korea–Switzerland international collaboration · Nov 2026–Oct 2029</span><br>Transient (start-up, shutdown and load-change) operation of water energy storage systems, combining CFD and experimental analysis with AI-based risk mapping to support safer and more reliable operation.</li>
+    <li><span class="t">3D Upper Airway Medical Twin for Non-invasive OSA Diagnosis</span><span class="meta">Glocal R&amp;D Research Center · Ongoing, 2025–present</span><br>CFD-based upper-airway modeling, patient-specific breathing analysis, and reduced-order prediction using Koopman and CNN-based methods.</li>
+    <li><span class="t">Global Aerospace Digital Composites Pioneering Research</span><span class="meta">GADIST Research Center, Gyeongsang National University · Ongoing, 2025–present</span><br>Research support at the intersection of computational engineering, aerospace systems, digital analysis, and advanced composite applications.</li>
+    <li><span class="t">Rim-Driven Pump Equipped Firefighting Drone</span><span class="meta">College of Space and Aeronautics Research Center, GNU · 2025–2026</span><br>Hydraulic performance analysis and shape optimization of rim-driven pumping systems for high-rise firefighting applications.</li>
+    <li><span class="t">CFD Analysis for Small-Hydropower By-Pass Piping</span><span class="meta">K-water · 2025</span><br>Computational assessment of internal flow behavior and hydraulic performance for small-hydropower by-pass piping systems.</li>
+    <li><span class="t">Optimal Thrombin Injection for Femoral Artery Pseudoaneurysm</span><span class="meta">National Research Foundation of Korea · 2023–2025</span><br>In-vitro and computational investigation of injection location, thrombosis behavior, treatment success, and embolism risk.</li>
+    <li><span class="t">Double J Ureteral Stent Improvement Study</span><span class="meta">National Research Foundation of Korea · 2023–2024</span><br>Experimental and CFD evaluation of urine drainage, flow obstruction, stenosis effects, and encrustation behavior in ureteral stents.</li>
+  </ul>
+</section>
+
+<section id="background">
+  <h2>Background</h2>
+  <div class="cols">
+    <div>
+      <h3>Education</h3>
+      <ul class="entries">
+        <li><span class="t">Ph.D., Mechanical and Aerospace Engineering</span><span class="meta">Gyeongsang National University, South Korea · 2025–present</span></li>
+        <li><span class="t">M.Sc., Mechanical Engineering</span><span class="meta">Gyeongsang National University · 2023–2025 · CGPA 4.21/4.50</span></li>
+        <li><span class="t">M.Sc. coursework, Mechanical Engineering</span><span class="meta">Dhaka University of Engineering &amp; Technology · 2019–2021 · CGPA 3.83/4.00</span></li>
+        <li><span class="t">B.Sc., Mechanical Engineering</span><span class="meta">IUBAT, Bangladesh · 2014–2017 · CGPA 3.84/4.00 · Ranked 1st of 92</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Experience</h3>
+      <ul class="entries">
+        <li><span class="t">Doctoral Researcher</span><span class="meta">Flow Information Lab, GNU · Sep 2025–present</span></li>
+        <li><span class="t">Graduate Research Assistant</span><span class="meta">Flow Information Lab, GNU · Sep 2023–Aug 2025</span></li>
+        <li><span class="t">Senior Lecturer</span><span class="meta">IUBAT, Bangladesh · Jan 2022–Aug 2023</span></li>
+        <li><span class="t">Lecturer</span><span class="meta">IUBAT, Bangladesh · Jan 2020–Dec 2021</span></li>
+        <li><span class="t">Assistant Engineer (Mechanical)</span><span class="meta">Shams Engineering, Bangladesh · Jan–Dec 2019</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Skills</h3>
+  <ul>
+    <li><strong>CFD:</strong> ANSYS CFX, ICEM CFD, SpaceClaim, Workbench</li>
+    <li><strong>Experimental:</strong> PIV, in-vitro flow testing, model validation</li>
+    <li><strong>Programming and data:</strong> Python, MATLAB, R, Minitab</li>
+    <li><strong>Reduced-order modeling:</strong> DMD, Koopman methods, CNN autoencoders</li>
+    <li><strong>CAD:</strong> NX, SolidWorks, AutoCAD, SpaceClaim</li>
+    <li><strong>Scientific communication:</strong> LaTeX, Overleaf, technical figures and diagrams</li>
+  </ul>
+
+  <h3>Honors and awards</h3>
+  <ul class="dated">
+    <li><span class="d">2026</span><span>Young Pioneer Researcher Award, Gyeongsang National University</span></li>
+    <li><span class="d">2026</span><span>Miyan Publications Rewards, IUBAT, Bangladesh</span></li>
+    <li><span class="d">2025</span><span>Best Presentation Award, 5th IAHR Asian Working Group Symposium (IAHR-Asia 2025)</span></li>
+    <li><span class="d">2025</span><span>Young Pioneer Researcher Award, Gyeongsang National University</span></li>
+    <li><span class="d">2025</span><span>Miyan Publications Rewards, IUBAT, Bangladesh</span></li>
+    <li><span class="d">2025–</span><span>GNU Fellowship, Gyeongsang National University</span></li>
+    <li><span class="d">2024</span><span>Miyan Publications Rewards, IUBAT, Bangladesh</span></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>
+    Md. Didarul Islam<br>
+    Flow Information Lab<br>
+    Department of Mechanical and Aerospace Engineering<br>
+    Gyeongsang National University, Jinju-si, South Korea<br>
+    <a href="mailto:didarul@gnu.ac.kr">didarul@gnu.ac.kr</a>
+  </p>
+  <p class="links">
+    <a href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://github.com/islam-md-didarul" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/islam-md-didarul" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://sites.google.com/view/islam-md-didarul" target="_blank" rel="noopener">Google Site</a>
+    <a href="https://me.iubat.edu/md-didarul-islam/" target="_blank" rel="noopener">IUBAT profile</a>
+    <a href="assets/CV_Md_Didarul_Islam.pdf">Download CV (PDF)</a>
+  </p>
+</section>
+
 </main>
+
 <footer>
-<div class="page-shell footer-inner">
-<span>© 2026 Md. Didarul Islam</span>
-<span>Last updated July 2026 · Hosted on GitHub Pages</span>
-</div>
+  <div class="wrap">© 2026 Md. Didarul Islam · Last updated September 2026 · Hosted on GitHub Pages</div>
 </footer>
-<script>
-    (function () {
-      const nav = document.querySelector('.site-nav');
-      const navToggle = document.querySelector('.nav-toggle');
-      const navLinksContainer = document.querySelector('.nav-links');
-      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-      const sections = navLinks
-        .map((link) => document.getElementById(link.hash.slice(1)))
-        .filter(Boolean);
-      const progressBar = document.querySelector('.scroll-progress');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const flowBackground = document.querySelector('.background-network-svg');
-      let flowBackgroundTicking = false;
-
-      function updateFlowBackground() {
-        if (!flowBackground) return;
-        const scrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-        const progress = Math.min(window.scrollY / scrollable, 1);
-        const opacity = reduceMotion ? 0.34 : 0.60 - (progress * 0.20);
-        const shift = reduceMotion ? 0 : Math.max(window.scrollY * -0.018, -22);
-        document.documentElement.style.setProperty('--flow-bg-opacity', opacity.toFixed(3));
-        document.documentElement.style.setProperty('--flow-bg-shift', shift.toFixed(1) + 'px');
-        flowBackgroundTicking = false;
-      }
-
-      window.addEventListener('scroll', function () {
-        if (!flowBackgroundTicking) {
-          window.requestAnimationFrame(updateFlowBackground);
-          flowBackgroundTicking = true;
-        }
-      }, { passive: true });
-      updateFlowBackground();
-
-      // More clearly animated network background inspired by connecting-node visuals.
-      const networkCanvas = document.querySelector('.background-network');
-      const networkContext = networkCanvas ? networkCanvas.getContext('2d') : null;
-
-      function initNetworkBackground() {
-        if (!networkCanvas || !networkContext) return;
-
-        const media = window.matchMedia('(max-width: 720px)');
-        const nodes = [];
-        const pointer = { x: null, y: null, active: false };
-        let width = 0;
-        let height = 0;
-        let rafId = null;
-        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        let nodeCount = 0;
-        let connectionDistance = 210;
-        let pointerDistance = 220;
-        const rootStyle = getComputedStyle(document.documentElement);
-        const lineColor = rootStyle.getPropertyValue('--network-line').trim();
-        const lineStrongColor = rootStyle.getPropertyValue('--network-line-strong').trim();
-        const dotColor = rootStyle.getPropertyValue('--network-dot').trim();
-        const glowColor = rootStyle.getPropertyValue('--network-glow').trim();
-
-        function randomBetween(min, max) {
-          return min + Math.random() * (max - min);
-        }
-
-        function buildNodes() {
-          nodes.length = 0;
-          nodeCount = media.matches ? 18 : 26;
-          connectionDistance = media.matches ? 110 : 145;
-          pointerDistance = media.matches ? 110 : 145;
-          for (let i = 0; i < nodeCount; i += 1) {
-            const speedScale = media.matches ? 1.15 : 1.25;
-            nodes.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              vx: randomBetween(-0.28, 0.28) * speedScale,
-              vy: randomBetween(-0.24, 0.24) * speedScale,
-              r: randomBetween(1.5, 3.2),
-              pulse: Math.random() * Math.PI * 2,
-              pulseSpeed: randomBetween(0.012, 0.024)
-            });
-          }
-        }
-
-        function resizeCanvas(rebuild) {
-          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          width = window.innerWidth;
-          height = Math.max(window.innerHeight, document.documentElement.clientHeight);
-          networkCanvas.width = Math.round(width * dpr);
-          networkCanvas.height = Math.round(height * dpr);
-          networkCanvas.style.width = width + 'px';
-          networkCanvas.style.height = height + 'px';
-          networkContext.setTransform(dpr, 0, 0, dpr, 0, 0);
-          if (rebuild !== false) buildNodes();
-          drawFrame(false);
-        }
-
-        function updateNode(node) {
-          node.x += node.vx;
-          node.y += node.vy;
-          node.pulse += node.pulseSpeed;
-
-          if (node.x <= -30 || node.x >= width + 30) node.vx *= -1;
-          if (node.y <= -30 || node.y >= height + 30) node.vy *= -1;
-
-          if (pointer.active && pointer.x !== null && pointer.y !== null) {
-            const dx = pointer.x - node.x;
-            const dy = pointer.y - node.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < pointerDistance && dist > 0.001) {
-              const influence = (1 - dist / pointerDistance) * 0.05;
-              node.vx += (dx / dist) * influence;
-              node.vy += (dy / dist) * influence;
-            }
-          }
-
-          node.vx *= 0.9985;
-          node.vy *= 0.9985;
-          node.vx = Math.max(Math.min(node.vx, 0.62), -0.62);
-          node.vy = Math.max(Math.min(node.vy, 0.56), -0.56);
-        }
-
-        function drawPointerConnections(node) {
-          if (!pointer.active || pointer.x === null || pointer.y === null) return;
-          const dx = pointer.x - node.x;
-          const dy = pointer.y - node.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > pointerDistance) return;
-          const strength = 1 - dist / pointerDistance;
-          networkContext.strokeStyle = lineStrongColor;
-          networkContext.globalAlpha = Math.max(strength * 0.55, 0.12);
-          networkContext.lineWidth = 1.6;
-          networkContext.beginPath();
-          networkContext.moveTo(node.x, node.y);
-          networkContext.lineTo(pointer.x, pointer.y);
-          networkContext.stroke();
-        }
-
-        function drawFrame(animate) {
-          networkContext.clearRect(0, 0, width, height);
-
-          for (let i = 0; i < nodes.length; i += 1) {
-            const a = nodes[i];
-            if (animate !== false) updateNode(a);
-
-            for (let j = i + 1; j < nodes.length; j += 1) {
-              const b = nodes[j];
-              const dx = b.x - a.x;
-              const dy = b.y - a.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist > connectionDistance) continue;
-              const strength = 1 - dist / connectionDistance;
-              networkContext.strokeStyle = strength > 0.58 ? lineStrongColor : lineColor;
-              networkContext.globalAlpha = Math.max(strength * 1.08, 0.12);
-              networkContext.lineWidth = strength > 0.5 ? 2.2 : 1.3;
-              networkContext.beginPath();
-              networkContext.moveTo(a.x, a.y);
-              networkContext.lineTo(b.x, b.y);
-              networkContext.stroke();
-            }
-
-            drawPointerConnections(a);
-          }
-
-          networkContext.globalAlpha = 1;
-          for (let i = 0; i < nodes.length; i += 1) {
-            const node = nodes[i];
-            const pulseScale = 1 + Math.sin(node.pulse) * 0.16;
-            networkContext.fillStyle = glowColor;
-            networkContext.beginPath();
-            networkContext.arc(node.x, node.y, node.r * 5.4 * pulseScale, 0, Math.PI * 2);
-            networkContext.fill();
-
-            networkContext.fillStyle = dotColor;
-            networkContext.beginPath();
-            networkContext.arc(node.x, node.y, node.r * pulseScale, 0, Math.PI * 2);
-            networkContext.fill();
-          }
-        }
-
-        function setPointerPosition(event) {
-          pointer.x = event.clientX;
-          pointer.y = event.clientY;
-          pointer.active = true;
-        }
-
-        networkCanvas.addEventListener('mousemove', setPointerPosition, { passive: true });
-        networkCanvas.addEventListener('touchmove', function (event) {
-          const touch = event.touches && event.touches[0];
-          if (!touch) return;
-          pointer.x = touch.clientX;
-          pointer.y = touch.clientY;
-          pointer.active = true;
-        }, { passive: true });
-        window.addEventListener('mousemove', setPointerPosition, { passive: true });
-        window.addEventListener('mouseleave', function () {
-          pointer.active = false;
-          pointer.x = null;
-          pointer.y = null;
-        });
-        window.addEventListener('touchend', function () {
-          pointer.active = false;
-          pointer.x = null;
-          pointer.y = null;
-        }, { passive: true });
-
-        let resizeTimer = null;
-        window.addEventListener('resize', function () {
-          window.clearTimeout(resizeTimer);
-          resizeTimer = window.setTimeout(function () {
-            resizeCanvas(true);
-          }, 120);
-        });
-
-        if (media.addEventListener) {
-          media.addEventListener('change', function () {
-            resizeCanvas(true);
-          });
-        }
-
-        resizeCanvas(true);
-
-        // Keep the network visibly animated; other page effects still respect reduced-motion.
-        function animate() {
-          drawFrame(true);
-          rafId = window.requestAnimationFrame(animate);
-        }
-        animate();
-
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) {
-            if (rafId) {
-              window.cancelAnimationFrame(rafId);
-              rafId = null;
-            }
-          } else if (!rafId) {
-            animate();
-          }
-        });
-      }
-
-      // Background motion is now handled by the inline SVG and CSS animations.
-
-      function closeMenu() {
-        navLinksContainer.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      }
-
-      navToggle.addEventListener('click', function () {
-        const isOpen = navLinksContainer.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      navLinks.forEach((link) => {
-        link.addEventListener('click', function (event) {
-          const target = document.getElementById(link.hash.slice(1));
-          closeMenu();
-
-          if (!target) return;
-
-          event.preventDefault();
-          target.scrollIntoView({
-            behavior: reduceMotion ? 'auto' : 'smooth',
-            block: 'start'
-          });
-
-          history.replaceState(null, '', link.hash);
-        });
-      });
-
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') closeMenu();
-      });
-
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-          if (!visible.length) return;
-
-          const activeId = visible[0].target.id;
-          navLinks.forEach((link) => {
-            const isActive = link.getAttribute('href') === '#' + activeId;
-            link.classList.toggle('active', isActive);
-            if (isActive) {
-              link.setAttribute('aria-current', 'location');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
-        },
-        {
-          rootMargin: '-18% 0px -68% 0px',
-          threshold: [0, 0.1, 0.25]
-        }
-      );
-
-      sections.forEach((section) => sectionObserver.observe(section));
-
-      // Scroll progress and sticky-navigation depth. This never repositions the page.
-      let scrollTicking = false;
-      function updateScrollEffects() {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
-        progressBar.style.transform = 'scaleX(' + progress + ')';
-        nav.classList.toggle('is-scrolled', window.scrollY > 12);
-        scrollTicking = false;
-      }
-
-      window.addEventListener('scroll', function () {
-        if (!scrollTicking) {
-          window.requestAnimationFrame(updateScrollEffects);
-          scrollTicking = true;
-        }
-      }, { passive: true });
-      updateScrollEffects();
-
-      // Staggered reveal effects, disabled when reduced motion is requested.
-      const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
-      document.querySelectorAll('.research-grid, .publication-list, .project-grid, .background-grid').forEach((container) => {
-        Array.from(container.children).forEach((item, index) => {
-          item.style.setProperty('--reveal-delay', Math.min(index * 65, 260) + 'ms');
-        });
-      });
-
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        revealItems.forEach((item) => item.classList.add('is-visible'));
-      } else {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          });
-        }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
-
-        revealItems.forEach((item) => revealObserver.observe(item));
-      }
-
-      // Conference-presentation filtering.
-      const filterButtons = Array.from(document.querySelectorAll('[data-presentation-filter]'));
-      const presentationGroups = Array.from(document.querySelectorAll('[data-presentation-category]'));
-      const presentationGroupsContainer = document.querySelector('.presentation-groups');
-
-      filterButtons.forEach((button) => {
-        button.addEventListener('click', function () {
-          const selected = button.dataset.presentationFilter;
-          filterButtons.forEach((item) => {
-            const active = item === button;
-            item.classList.toggle('active', active);
-            item.setAttribute('aria-pressed', String(active));
-          });
-
-          presentationGroups.forEach((group) => {
-            const hidden = selected !== 'all' && group.dataset.presentationCategory !== selected;
-            group.classList.toggle('is-hidden', hidden);
-          });
-
-          presentationGroupsContainer.classList.toggle('is-filtered', selected !== 'all');
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
