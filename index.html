@@ -89,39 +89,45 @@
     object-fit: cover; background: #fff;
     border: 1px solid var(--rule); border-radius: 4px;
   }
-  .year { font-size: 15px; font-weight: 700; color: var(--muted); margin: 18px 0 4px; letter-spacing: 0.02em; }
+  .year { font-size: 20px; font-weight: 700; color: var(--text); margin: 24px 0 6px; padding-left: 10px;
+          border-left: 4px solid var(--link); line-height: 1.2; }
   .year:first-of-type { margin-top: 0; }
 
 
   /* Core research agenda */
   .agenda { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; gap: 10px; align-items: stretch; margin-top: 18px; }
-  .pillar { border: 1.5px solid; border-radius: 10px; padding: 0 0 12px; background: #fff; display: flex; flex-direction: column; }
-  .pillar h3 { margin: 0; padding: 7px 12px; color: #fff; font-size: 15px; border-radius: 8px 8px 0 0; letter-spacing: 0.01em; }
+  .pillar { border: 2px solid; border-radius: 10px; padding: 0 0 12px; background: #fff; display: flex; flex-direction: column;
+            box-shadow: 0 3px 10px rgba(15, 35, 70, 0.08); }
+  .pillar h3 { margin: 0; padding: 9px 12px; color: #fff; font-size: 15.5px; border-radius: 7px 7px 0 0; letter-spacing: 0.01em; }
   .pillar .num { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%;
                  background: rgba(255,255,255,0.25); font-size: 12px; margin-right: 8px; }
-  .c1 { border-color: #6f8fb4; } .c1 h3 { background: #6f8fb4; }
-  .c2 { border-color: #8a86ad; } .c2 h3 { background: #8a86ad; }
-  .c3 { border-color: #8a9a7e; } .c3 h3 { background: #8a9a7e; }
+  .c1 { border-color: #1f4e8c; } .c1 h3 { background: linear-gradient(90deg, #1f4e8c, #2b63ad); }
+  .c2 { border-color: #5b4b9a; } .c2 h3 { background: linear-gradient(90deg, #5b4b9a, #7160b8); }
+  .c3 { border-color: #2f7d5b; } .c3 h3 { background: linear-gradient(90deg, #2f7d5b, #3d9a72); }
   .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 10px 0; }
   .figs figure:first-child { grid-column: 1 / -1; }
   .figs figure { margin: 0; }
-  .figs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid #e3e6ea; border-radius: 4px; background: #fff; }
-  .figs figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 3px; }
-  .tagline { font-size: 13.5px; font-style: italic; color: #444; margin: 10px 12px 8px; flex: 1; }
+  .figs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid #cfd6df; border-radius: 4px; background: #fff;
+              box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
+  .figs figcaption { font-size: 12.5px; font-weight: 600; color: #2a3340; text-align: center; margin-top: 4px; }
+  .tagline { font-size: 13.5px; color: #1f2937; margin: 12px 12px 10px; flex: 1; line-height: 1.45; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
-  .tags a { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f0f3f7; color: #334; white-space: nowrap; }
-  .c1 .tags a { background: #e6edf6; } .c2 .tags a { background: #ebeaf4; } .c3 .tags a { background: #eaefe6; }
+  .tags a { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+  .c1 .tags a { background: #e8f0fb; color: #1f4e8c; border-color: #b9cdea; }
+  .c2 .tags a { background: #ece9f7; color: #4a3b86; border-color: #c6bde6; }
+  .c3 .tags a { background: #e7f3ec; color: #24634a; border-color: #b4d6c3; }
   .tags a:hover { text-decoration: none; filter: brightness(0.95); }
   .arrow { position: relative; align-self: center; height: 40px; }
-  .arrow::before { content: ""; position: absolute; left: 0; right: 8px; top: 50%; border-top: 2.5px solid #9aa4b3; }
-  .arrow::after { content: ""; position: absolute; right: 2px; top: 50%; width: 9px; height: 9px; border-top: 2.5px solid #9aa4b3; border-right: 2.5px solid #9aa4b3; transform: translateY(-50%) rotate(45deg); }
-  .vision { margin: 16px 0 0; padding: 10px 16px; border: 1.5px solid #d7cdb6; background: #faf7f0; border-radius: 999px;
-            text-align: center; font-size: 14px; color: #3a3a3a; }
-  .vision .vlabel { display: block; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: #9a8f72; margin-bottom: 2px; }
+  .arrow::before { content: ""; position: absolute; left: 0; right: 8px; top: 50%; border-top: 3px solid #1f4e8c; }
+  .arrow::after { content: ""; position: absolute; right: 2px; top: 50%; width: 10px; height: 10px; border-top: 3px solid #1f4e8c; border-right: 3px solid #1f4e8c; transform: translateY(-50%) rotate(45deg); }
+  .vision { margin: 18px 0 0; padding: 12px 20px; background: #16304f; border-radius: 10px;
+            text-align: center; font-size: 14.5px; color: #fff; box-shadow: 0 3px 10px rgba(15, 35, 70, 0.15); }
+  .vision .vlabel { display: block; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #9fc3e8; margin-bottom: 3px; }
   .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
   .topic { border-radius: 8px; padding: 12px 14px 6px; }
-  .t1 { background: #f0f4f9; } .t2 { background: #f1f0f6; } .t3 { background: #f1f4ee; }
-  .topic h4 { margin: 0 0 8px; font-size: 15px; color: #2c3e55; }
+  .topic { border-top: 4px solid; }
+  .t1 { background: #eef3fa; border-color: #1f4e8c; } .t2 { background: #efedf7; border-color: #5b4b9a; } .t3 { background: #edf4ef; border-color: #2f7d5b; }
+  .topic h4 { margin: 0 0 8px; font-size: 15px; color: #1f2937; }
   .topic ul { list-style: none; padding: 0; margin: 0; }
   .topic li { font-size: 14px; margin-bottom: 6px; line-height: 1.35; }
   .topic li span { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
@@ -263,9 +269,9 @@
 <section id="research">
   <h2>Core Research Agenda</h2>
   <p>
-    My research builds <strong>validated flow intelligence for biomedical and engineering systems</strong>: physical models and
-    measurements that can be trusted, high-fidelity simulations that resolve the physics, and data-driven models that make
-    them fast enough to guide clinical and engineering decisions, through three interconnected directions:
+    My research builds <strong>validated flow twins for engineering and biomedical systems</strong>: measurements that can be
+    trusted, high-fidelity simulations that resolve the physics, and data-driven models that make them fast enough to guide
+    design, operation and clinical decisions, through three interconnected directions:
   </p>
 
   <div class="agenda">
@@ -302,7 +308,7 @@
       <div class="tags"><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Phys. Fluids 2026</a><a href="#publications">CBM (submitted)</a><a href="#publications">JAFM (in revision)</a></div>
     </article>
   </div>
-  <div class="vision"><span class="vlabel">Long-term vision</span>Medical and engineering flow twins that are measured, simulated and learned, so that a clinician or a designer can act on them.</div>
+  <div class="vision"><span class="vlabel">Long-term vision</span>Validated flow twins for engineering systems, from pumps and propulsors to biomedical devices, that are measured, simulated and learned, so that designers and operators can act on them with confidence.</div>
 
   <div class="topics">
     <div class="topic t1">
@@ -426,7 +432,7 @@
 <section id="projects">
   <h2>Research Projects</h2>
   <ul class="entries">
-    <li><span class="t">2026 GPP Overseas Joint Research Program — Tokyo City University</span><span class="meta">Gyeongnam Aerospace &amp; Defense Institute of Science and Technology (GADIST), GNU · Selected Nov 2026 · Jan 17–31, 2027</span><br>Research stay as a research assistant at the Fluid Engineering Laboratory of Prof. Koichi Nishibe, Tokyo City University, Japan: joint research on firefighting fluid machinery and training in the laboratory’s experimental and analysis techniques, following the ISROMAC19 joint session with the Flow Information Lab. Supported by Gyeongsang National University.</li>
+    <li><span class="t">GPP Overseas Joint Research Program — Tokyo City University</span><span class="meta">GADIST, Gyeongsang National University · Jan 17–31, 2027</span><br>Research stay at the Fluid Engineering Laboratory (Prof. Koichi Nishibe), Tokyo City University, Japan: joint research on firefighting fluid machinery and experimental and analysis methods.</li>
     <li><span class="t">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems</span><span class="meta">Korea–Switzerland international collaboration · Nov 2026–Oct 2029</span><br>Transient (start-up, shutdown and load-change) operation of water energy storage systems, combining CFD and experimental analysis with AI-based risk mapping to support safer and more reliable operation.</li>
     <li><span class="t">3D Upper Airway Medical Twin for Non-invasive OSA Diagnosis</span><span class="meta">Glocal R&amp;D Research Center · Ongoing, 2025–present</span><br>CFD-based upper-airway modeling, patient-specific breathing analysis, and reduced-order prediction using Koopman and CNN-based methods.</li>
     <li><span class="t">Global Aerospace Digital Composites Pioneering Research</span><span class="meta">GADIST Research Center, Gyeongsang National University · Ongoing, 2025–present</span><br>Research support at the intersection of computational engineering, aerospace systems, digital analysis, and advanced composite applications.</li>
