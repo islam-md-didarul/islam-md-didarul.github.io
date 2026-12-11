@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Md. Didarul Islam">
-<meta name="description" content="Academic homepage of Md. Didarul Islam, Ph.D. student and doctoral researcher in computational fluid dynamics, biofluids, turbomachinery, PIV validation, and data-driven reduced-order modeling at Gyeongsang National University.">
+<meta name="description" content="Md. Didarul Islam, Ph.D. student at Gyeongsang National University. Research in computational fluid dynamics, biofluids, turbomachinery, PIV validation and data-driven reduced-order modeling.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://islam-md-didarul.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316304f'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EDI%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Md. Didarul Islam | CFD, Biofluids and Turbomachinery Researcher">
 <meta property="og:description" content="Research portfolio in CFD, biofluids, turbomachinery, PIV validation and reduced-order modeling.">
@@ -35,14 +36,19 @@
 
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 
   /* Top nav */
-  nav { border-bottom: 1px solid var(--rule); padding: 12px 0; font-size: 15px; }
+  nav { border-bottom: 1px solid var(--rule); padding: 12px 0; font-size: 15px; background: var(--bg); }
   nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
   nav .name { font-weight: 700; color: var(--text); margin-right: auto; }
+  @media (min-width: 641px) {
+    nav { position: sticky; top: 0; z-index: 10; }
+    section, #top { scroll-margin-top: 56px; }
+  }
 
   /* Header / about */
-  header { display: flex; gap: 28px; align-items: flex-end; padding: 40px 0 8px; }
+  header { display: flex; gap: 28px; align-items: center; padding: 40px 0 8px; }
   header .intro { flex: 1; min-width: 0; }
   header img {
     width: 200px; height: auto; flex-shrink: 0;
@@ -50,8 +56,9 @@
     border-radius: 4px;
   }
   h1 { font-size: 30px; margin: 0 0 4px; line-height: 1.2; }
-  .role { color: var(--muted); margin: 0 0 14px; font-size: 15px; white-space: nowrap; }
-  .links { margin: 12px 0 0; font-size: 15px; }
+  .role { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+  .lead { font-size: 17.5px; line-height: 1.45; font-weight: 500; margin-bottom: 10px; }
+  .links { margin: 14px 0 0; font-size: 15px; }
   .links a { white-space: nowrap; }
   .links a:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 4px 0 9px; }
 
@@ -76,27 +83,34 @@
   .dated li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
   .dated .d { color: var(--muted); white-space: nowrap; }
 
-  /* Publications: text on the left, figure on the right */
+  /* Publications: number, figure, text */
+  #publications { counter-reset: pub; }
   .pubs { list-style: none; padding: 0; }
   .pubs li {
-    display: flex; gap: 20px; align-items: flex-start;
+    display: flex; gap: 16px; align-items: flex-start;
     padding: 12px 0; margin: 0;
     border-bottom: 1px solid #eee;
   }
   .pubs li:last-child { border-bottom: 0; }
-  .pubs .txt { flex: 1; min-width: 0; }
+  .pubs.numbered li { counter-increment: pub; }
+  .pubs.numbered li::before {
+    content: counter(pub) "."; flex: 0 0 22px; text-align: right;
+    color: var(--muted); font-size: 14px; line-height: 1.75;
+  }
+  .pubs .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .pubs .t { font-weight: 600; display: block; margin-bottom: 2px; }
   .pubs .thumb {
     width: 180px; height: 120px; flex-shrink: 0;
     object-fit: cover; background: #fff;
     border: 1px solid var(--rule); border-radius: 4px;
   }
+  .status { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+            background: #f1f3f6; color: #444; border: 1px solid #d9dde3; white-space: nowrap; }
   .year { font-size: 20px; font-weight: 700; color: var(--text); margin: 24px 0 6px; padding-left: 10px;
           border-left: 4px solid var(--link); line-height: 1.2; }
   .year:first-of-type { margin-top: 0; }
 
-
-  /* Core research agenda */
+  /* Research themes */
   .agenda { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; gap: 10px; align-items: stretch; margin-top: 18px; }
   .pillar { border: 2px solid; border-radius: 10px; padding: 0 0 12px; background: #fff; display: flex; flex-direction: column;
             box-shadow: 0 3px 10px rgba(15, 35, 70, 0.08); }
@@ -106,8 +120,7 @@
   .c1 { border-color: #1f4e8c; } .c1 h3 { background: linear-gradient(90deg, #1f4e8c, #2b63ad); }
   .c2 { border-color: #5b4b9a; } .c2 h3 { background: linear-gradient(90deg, #5b4b9a, #7160b8); }
   .c3 { border-color: #2f7d5b; } .c3 h3 { background: linear-gradient(90deg, #2f7d5b, #3d9a72); }
-  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 10px 0; }
-  .figs figure:first-child { grid-column: 1 / -1; }
+  .figs { padding: 10px 10px 0; }
   .figs figure { margin: 0; }
   .figs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid #cfd6df; border-radius: 4px; background: #fff;
               box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
@@ -119,29 +132,21 @@
   .c2 .tags a { background: #ece9f7; color: #4a3b86; border-color: #c6bde6; }
   .c3 .tags a { background: #e7f3ec; color: #24634a; border-color: #b4d6c3; }
   .tags a:hover { text-decoration: none; filter: brightness(0.95); }
-  .arrow { position: relative; align-self: center; height: 40px; }
-  .arrow::before { content: ""; position: absolute; left: 0; right: 8px; top: 50%; border-top: 3px solid #1f4e8c; }
-  .arrow::after { content: ""; position: absolute; right: 2px; top: 50%; width: 10px; height: 10px; border-top: 3px solid #1f4e8c; border-right: 3px solid #1f4e8c; transform: translateY(-50%) rotate(45deg); }
+  .arrow { position: relative; align-self: center; justify-self: center; width: 22px; height: 22px; border-radius: 50%;
+           background: #fff; border: 1px solid #cfd6df; box-shadow: 0 1px 3px rgba(15, 35, 70, 0.10); }
+  .arrow::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
+                  border-top: 1.5px solid #5a6675; border-right: 1.5px solid #5a6675;
+                  transform: translate(-70%, -50%) rotate(45deg); }
   .vision { margin: 18px 0 0; padding: 12px 20px; background: #16304f; border-radius: 10px;
             text-align: center; font-size: 14.5px; color: #fff; box-shadow: 0 3px 10px rgba(15, 35, 70, 0.15); }
   .vision .vlabel { display: block; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #9fc3e8; margin-bottom: 3px; }
-  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
-  .topic { border-radius: 8px; padding: 12px 14px 6px; }
-  .topic { border-top: 4px solid; }
+  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+  .topic { border-radius: 8px; padding: 12px 14px 6px; border-top: 4px solid; }
   .t1 { background: #eef3fa; border-color: #1f4e8c; } .t2 { background: #efedf7; border-color: #5b4b9a; } .t3 { background: #edf4ef; border-color: #2f7d5b; }
   .topic h4 { margin: 0 0 8px; font-size: 15px; color: #1f2937; }
   .topic ul { list-style: none; padding: 0; margin: 0; }
   .topic li { font-size: 14px; margin-bottom: 6px; line-height: 1.35; }
   .topic li span { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
-
-
-  /* Justified body text */
-  header .intro p, section > p, .dated li > span:last-child, .pubs .txt, .entries li, .plist li,
-  section > ul:not(.dated) > li, .contact-text { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-  header .intro .role, header .intro .links, .links, .meta, nav, .vision, .tagline, .topic li, .figs figcaption { text-align: left; hyphens: manual; }
-  header .intro p, section > p, .dated li > span:last-child, .pubs .txt, .entries li, .plist li { hyphenate-limit-chars: 10 5 4; }
-  .vision { text-align: center; }
-  .figs figcaption { text-align: center; }
 
   /* Definition-style lists (education, experience, projects) */
   .entries { list-style: none; padding: 0; }
@@ -153,6 +158,10 @@
 
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 
+  .skills { list-style: none; padding: 0; }
+  .skills li { margin-bottom: 4px; }
+
+  details { margin: 14px 0 12px; }
   details summary { cursor: pointer; }
   details summary:hover { text-decoration: underline; }
 
@@ -164,17 +173,17 @@
   @media (max-width: 640px) {
     header { flex-direction: column-reverse; align-items: flex-start; gap: 20px; padding-top: 28px; }
     header img { width: 150px; }
-    .role { white-space: normal; }
     h1 { font-size: 26px; }
+    .lead { font-size: 16.5px; }
     .cols { grid-template-columns: 1fr; }
     .agenda { grid-template-columns: 1fr; }
-    .arrow { height: 22px; width: 40px; justify-self: center; transform: rotate(90deg); }
+    .arrow { transform: rotate(90deg); }
     .topics { grid-template-columns: 1fr; }
-    .figs { grid-template-columns: 1fr 1fr; }
-    .dated li { grid-template-columns: 70px 1fr; gap: 8px; }
+    .dated li { grid-template-columns: 78px 1fr; gap: 10px; }
     nav .name { width: 100%; }
-    .pubs li { gap: 12px; }
-    .pubs .thumb { width: 104px; height: 70px; }
+    .pubs li { gap: 10px; }
+    .pubs.numbered li::before { flex-basis: 18px; }
+    .pubs .thumb { width: 96px; height: 64px; }
   }
   @media print {
     nav, .links { display: none; }
@@ -206,7 +215,6 @@
 <nav aria-label="Sections">
   <div class="wrap">
     <a class="name" href="#top">Md. Didarul Islam</a>
-    <a href="#news">News</a>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
     <a href="#conferences">Conferences</a>
@@ -222,22 +230,22 @@
   <div class="intro">
     <h1>Md. Didarul Islam</h1>
     <p class="role">Ph.D. Student · Computational, Experimental and Data-Driven Fluid Dynamics</p>
+    <p class="lead">
+      I combine computational fluid dynamics, in-vitro experiments and data-driven modeling to build validated
+      flow models of biomedical and turbomachinery systems.
+    </p>
     <p>
-      I am a doctoral researcher at the <a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" target="_blank" rel="noopener">Flow Information Lab</a>,
-      Department of Mechanical and Aerospace Engineering, <a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">Gyeongsang National University</a>,
-      South Korea. My work sits at the interface of computational fluid dynamics, in-vitro experiments and data-driven modeling:
-      patient-specific upper-airway medical twins for obstructive sleep apnea, flow-based treatment models for femoral pseudoaneurysms
-      and ureteral stents, and high-efficiency rim-driven and centrifugal pump systems, each validated with PIV or bench experiments
-      and accelerated with Koopman and surrogate-based reduced-order models.
+      I am a doctoral researcher in the <a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" target="_blank" rel="noopener">Flow Information Lab</a>
+      (advisor: Prof. Hyoung-Ho Kim), Department of Mechanical and Aerospace Engineering,
+      <a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">Gyeongsang National University</a>, South Korea.
+      My current work covers patient-specific upper-airway models for obstructive sleep apnea, treatment models for femoral
+      pseudoaneurysms and ureteral stents, and rim-driven and centrifugal pump systems.
     </p>
     <p class="links">
       <a href="mailto:didarul@gnu.ac.kr">Email</a>
       <a href="assets/CV_Md_Didarul_Islam.pdf">CV</a>
       <a href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-      <a href="https://github.com/islam-md-didarul" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/islam-md-didarul" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://sites.google.com/view/islam-md-didarul" target="_blank" rel="noopener">Google Site</a>
-      <a href="https://me.iubat.edu/md-didarul-islam/" target="_blank" rel="noopener">IUBAT</a>
     </p>
   </div>
   <img src="assets/profile.png" alt="Portrait of Md. Didarul Islam" width="1122" height="1402" fetchpriority="high">
@@ -250,13 +258,13 @@
     <li><span class="d">Dec 2026</span><span><strong>Best Presentation Award (우수발표상)</strong> from the <a href="https://ksfm.org/" target="_blank" rel="noopener">Korean Society for Fluid Machinery</a> for the hubless rim-driven propeller paper presented at the KSFM 2025 Winter Conference.</span></li>
     <li><span class="d">Dec 2026</span><span>Presented “Performance Optimization of a Double-Volute Centrifugal Pump Using CFD and RSM” at the <a href="https://ksfm.org/" target="_blank" rel="noopener">KSFM 2026 Winter Conference</a>, Sheraton Jeju, December 1–5.</span></li>
     <li><span class="d">Nov 2026</span><span>Presented “Does Breathing Waveform Matter? Patient-Specific Waveform Boundary Conditions in CFD-Based OSA Severity Prediction” at the <a href="https://www.ksme.or.kr/" target="_blank" rel="noopener">KSME Annual Meeting 2026</a> International Session, ICC Jeju, November 11–14.</span></li>
-    <li><span class="d">Nov 2026</span><span>Selected for the <strong>2026 GPP Overseas Joint Research Program</strong> (GADIST, GNU): research stay at the Fluid Engineering Laboratory of Prof. Koichi Nishibe, <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, January 17–31, 2027.</span></li>
-    <li><span class="d">Sep 2026</span><span>New Korea–Switzerland collaborative project, <a href="#projects">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems</a>, November 2026 to October 2029.</span></li>
-    <li><span class="d">Jul 2026</span><span>Keynote lecture on CFD–PIV analysis of hubless rim-driven systems at <a href="https://isromac2026.com/" target="_blank" rel="noopener">ISROMAC19</a>, Waseda University, Japan.</span></li>
+    <li><span class="d">Nov 2026</span><span>Selected for the <strong>2026 GPP Overseas Joint Research Program</strong> (GADIST, GNU): upcoming research stay at the Fluid Engineering Laboratory of Prof. Koichi Nishibe, <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, January 17–31, 2027.</span></li>
   </ul>
   <details>
-    <summary class="meta">Earlier news, 2020–2026</summary>
+    <summary class="meta">Earlier news</summary>
     <ul class="dated" style="margin-top:10px;">
+      <li><span class="d">Sep 2026</span><span>New Korea–Switzerland collaborative project, <a href="#projects">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems</a>, November 2026 to October 2029.</span></li>
+      <li><span class="d">Jul 2026</span><span>Keynote lecture on CFD–PIV analysis of hubless rim-driven systems at <a href="https://isromac2026.com/" target="_blank" rel="noopener">ISROMAC19</a>, Waseda University, Japan.</span></li>
       <li><span class="d">Jul 2026</span><span>Selected for <a href="https://k-club.kird.re.kr/bbs/BBSMSTR_000000000792/view.do?nttId=B000000006713Bt8oA9" target="_blank" rel="noopener">Group 7 — K-ResearChain</a>, KIRD Global R&amp;D Career Salon, Korea.</span></li>
       <li><span class="d">Jun 2026</span><span>Paper on ultrasound-guided thrombin injection in complex femoral pseudoaneurysms published in <a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener"><em>Journal of Thrombosis and Haemostasis</em></a>.</span></li>
       <li><span class="d">May 2026</span><span><a href="https://chem.gnu.ac.kr/board/view?bd_id=news01&amp;wr_id=602&amp;main=1" target="_blank" rel="noopener">Young Pioneer Researcher Award</a>, Gyeongsang National University.</span></li>
@@ -283,20 +291,17 @@
 </section>
 
 <section id="research">
-  <h2>Core Research Agenda</h2>
+  <h2>Research</h2>
   <p>
-    My research builds <strong>validated flow twins for engineering and biomedical systems</strong>: measurements that can be
-    trusted, high-fidelity simulations that resolve the physics, and data-driven models that make them fast enough to guide
-    design, operation and clinical decisions, through three interconnected directions:
+    My research follows three connected directions: measurements that can be trusted, high-fidelity simulations that
+    resolve the physics, and data-driven models that make them fast enough to guide design, operation and clinical decisions.
   </p>
 
   <div class="agenda">
     <article class="pillar c1">
       <h3><span class="num">1</span>Measure and Validate</h3>
       <div class="figs">
-        <figure><img src="assets/research/p1-a.jpg" alt="In-vitro urinary tract model with kidney, ureter and bladder" loading="lazy"><figcaption>In-vitro organ models</figcaption></figure>
-        <figure><img src="assets/research/p1-b.jpg" alt="PIV experiment on a rim-driven propeller in a water channel" loading="lazy"><figcaption>PIV flow measurement</figcaption></figure>
-        <figure><img src="assets/research/p1-c.jpg" alt="PIV and CFD velocity profiles compared" loading="lazy"><figcaption>CFD–PIV validation</figcaption></figure>
+        <figure><img src="assets/research/p1-a.jpg" alt="In-vitro urinary tract model with kidney, ureter and bladder" loading="lazy"><figcaption>In-vitro organ models and PIV</figcaption></figure>
       </div>
       <p class="tagline">Build the physical model, measure the flow, and prove the simulation reproduces it.</p>
       <div class="tags"><a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Sci. Rep. 2025</a><a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Phys. Fluids 2025</a><a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">JMST 2026</a></div>
@@ -305,9 +310,7 @@
     <article class="pillar c2">
       <h3><span class="num">2</span>Simulate and Optimize</h3>
       <div class="figs">
-        <figure><img src="assets/research/p2-a.jpg" alt="Upper-airway pressure fields for OSA, normal and overweight groups" loading="lazy"><figcaption>Upper-airway CFD</figcaption></figure>
-        <figure><img src="assets/research/p2-b.jpg" alt="Pressure and velocity contours in a double-volute pump" loading="lazy"><figcaption>Pump flow fields</figcaption></figure>
-        <figure><img src="assets/research/p2-c.jpg" alt="Water vapor volume fraction in drainage pump impellers" loading="lazy"><figcaption>Cavitation and erosion</figcaption></figure>
+        <figure><img src="assets/research/p2-a.jpg" alt="Upper-airway pressure fields for OSA, normal and overweight groups" loading="lazy"><figcaption>Upper-airway and pump CFD</figcaption></figure>
       </div>
       <p class="tagline">Resolve the flow physics of airways, implants and pumps, then search the design space for better geometry and operation.</p>
       <div class="tags"><a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">Phys. Fluids 2024</a><a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">AEJ 2025</a><a href="https://doi.org/10.1002/ird.70189" target="_blank" rel="noopener">Irrig. Drain. 2026</a></div>
@@ -317,60 +320,61 @@
       <h3><span class="num">3</span>Learn and Predict</h3>
       <div class="figs">
         <figure><img src="assets/research/p3-a.jpg" alt="CNN-Koopman autoencoder architecture" loading="lazy"><figcaption>CNN–Koopman autoencoder</figcaption></figure>
-        <figure><img src="assets/research/p3-b.jpg" alt="Learned Koopman modes of upper-airway flow" loading="lazy"><figcaption>Learned flow modes</figcaption></figure>
-        <figure><img src="assets/research/p3-c.jpg" alt="Flow fields of RSM, Kriging and ANN optimized pumps" loading="lazy"><figcaption>Surrogate optimization</figcaption></figure>
       </div>
       <p class="tagline">Compress the physics into fast, interpretable models for diagnosis, prediction and design exploration.</p>
-      <div class="tags"><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Phys. Fluids 2026</a><a href="#publications">CBM (submitted)</a><a href="#publications">JAFM (in revision)</a></div>
+      <div class="tags"><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Phys. Fluids 2026</a><a href="#under-review">CBM (submitted)</a><a href="#under-review">JAFM (in revision)</a></div>
     </article>
   </div>
-  <div class="vision"><span class="vlabel">Long-term vision</span>Validated flow twins for engineering systems, from pumps and propulsors to biomedical devices, that are measured, simulated and learned, so that designers and operators can act on them with confidence.</div>
+  <div class="vision"><span class="vlabel">Long-term vision</span>Validated flow twins, from pumps and propulsors to biomedical devices, that designers, operators and clinicians can act on with confidence.</div>
 
-  <div class="topics">
-    <div class="topic t1">
-      <h4>Biofluids and medical twins</h4>
-      <ul>
-        <li><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Koopman ROM for OSA</a> <span>Phys. Fluids ’26</span></li>
-        <li><a href="#publications">Patient-specific breathing waveforms</a> <span>CBM, submitted</span></li>
-        <li><a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">OSA by BMI, breathing diagram</a> <span>Phys. Fluids ’24</span></li>
-        <li><a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener">Thrombin injection outcomes</a> <span>JTH ’26</span></li>
-        <li><a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Thrombosis models</a> <span>Phys. Fluids ’25</span></li>
-        <li><a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Ureteral stent flow and encrustation</a> <span>Sci. Rep. ’25</span></li>
-        <li><a href="https://doi.org/10.1007/s00345-024-04920-7" target="_blank" rel="noopener">Renovated double J stents</a> <span>World J. Urol. ’24</span></li>
-      </ul>
+  <details>
+    <summary class="meta">Publications by research theme</summary>
+    <div class="topics">
+      <div class="topic t1">
+        <h4>Biofluids and medical twins</h4>
+        <ul>
+          <li><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Koopman ROM for OSA</a> <span>Phys. Fluids ’26</span></li>
+          <li><a href="#under-review">Patient-specific breathing waveforms</a> <span>CBM, submitted</span></li>
+          <li><a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">OSA by BMI, breathing diagram</a> <span>Phys. Fluids ’24</span></li>
+          <li><a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener">Thrombin injection outcomes</a> <span>JTH ’26</span></li>
+          <li><a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Thrombosis models</a> <span>Phys. Fluids ’25</span></li>
+          <li><a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Ureteral stent flow and encrustation</a> <span>Sci. Rep. ’25</span></li>
+          <li><a href="https://doi.org/10.1007/s00345-024-04920-7" target="_blank" rel="noopener">Renovated double J stents</a> <span>World J. Urol. ’24</span></li>
+        </ul>
+      </div>
+      <div class="topic t2">
+        <h4>Pumps, propulsion and hydraulic systems</h4>
+        <ul>
+          <li><a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">Hubless rim-driven propeller ducts</a> <span>JMST ’26</span></li>
+          <li><a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">Rim-driven pump for firefighting drones</a> <span>JMST ’26</span></li>
+          <li><a href="https://doi.org/10.1002/ird.70189" target="_blank" rel="noopener">Double-volute pump design</a> <span>Irrig. Drain. ’26</span></li>
+          <li><a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">Cavitation and erosion</a> <span>AEJ ’25 · Phys. Fluids ’24</span></li>
+          <li><a href="https://doi.org/10.1002/ird.3119" target="_blank" rel="noopener">Solid–liquid two-phase flow</a> <span>Irrig. Drain. ’25</span></li>
+          <li><a href="https://doi.org/10.1063/5.0243408" target="_blank" rel="noopener">Optimized impeller, experiment</a> <span>Phys. Fluids ’24</span></li>
+          <li><a href="https://doi.org/10.47176/jafm.18.9.3428" target="_blank" rel="noopener">Back-turn booster operation</a> <span>JAFM ’25</span></li>
+        </ul>
+      </div>
+      <div class="topic t3">
+        <h4>Data-driven modeling and optimization</h4>
+        <ul>
+          <li><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">CNN–Koopman autoencoder</a> <span>Phys. Fluids ’26</span></li>
+          <li><a href="#under-review">Multi-surrogate pump optimization</a> <span>JAFM, in revision</span></li>
+          <li><a href="#publications">RSM + CFD efficiency optimization</a> <span>JPME ’26</span></li>
+          <li><a href="https://doi.org/10.4081/jae.2026.2241" target="_blank" rel="noopener">Taguchi smart-farm microclimate</a> <span>J. Agric. Eng. ’26</span></li>
+          <li><a href="#conferences">CNN-KAE OSA index prediction</a> <span>NCFE ’26</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="topic t2">
-      <h4>Pumps, propulsion and hydraulic systems</h4>
-      <ul>
-        <li><a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">Hubless rim-driven propeller ducts</a> <span>JMST ’26</span></li>
-        <li><a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">Rim-driven pump for firefighting drones</a> <span>JMST ’26</span></li>
-        <li><a href="https://doi.org/10.1002/ird.70189" target="_blank" rel="noopener">Double-volute pump design</a> <span>Irrig. Drain. ’26</span></li>
-        <li><a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">Cavitation and erosion</a> <span>AEJ ’25 · Phys. Fluids ’24</span></li>
-        <li><a href="https://doi.org/10.1002/ird.3119" target="_blank" rel="noopener">Solid–liquid two-phase flow</a> <span>Irrig. Drain. ’25</span></li>
-        <li><a href="https://doi.org/10.1063/5.0243408" target="_blank" rel="noopener">Optimized impeller, experiment</a> <span>Phys. Fluids ’24</span></li>
-        <li><a href="https://doi.org/10.47176/jafm.18.9.3428" target="_blank" rel="noopener">Back-turn booster operation</a> <span>JAFM ’25</span></li>
-      </ul>
-    </div>
-    <div class="topic t3">
-      <h4>Data-driven modeling and optimization</h4>
-      <ul>
-        <li><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">CNN–Koopman autoencoder</a> <span>Phys. Fluids ’26</span></li>
-        <li><a href="#publications">Multi-surrogate pump optimization</a> <span>JAFM, in revision</span></li>
-        <li><a href="#publications">RSM + CFD efficiency optimization</a> <span>JPME ’26</span></li>
-        <li><a href="https://doi.org/10.4081/jae.2026.2241" target="_blank" rel="noopener">Taguchi smart-farm microclimate</a> <span>J. Agric. Eng. ’26</span></li>
-        <li><a href="#conferences">CNN-KAE OSA index prediction</a> <span>NCFE ’26</span></li>
-      </ul>
-    </div>
-  </div>
+  </details>
 </section>
 
 <section id="publications">
   <h2>Journal Publications</h2>
-  <p class="meta">Peer-reviewed journal articles. * denotes co-first authorship. See also <a href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  <p class="meta">Peer-reviewed journal articles, newest first. * denotes co-first authorship. See also <a href="https://scholar.google.com/citations?hl=en&amp;user=re2yAfAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
   <div class="year">2026</div>
-  <ol class="pubs">
-    <li><img class="thumb" src="assets/pubs/jpme-double-volute.jpg" alt="Eddy-viscosity contours in the double-volute pump" loading="lazy"><div class="txt"><span class="t">Efficiency Optimization of a Double Volute Centrifugal Pump based on Response Surface and Computational Fluid Dynamics.</span> Zhang, J., Rakibuzzaman, M., Zhou, L., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. <em>Proceedings of the Institution of Mechanical Engineers, Part E: Journal of Process Mechanical Engineering</em>, accepted (December 2026).</div></li>
+  <ol class="pubs numbered">
+    <li><img class="thumb" src="assets/pubs/jpme-double-volute.jpg" alt="Eddy-viscosity contours in the double-volute pump" loading="lazy"><div class="txt"><span class="t">Efficiency Optimization of a Double Volute Centrifugal Pump based on Response Surface and Computational Fluid Dynamics.</span> Zhang, J., Rakibuzzaman, M., Zhou, L., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. <em>Proceedings of the Institution of Mechanical Engineers, Part E: Journal of Process Mechanical Engineering</em>. <span class="status">Accepted, Dec 2026</span></div></li>
     <li><img class="thumb" src="assets/pubs/rim-driven-duct.jpg" alt="Hubless rim-driven propeller inside a duct" loading="lazy"><div class="txt"><span class="t">Numerical Approach to Performance Analysis of Modified Duct Shapes for Electric Hubless Rim-Driven Propellers.</span> <strong>Islam, M. D.</strong>, Lee, C. J., &amp; Kim, H. H. <em>Journal of Mechanical Science and Technology</em>. <a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">doi:10.1007/s12206-026-0817-5</a></div></li>
     <li><img class="thumb" src="assets/pubs/rim-driven-pump-drone.jpg" alt="Rim-driven pump for a firefighting drone" loading="lazy"><div class="txt"><span class="t">Numerical Study on the Blade Shape Optimization of a Rim-Driven Pump for High-Rise Firefighting Drones.</span> Jeong, J. M., Lee, C. J., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. <em>Journal of Mechanical Science and Technology</em>. <a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">doi:10.1007/s12206-026-0820-x</a></div></li>
     <li><img class="thumb" src="assets/pubs/smart-farm.jpg" alt="Container-type strawberry smart farm velocity and CO2 fields" loading="lazy"><div class="txt"><span class="t">Optimization of microclimate uniformity in a multi-layer container-type strawberry smart farm using CFD and the Taguchi method.</span> Jung, M. G.*, <strong>Islam, M. D.*</strong>, Jeong, J. M., Jeon, B. J., Lee, Y. K., Jeon, M. G., &amp; Kim, H. H. <em>Journal of Agricultural Engineering</em>, LVII, 2241. <a href="https://doi.org/10.4081/jae.2026.2241" target="_blank" rel="noopener">doi:10.4081/jae.2026.2241</a></div></li>
@@ -380,7 +384,7 @@
   </ol>
 
   <div class="year">2025</div>
-  <ol class="pubs">
+  <ol class="pubs numbered">
     <li><img class="thumb" src="assets/pubs/pof-thrombin.jpg" alt="Thrombosis model of a femoral artery pseudoaneurysm" loading="lazy"><div class="txt"><span class="t">Thrombin-induced thrombosis models for ultrasound-guided thrombin injection of femoral artery pseudoaneurysms.</span> Kang, H. J.*, <strong>Islam, M. D.*</strong>, Choi, Y. H., Lee, Y. K., Song, M. J., &amp; Kim, H. H. <em>Physics of Fluids</em>, 37(8). <a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">doi:10.1063/5.0279546</a></div></li>
     <li><img class="thumb" src="assets/pubs/scirep-stent.jpg" alt="Ureteral stent in an in-vitro urinary tract model" loading="lazy"><div class="txt"><span class="t">Experimental and CFD analysis of flow impediments and encrustation in ureteral stents using in vitro urinary tract model.</span> <strong>Islam, M. D.</strong>, Kang, H. J., Tae, S. J., Kim, K. W., Choi, Y. H., Lee, S. B., Rakibuzzaman, M., Kim, M. U., &amp; Kim, H. H. <em>Scientific Reports</em>, 15(1), 22034. <a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">doi:10.1038/s41598-025-04248-1</a></div></li>
     <li><img class="thumb" src="assets/pubs/jafm-booster.jpg" alt="Booster pump system schematic" loading="lazy"><div class="txt"><span class="t">Back-turn Approach for Optimal Operation of Booster Pump Systems.</span> Bae, Y. S., <strong>Islam, M. D.</strong>, Choi, Y. D., Kang, H. J., Tae, S. J., &amp; Kim, H. H. <em>Journal of Applied Fluid Mechanics</em>, 18(9), 2202–2211. <a href="https://doi.org/10.47176/jafm.18.9.3428" target="_blank" rel="noopener">doi:10.47176/jafm.18.9.3428</a></div></li>
@@ -391,7 +395,7 @@
   </ol>
 
   <div class="year">2024</div>
-  <ol class="pubs">
+  <ol class="pubs numbered">
     <li><img class="thumb" src="assets/pubs/pof-impeller-exp.jpg" alt="Optimized impeller with performance curves" loading="lazy"><div class="txt"><span class="t">Optimized impeller hydraulic performance of submersible drainage pumps: An experimental study.</span> Rakibuzzaman, M., Kim, H. H., <strong>Islam, M. D.</strong>, Suh, S. H., Zhou, L., &amp; Roshid, M. H. O. <em>Physics of Fluids</em>, 36(12). <a href="https://doi.org/10.1063/5.0243408" target="_blank" rel="noopener">doi:10.1063/5.0243408</a></div></li>
     <li><img class="thumb" src="assets/pubs/pof-osa-bmi.jpg" alt="Pressure distribution in a patient-specific upper airway" loading="lazy"><div class="txt"><span class="t">A new approach to evaluate obstructive sleep apnea according to body mass index using breathing diagram.</span> <strong>Islam, M. D.</strong>, Kim, J. S., Jeon, S. J., Kang, H. J., Kim, K. W., Jeon, M. G., et al. <em>Physics of Fluids</em>, 36(9), 091903. <a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">doi:10.1063/5.0223081</a></div></li>
     <li><img class="thumb" src="assets/pubs/pof-cavitation-num.jpg" alt="Numerical cavitation study of a drainage pump" loading="lazy"><div class="txt"><span class="t">Effects of cavitation and erosion on submersible drainage pumps: A numerical study.</span> Rakibuzzaman, M., Kim, H. H., Suh, S. H., <strong>Islam, M. D.</strong>, &amp; Zhou, L. <em>Physics of Fluids</em>, 36(8). <a href="https://doi.org/10.1063/5.0223126" target="_blank" rel="noopener">doi:10.1063/5.0223126</a></div></li>
@@ -399,45 +403,21 @@
   </ol>
 
   <div class="year">2023</div>
-  <ol class="pubs">
+  <ol class="pubs numbered">
     <li><img class="thumb" src="assets/pubs/jnano-biopolymer.jpg" alt="Biopolymer chain and drug capsule" loading="lazy"><div class="txt"><span class="t">The Development of Eco-Friendly Biopolymers for Use in Tissue Engineering and Drug Delivery.</span> Mahmud, M. Z. A., <strong>Islam, M. D.</strong>, &amp; Mobarak, M. H. <em>Journal of Nanomaterials</em>, 2023(1), 9270064. <a href="https://doi.org/10.1155/2023/9270064" target="_blank" rel="noopener">doi:10.1155/2023/9270064</a></div></li>
     <li><img class="thumb" src="assets/pubs/jmbbm-composites.jpg" alt="Layered natural fiber epoxy composite" loading="lazy"><div class="txt"><span class="t">Analysis of epoxy composites reinforced with jute, banana, and coconut fibers and enhanced with Rubik's layer.</span> Al Mahmud, M. Z., <strong>Islam, M. D.</strong>, &amp; Rabbi, S. F. <em>Journal of the Mechanical Behavior of Biomedical Materials</em>, 147, 106151. <a href="https://doi.org/10.1016/j.jmbbm.2023.106151" target="_blank" rel="noopener">doi:10.1016/j.jmbbm.2023.106151</a></div></li>
   </ol>
 
-  <div class="year">Manuscripts under review and in preparation</div>
+  <div class="year" id="under-review">Under review</div>
   <ol class="pubs">
-    <li><img class="thumb" src="assets/pubs/ksme2026-breathing.jpg" alt="Patient-specific breathing waveform and upper-airway pressure field" loading="lazy"><div class="txt"><span class="t">CFD analysis of upper-airway breathing power with patient-specific waveform boundary conditions across obstructive sleep apnea severity.</span> <strong>Islam, M. D.</strong>, Choi, Y. H., Kim, G. J., Kang, H., Koo, B., Kim, M. U., Lee, J., Koo, D. L., Jeon, M. G., &amp; Kim, H. H. <em>Computers in Biology and Medicine</em>, submitted.</div></li>
-    <li><img class="thumb" src="assets/pubs/jafm-multi-surrogate.jpg" alt="Surrogate-model optimization of a double-volute pump" loading="lazy"><div class="txt"><span class="t">Multi-Surrogate Optimization and Hydraulic Analysis of a High-Head Double-Volute Centrifugal Pump.</span> Rakibuzzaman, M., Zhang, J., <strong>Islam, M. D.</strong>, Zhou, L., &amp; Kim, H. H. <em>Journal of Applied Fluid Mechanics</em>, under review (first revision).</div></li>
+    <li><img class="thumb" src="assets/pubs/ksme2026-breathing.jpg" alt="Patient-specific breathing waveform and upper-airway pressure field" loading="lazy"><div class="txt"><span class="t">CFD analysis of upper-airway breathing power with patient-specific waveform boundary conditions across obstructive sleep apnea severity.</span> <strong>Islam, M. D.</strong>, Choi, Y. H., Kim, G. J., Kang, H., Koo, B., Kim, M. U., Lee, J., Koo, D. L., Jeon, M. G., &amp; Kim, H. H. <em>Computers in Biology and Medicine</em>. <span class="status">Submitted</span></div></li>
+    <li><img class="thumb" src="assets/pubs/jafm-multi-surrogate.jpg" alt="Surrogate-model optimization of a double-volute pump" loading="lazy"><div class="txt"><span class="t">Multi-Surrogate Optimization and Hydraulic Analysis of a High-Head Double-Volute Centrifugal Pump.</span> Rakibuzzaman, M., Zhang, J., <strong>Islam, M. D.</strong>, Zhou, L., &amp; Kim, H. H. <em>Journal of Applied Fluid Mechanics</em>. <span class="status">Under review, first revision</span></div></li>
   </ol>
-  <ul class="entries">
-    <li><span class="t">Coupled effects of phase migration and viscous dissipation on the thermo-hydrodynamic performance of a high-viscosity multiphase crushing pump.</span><span class="meta">Manuscript in preparation.</span></li>
-  </ul>
-</section>
-
-<section id="proceedings">
-  <h2>Conference Proceedings</h2>
-
-  <div class="year">International proceedings</div>
-  <ol class="pubs">
-    <li><img class="thumb" src="assets/pubs/jpcs-double-volute.jpg" alt="Double-volute centrifugal pump model and cross-section" loading="lazy"><div class="txt"><span class="t">Numerical study on design optimization of a double volute centrifugal pump.</span> Zhang, J., Rakibuzzaman, M., Zhou, L., &amp; <strong>Islam, M. D.</strong> <em>Journal of Physics: Conference Series</em>, 3347(1), 012002, 2026. <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=re2yAfAAAAAJ&amp;sortby=pubdate&amp;citation_for_view=re2yAfAAAAAJ:-f6ydRqryjwC" target="_blank" rel="noopener">Google Scholar</a></div></li>
-  </ol>
-
-  <div class="year">Domestic proceedings (Korea)</div>
-  <p class="meta">Published in the proceedings of the Korean Society for Fluid Machinery (KSFM) and the Korean Society of Mechanical Engineers (KSME), indexed in DBpia. Original Korean titles are shown beneath the English titles.</p>
-  <ol class="entries plist">
-    <li><span class="t">CFD Analysis of Duct Shape Effects on Thrust in Electric Hubless Rim-Driven Propellers</span><span class="ko">CFD를 이용한 허브리스 림 추진기의 덕트 형상의 추력 영향 연구</span><strong>Islam, M. D.</strong>, Kang, H. J., Lee, C. J., &amp; Kim, H. H. <em>Proceedings of the Korean Society for Fluid Machinery</em>, 2025 Winter Conference, pp. 44–45, Dec 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12566042" target="_blank" rel="noopener">DBpia</a> <span class="muted">· KSFM Best Presentation Award</span></li>
-    <li><span class="t">Optimization of Cultivation Environment in Strawberry Smart Farms Using the Taguchi Method and RSM</span><span class="ko">Taguchi 기법과 RSM을 이용한 딸기 스마트팜 재배 환경 개선 연구</span>Jung, M. G., Jeong, J. M., Kang, H. J., <strong>Islam, M. D.</strong>, Lee, Y. K., Jeon, B. J., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2025 Annual Meeting (80th Anniversary), pp. 2066–2067, Dec 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12559275" target="_blank" rel="noopener">DBpia</a></li>
-    <li><span class="t">CFD Analysis on the Blade Performance of a Rim-Driven Pump for Firefighting Drones</span><span class="ko">소방 드론용 Rim-Driven Pump 날개 성능의 CFD 해석 연구</span>Jeong, J. M., Kim, G. J., Jung, M. G., Lee, C. J., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2025 Annual Meeting (80th Anniversary), pp. 2051–2053, Dec 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12559269" target="_blank" rel="noopener">DBpia</a></li>
-    <li><span class="t">CFD Analysis of a Smart Farm Area to Improve Strawberry Cultivation</span><span class="ko">CFD 해석을 이용한 스마트팜 딸기 재배 환경 개선에 관한 연구</span>Kang, H. J., <strong>Islam, M. D.</strong>, Jeon, B. J., Lee, Y. K., &amp; Kim, H. H. <em>Proceedings of the Korean Society for Fluid Machinery</em>, 2025 Summer Conference, pp. 260–261, Jun 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12290690" target="_blank" rel="noopener">DBpia</a></li>
-    <li><span class="t">CFD Analysis of 3D Computational Complex-Shape Pseudoaneurysm Models Using Plasma</span><span class="ko">혈장을 이용한 복합 형상 가성동맥류 3D 전산 모델의 CFD 분석 연구</span>Kang, H. J., <strong>Islam, M. D.</strong>, Lee, Y. K., Choi, Y. H., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em> Fluid Engineering Division, 2025 Spring Conference, pp. 88–89, Apr 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12243614" target="_blank" rel="noopener">DBpia</a></li>
-    <li><span class="t">CFD Analysis of Air-Conditioning Optimization in a Strawberry Smart Farm for Enhanced Growth Conditions</span><span class="ko">재배 환경 개선을 위한 전산유동해석 기반 최적의 딸기 스마트팜 공조시스템 위치에 관한 연구</span>Kang, H. J., Tae, S. J., <strong>Islam, M. D.</strong>, Ahn, S. Y., Cha, Y. J., Jeon, B. J., &amp; Kim, H. H. <em>Proceedings of the Korean Society for Fluid Machinery</em>, 2024 Winter Conference, pp. 567–568, Dec 2024. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12094752" target="_blank" rel="noopener">DBpia</a></li>
-    <li><span class="t">Experimental Analysis of Ultrasound-Guided Thrombin Injection Outcomes for Complex-Shape Pseudoaneurysms of the Femoral Artery</span><span class="ko">대퇴동맥의 복합형상 가성동맥류 치료를 위한 UGTI 주입 결과의 실험적 분석</span>Tae, S. J., Kang, H. J., <strong>Islam, M. D.</strong>, Cho, S., Lee, J. K., Kim, K. W., Choi, Y. H., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2024 Annual Meeting, pp. 1142–1144, Nov 2024. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12085712" target="_blank" rel="noopener">DBpia</a></li>
-    <li><span class="t">Flow Performance and Encrustation Analysis at Ureteral Stents Using an In Vitro Urinary System</span><span class="ko">체외 비뇨기 시스템을 사용한 요관 스텐트의 유동 성능 및 피막 분석</span><strong>Islam, M. D.</strong>, Kang, H. J., Tae, S. J., Kim, K. W., Choi, Y. H., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2024 Annual Meeting, pp. 1136–1137, Nov 2024. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12085708" target="_blank" rel="noopener">DBpia</a></li>
-  </ol>
+  <p class="meta"><strong>In preparation:</strong> Coupled effects of phase migration and viscous dissipation on the thermo-hydrodynamic performance of a high-viscosity multiphase crushing pump.</p>
 </section>
 
 <section id="conferences">
-  <h2>Conference Presentations</h2>
+  <h2>Conferences</h2>
 
   <h3>International conferences and workshops</h3>
   <ul class="dated">
@@ -448,7 +428,7 @@
     <li><span class="d">2024</span><span><strong>Analysis of Encrustation Formation in Four Types of Ureteral Stents Using an In Vitro Urinary Model.</strong> <a href="https://www.ictam2024.org/" target="_blank" rel="noopener">ICTAM 2024</a>, South Korea, August 25–30, 2024.</span></li>
   </ul>
 
-  <h3>Domestic conferences and international sessions</h3>
+  <h3>Domestic conferences and international sessions (Korea)</h3>
   <ul class="dated">
     <li><span class="d">2026</span><span><strong>Performance Optimization of a Double-Volute Centrifugal Pump Using CFD and RSM</strong> (CFD와 RSM을 이용한 이중 볼류트 원심펌프의 성능 최적화). Oral presentation, <a href="https://ksfm.org/" target="_blank" rel="noopener">Korean Society for Fluid Machinery 2026 Winter Conference</a> (30th anniversary), Sheraton Jeju, South Korea, December 1–5, 2026. Paper KSFM2026-20301.</span></li>
     <li><span class="d">2026</span><span><strong>Does Breathing Waveform Matter? Effect of Patient-Specific Waveform Boundary Conditions on CFD-Based Breathing Power and OSA Severity Prediction.</strong> International session, <a href="https://www.ksme.or.kr/" target="_blank" rel="noopener">Korean Society of Mechanical Engineers Annual Meeting 2026</a>, ICC Jeju, South Korea, November 11–14, 2026. Paper P00125.</span></li>
@@ -458,15 +438,34 @@
     <li><span class="d">2024</span><span><strong>Analysis of Encrustation Formation at a Double J Stent with a Controlled Flow Rate Using an In Vitro Bladder Model.</strong> <a href="https://besco.or.kr/" target="_blank" rel="noopener">Biomedical Engineering Society for Circulatory Disorders Summer Conference</a>, South Korea, March 4–6, 2024.</span></li>
     <li><span class="d">2023</span><span><strong>A Study on Renovated Double J Stent for Urine Drainage Performance.</strong> International session, <a href="https://ksme.or.kr/conference/conference01_1.asp?AC=0&amp;sub_param=1&amp;top_param=1" target="_blank" rel="noopener">Korean Society of Mechanical Engineers Annual Meeting</a>, South Korea, November 1–4, 2023.</span></li>
   </ul>
+
+  <h3 id="proceedings">Conference proceedings</h3>
+  <ol class="pubs">
+    <li><img class="thumb" src="assets/pubs/jpcs-double-volute.jpg" alt="Double-volute centrifugal pump model and cross-section" loading="lazy"><div class="txt"><span class="t">Numerical study on design optimization of a double volute centrifugal pump.</span> Zhang, J., Rakibuzzaman, M., Zhou, L., &amp; <strong>Islam, M. D.</strong> <em>Journal of Physics: Conference Series</em>, 3347(1), 012002, 2026. <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=re2yAfAAAAAJ&amp;sortby=pubdate&amp;citation_for_view=re2yAfAAAAAJ:-f6ydRqryjwC" target="_blank" rel="noopener">Google Scholar</a></div></li>
+  </ol>
+
+  <details>
+    <summary class="meta">Domestic proceedings (KSFM and KSME, indexed in DBpia): 8 papers</summary>
+    <ol class="entries plist" style="margin-top:12px;">
+      <li><span class="t">CFD Analysis of Duct Shape Effects on Thrust in Electric Hubless Rim-Driven Propellers</span><span class="ko">CFD를 이용한 허브리스 림 추진기의 덕트 형상의 추력 영향 연구</span><strong>Islam, M. D.</strong>, Kang, H. J., Lee, C. J., &amp; Kim, H. H. <em>Proceedings of the Korean Society for Fluid Machinery</em>, 2025 Winter Conference, pp. 44–45, Dec 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12566042" target="_blank" rel="noopener">DBpia</a> <span class="muted">· KSFM Best Presentation Award</span></li>
+      <li><span class="t">Optimization of Cultivation Environment in Strawberry Smart Farms Using the Taguchi Method and RSM</span><span class="ko">Taguchi 기법과 RSM을 이용한 딸기 스마트팜 재배 환경 개선 연구</span>Jung, M. G., Jeong, J. M., Kang, H. J., <strong>Islam, M. D.</strong>, Lee, Y. K., Jeon, B. J., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2025 Annual Meeting (80th Anniversary), pp. 2066–2067, Dec 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12559275" target="_blank" rel="noopener">DBpia</a></li>
+      <li><span class="t">CFD Analysis on the Blade Performance of a Rim-Driven Pump for Firefighting Drones</span><span class="ko">소방 드론용 Rim-Driven Pump 날개 성능의 CFD 해석 연구</span>Jeong, J. M., Kim, G. J., Jung, M. G., Lee, C. J., <strong>Islam, M. D.</strong>, &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2025 Annual Meeting (80th Anniversary), pp. 2051–2053, Dec 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12559269" target="_blank" rel="noopener">DBpia</a></li>
+      <li><span class="t">CFD Analysis of a Smart Farm Area to Improve Strawberry Cultivation</span><span class="ko">CFD 해석을 이용한 스마트팜 딸기 재배 환경 개선에 관한 연구</span>Kang, H. J., <strong>Islam, M. D.</strong>, Jeon, B. J., Lee, Y. K., &amp; Kim, H. H. <em>Proceedings of the Korean Society for Fluid Machinery</em>, 2025 Summer Conference, pp. 260–261, Jun 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12290690" target="_blank" rel="noopener">DBpia</a></li>
+      <li><span class="t">CFD Analysis of 3D Computational Complex-Shape Pseudoaneurysm Models Using Plasma</span><span class="ko">혈장을 이용한 복합 형상 가성동맥류 3D 전산 모델의 CFD 분석 연구</span>Kang, H. J., <strong>Islam, M. D.</strong>, Lee, Y. K., Choi, Y. H., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em> Fluid Engineering Division, 2025 Spring Conference, pp. 88–89, Apr 2025. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12243614" target="_blank" rel="noopener">DBpia</a></li>
+      <li><span class="t">CFD Analysis of Air-Conditioning Optimization in a Strawberry Smart Farm for Enhanced Growth Conditions</span><span class="ko">재배 환경 개선을 위한 전산유동해석 기반 최적의 딸기 스마트팜 공조시스템 위치에 관한 연구</span>Kang, H. J., Tae, S. J., <strong>Islam, M. D.</strong>, Ahn, S. Y., Cha, Y. J., Jeon, B. J., &amp; Kim, H. H. <em>Proceedings of the Korean Society for Fluid Machinery</em>, 2024 Winter Conference, pp. 567–568, Dec 2024. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12094752" target="_blank" rel="noopener">DBpia</a></li>
+      <li><span class="t">Experimental Analysis of Ultrasound-Guided Thrombin Injection Outcomes for Complex-Shape Pseudoaneurysms of the Femoral Artery</span><span class="ko">대퇴동맥의 복합형상 가성동맥류 치료를 위한 UGTI 주입 결과의 실험적 분석</span>Tae, S. J., Kang, H. J., <strong>Islam, M. D.</strong>, Cho, S., Lee, J. K., Kim, K. W., Choi, Y. H., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2024 Annual Meeting, pp. 1142–1144, Nov 2024. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12085712" target="_blank" rel="noopener">DBpia</a></li>
+      <li><span class="t">Flow Performance and Encrustation Analysis at Ureteral Stents Using an In Vitro Urinary System</span><span class="ko">체외 비뇨기 시스템을 사용한 요관 스텐트의 유동 성능 및 피막 분석</span><strong>Islam, M. D.</strong>, Kang, H. J., Tae, S. J., Kim, K. W., Choi, Y. H., &amp; Kim, H. H. <em>Proceedings of the Korean Society of Mechanical Engineers</em>, 2024 Annual Meeting, pp. 1136–1137, Nov 2024. <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12085708" target="_blank" rel="noopener">DBpia</a></li>
+    </ol>
+  </details>
 </section>
 
 <section id="projects">
   <h2>Research Projects</h2>
   <ul class="entries">
-    <li><span class="t">GPP Overseas Joint Research Program — Tokyo City University</span><span class="meta">GADIST, Gyeongsang National University · Jan 17–31, 2027</span><br>Research stay at the <a href="https://grp.tcu.ac.jp/fluideng/" target="_blank" rel="noopener">Fluid Engineering Laboratory</a> (Prof. Koichi Nishibe), <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, Japan: joint research on firefighting fluid machinery and experimental and analysis methods.</li>
+    <li><span class="t">GPP Overseas Joint Research Program — Tokyo City University</span><span class="meta">GADIST, Gyeongsang National University · Upcoming, Jan 17–31, 2027</span><br>Research stay at the <a href="https://grp.tcu.ac.jp/fluideng/" target="_blank" rel="noopener">Fluid Engineering Laboratory</a> (Prof. Koichi Nishibe), <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, Japan: joint research on firefighting fluid machinery and experimental and analysis methods.</li>
     <li><span class="t">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems</span><span class="meta">Korea–Switzerland international collaboration · Nov 2026–Oct 2029</span><br>Transient (start-up, shutdown and load-change) operation of water energy storage systems, combining CFD and experimental analysis with AI-based risk mapping to support safer and more reliable operation.</li>
-    <li><span class="t">3D Upper Airway Medical Twin for Non-invasive OSA Diagnosis</span><span class="meta">Glocal R&amp;D Research Center · Ongoing, 2025–present</span><br>CFD-based upper-airway modeling, patient-specific breathing analysis, and reduced-order prediction using Koopman and CNN-based methods.</li>
-    <li><span class="t">Global Aerospace Digital Composites Pioneering Research</span><span class="meta">GADIST Research Center, Gyeongsang National University · Ongoing, 2025–present</span><br>Research support at the intersection of computational engineering, aerospace systems, digital analysis, and advanced composite applications.</li>
+    <li><span class="t">3D Upper Airway Medical Twin for Non-invasive OSA Diagnosis</span><span class="meta">Glocal R&amp;D Research Center · 2025–present</span><br>CFD-based upper-airway modeling, patient-specific breathing analysis, and reduced-order prediction using Koopman and CNN-based methods.</li>
+    <li><span class="t">Global Aerospace Digital Composites Pioneering Research</span><span class="meta">GADIST Research Center, Gyeongsang National University · 2025–present</span><br>Research support at the intersection of computational engineering, aerospace systems, digital analysis, and advanced composite applications.</li>
     <li><span class="t">Rim-Driven Pump Equipped Firefighting Drone</span><span class="meta">College of Space and Aeronautics Research Center, GNU · 2025–2026</span><br>Hydraulic performance analysis and shape optimization of rim-driven pumping systems for high-rise firefighting applications.</li>
     <li><span class="t">CFD Analysis for Small-Hydropower By-Pass Piping</span><span class="meta">K-water · 2025</span><br>Computational assessment of internal flow behavior and hydraulic performance for small-hydropower by-pass piping systems.</li>
     <li><span class="t">Optimal Thrombin Injection for Femoral Artery Pseudoaneurysm</span><span class="meta">National Research Foundation of Korea · 2023–2025</span><br>In-vitro and computational investigation of injection location, thrombosis behavior, treatment success, and embolism risk.</li>
@@ -480,56 +479,47 @@
     <div>
       <h3>Education</h3>
       <ul class="entries">
-        <li><span class="t">Ph.D., Mechanical and Aerospace Engineering</span><span class="meta"><a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">Gyeongsang National University</a>, South Korea · 2025–present</span></li>
-        <li><span class="t">M.Sc., Mechanical Engineering</span><span class="meta"><a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">Gyeongsang National University</a> · 2023–2025 · CGPA 4.21/4.50</span></li>
-        <li><span class="t">M.Sc. coursework, Mechanical Engineering</span><span class="meta"><a href="https://www.duet.ac.bd/" target="_blank" rel="noopener">Dhaka University of Engineering &amp; Technology</a> · 2019–2021 · CGPA 3.83/4.00</span></li>
+        <li><span class="t">Ph.D., Mechanical and Aerospace Engineering</span><span class="meta"><a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">Gyeongsang National University</a>, South Korea · Sep 2025–present</span></li>
+        <li><span class="t">M.Sc., Mechanical Engineering</span><span class="meta"><a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">Gyeongsang National University</a>, South Korea · Sep 2023–Aug 2025 · CGPA 4.21/4.50</span></li>
+        <li><span class="t">M.Sc. coursework, Mechanical Engineering</span><span class="meta"><a href="https://www.duet.ac.bd/" target="_blank" rel="noopener">Dhaka University of Engineering &amp; Technology</a>, Bangladesh · 2019–2021 · CGPA 3.83/4.00</span></li>
         <li><span class="t">B.Sc., Mechanical Engineering</span><span class="meta"><a href="https://www.iubat.edu/" target="_blank" rel="noopener">IUBAT</a>, Bangladesh · 2014–2017 · CGPA 3.84/4.00 · Ranked 1st of 92</span></li>
-        <li><span class="t">Higher Secondary Certificate (HSC), Science</span><span class="meta"><a href="https://www.aucm.edu.bd/" target="_blank" rel="noopener">Agricultural University College</a>, Mymensingh, Bangladesh · GPA 5.00/5.00</span></li>
-        <li><span class="t">Secondary School Certificate (SSC), Science</span><span class="meta"><a href="http://vietkandischoolandcollege.edu.bd/" target="_blank" rel="noopener">Vietkandi High School</a>, Phulpur, Mymensingh, Bangladesh · GPA 5.00/5.00</span></li>
       </ul>
     </div>
     <div>
       <h3>Experience</h3>
       <ul class="entries">
-        <li><span class="t">Research Assistant (GPP Overseas Joint Research Program)</span><span class="meta"><a href="https://grp.tcu.ac.jp/fluideng/" target="_blank" rel="noopener">Fluid Engineering Laboratory</a> (Prof. Koichi Nishibe), Department of Mechanical Engineering, <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, Japan · Jan 17–31, 2027</span></li>
         <li><span class="t">Doctoral Researcher</span><span class="meta"><a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" target="_blank" rel="noopener">Flow Information Lab</a>, <a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">GNU</a> · Sep 2025–present</span></li>
         <li><span class="t">Graduate Research Assistant</span><span class="meta"><a href="https://sites.google.com/gnu.ac.kr/flow-information-lab" target="_blank" rel="noopener">Flow Information Lab</a>, <a href="https://www.gnu.ac.kr/eng/main.do" target="_blank" rel="noopener">GNU</a> · Sep 2023–Aug 2025</span></li>
-        <li><span class="t">Senior Lecturer</span><span class="meta"><a href="https://www.iubat.edu/" target="_blank" rel="noopener">IUBAT</a>, Bangladesh · Jan 2022–Aug 2023</span></li>
-        <li><span class="t">Lecturer</span><span class="meta"><a href="https://www.iubat.edu/" target="_blank" rel="noopener">IUBAT</a>, Bangladesh · Jan 2020–Dec 2021</span></li>
+        <li><span class="t">Senior Lecturer, Mechanical Engineering</span><span class="meta"><a href="https://www.iubat.edu/" target="_blank" rel="noopener">IUBAT</a>, Bangladesh · Jan 2022–Aug 2023</span></li>
+        <li><span class="t">Lecturer, Mechanical Engineering</span><span class="meta"><a href="https://www.iubat.edu/" target="_blank" rel="noopener">IUBAT</a>, Bangladesh · Jan 2020–Dec 2021</span></li>
         <li><span class="t">Assistant Engineer (Mechanical)</span><span class="meta"><a href="https://shamsengineering.com/" target="_blank" rel="noopener">Shams Engineering</a>, Bangladesh · Jan–Dec 2019</span></li>
-        <li><span class="t">Instructor (Mechanical Technology)</span><span class="meta"><a href="https://institution.bd/eiin/136121" target="_blank" rel="noopener">Pubergaon Polytechnic Institute (PPI)</a>, Narayanganj, Bangladesh · Jan–Dec 2018</span></li>
-        <li><span class="t">Trainee Intern (Refrigerator Manufacturing)</span><span class="meta"><a href="https://ministerbd.com/" target="_blank" rel="noopener">Minister Hi-Tech Park Limited</a>, Bangladesh · Sep–Dec 2017</span></li>
+        <li><span class="t">Instructor (Mechanical Technology)</span><span class="meta"><a href="https://institution.bd/eiin/136121" target="_blank" rel="noopener">Pubergaon Polytechnic Institute</a>, Bangladesh · Jan–Dec 2018</span></li>
       </ul>
     </div>
   </div>
 
   <h3>Skills</h3>
-  <ul>
-    <li><strong>CFD:</strong> ANSYS CFX, ICEM CFD, SpaceClaim, Workbench</li>
+  <ul class="skills">
+    <li><strong>CFD and CAD:</strong> ANSYS CFX, ICEM CFD, SpaceClaim, Workbench, NX, SolidWorks, AutoCAD</li>
     <li><strong>Experimental:</strong> PIV, in-vitro flow testing, model validation</li>
-    <li><strong>Programming and data:</strong> Python, MATLAB, R, Minitab</li>
-    <li><strong>Reduced-order modeling and optimization:</strong> DMD, Koopman methods, CNN autoencoders, response surface methodology, MOGA</li>
-    <li><strong>CAD:</strong> NX, SolidWorks, AutoCAD, SpaceClaim</li>
-    <li><strong>Scientific communication:</strong> LaTeX, Overleaf, technical figures and diagrams</li>
+    <li><strong>Data-driven modeling and optimization:</strong> DMD, Koopman methods, CNN autoencoders, response surface methodology, MOGA</li>
+    <li><strong>Programming and tools:</strong> Python, MATLAB, R, Minitab, LaTeX</li>
   </ul>
 
   <h3>Honors and awards</h3>
   <ul class="dated">
-    <li><span class="d">2026</span><span>Best Presentation Award (우수발표상), Korean Society for Fluid Machinery, 2025 Winter Conference paper (certificate no. 624, 2026-029)</span></li>
-    <li><span class="d">2026</span><span>Selected, 2026 GPP Overseas Joint Research Program, GADIST, Gyeongsang National University</span></li>
-    <li><span class="d">2026</span><span>Young Pioneer Researcher Award, Gyeongsang National University</span></li>
-    <li><span class="d">2026</span><span>Miyan Publications Rewards, IUBAT, Bangladesh</span></li>
-    <li><span class="d">2025</span><span>Best Presentation Award, 5th IAHR Asian Working Group Symposium (IAHR-Asia 2025)</span></li>
-    <li><span class="d">2025</span><span>Young Pioneer Researcher Award, Gyeongsang National University</span></li>
-    <li><span class="d">2025</span><span>Miyan Publications Rewards, IUBAT, Bangladesh</span></li>
+    <li><span class="d">2026</span><span>Best Presentation Award (우수발표상), Korean Society for Fluid Machinery, for the 2025 Winter Conference paper</span></li>
+    <li><span class="d">2026</span><span>Selected, GPP Overseas Joint Research Program, GADIST, Gyeongsang National University</span></li>
+    <li><span class="d">2025–26</span><span>Young Pioneer Researcher Award, Gyeongsang National University</span></li>
+    <li><span class="d">2025</span><span>Best Presentation Award, 5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems</span></li>
     <li><span class="d">2025–</span><span>GNU Fellowship, Gyeongsang National University</span></li>
-    <li><span class="d">2024</span><span>Miyan Publications Rewards, IUBAT, Bangladesh</span></li>
+    <li><span class="d">2024–26</span><span>Miyan Publications Rewards (three consecutive years), IUBAT, Bangladesh</span></li>
   </ul>
 </section>
 
 <section id="contact">
   <h2>Contact</h2>
-  <p style="text-align:left;">
+  <p>
     Md. Didarul Islam<br>
     Flow Information Lab<br>
     Department of Mechanical and Aerospace Engineering<br>
@@ -549,7 +539,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Md. Didarul Islam · Last updated December 2026 · Hosted on GitHub Pages</div>
+  <div class="wrap">© 2026 Md. Didarul Islam · Last updated December 2026</div>
 </footer>
 
 </body>
