@@ -113,37 +113,29 @@
 
   /* Research themes */
   .agenda { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; gap: 10px; align-items: stretch; margin-top: 18px; }
-  .pillar { border: 2px solid; border-radius: 10px; padding: 0 0 12px; background: #fff; display: flex; flex-direction: column;
-            box-shadow: 0 3px 10px rgba(15, 35, 70, 0.08); }
-  .pillar h3 { margin: 0; padding: 9px 12px; color: #fff; font-size: 15.5px; border-radius: 7px 7px 0 0; letter-spacing: 0.01em; }
+  .pillar { border: 1px solid var(--rule); border-top: 3px solid #16304f; border-radius: 6px; padding: 0 0 14px; background: #fff;
+            display: flex; flex-direction: column; }
+  .pillar h3 { margin: 0; padding: 12px 12px 2px; color: var(--text); font-size: 15.5px; }
   .pillar .num { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%;
-                 background: rgba(255,255,255,0.25); font-size: 12px; margin-right: 8px; }
-  .c1 { border-color: #1f4e8c; } .c1 h3 { background: linear-gradient(90deg, #1f4e8c, #2b63ad); }
-  .c2 { border-color: #5b4b9a; } .c2 h3 { background: linear-gradient(90deg, #5b4b9a, #7160b8); }
-  .c3 { border-color: #2f7d5b; } .c3 h3 { background: linear-gradient(90deg, #2f7d5b, #3d9a72); }
+                 background: #16304f; color: #fff; font-size: 12px; margin-right: 8px; vertical-align: 1px; }
   .figs { padding: 10px 10px 0; }
   .figs figure { margin: 0; }
-  .figs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid #cfd6df; border-radius: 4px; background: #fff;
-              box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
+  .figs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
   .figs figcaption { font-size: 12.5px; font-weight: 600; color: #2a3340; text-align: center; margin-top: 4px; }
   .tagline { font-size: 13.5px; color: #1f2937; margin: 12px 12px 10px; flex: 1; line-height: 1.45; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
-  .tags a { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
-  .c1 .tags a { background: #e8f0fb; color: #1f4e8c; border-color: #b9cdea; }
-  .c2 .tags a { background: #ece9f7; color: #4a3b86; border-color: #c6bde6; }
-  .c3 .tags a { background: #e7f3ec; color: #24634a; border-color: #b4d6c3; }
-  .tags a:hover { text-decoration: none; filter: brightness(0.95); }
+  .tags a { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid #d5dbe3; background: #f4f6f9; color: #2c4466; white-space: nowrap; }
+  .tags a:hover { text-decoration: none; border-color: #16304f; }
   .arrow { position: relative; align-self: center; justify-self: center; width: 22px; height: 22px; border-radius: 50%;
            background: #fff; border: 1px solid #cfd6df; box-shadow: 0 1px 3px rgba(15, 35, 70, 0.10); }
   .arrow::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
                   border-top: 1.5px solid #5a6675; border-right: 1.5px solid #5a6675;
                   transform: translate(-70%, -50%) rotate(45deg); }
-  .vision { margin: 18px 0 0; padding: 12px 20px; background: #16304f; border-radius: 10px;
-            text-align: center; font-size: 14.5px; color: #fff; box-shadow: 0 3px 10px rgba(15, 35, 70, 0.15); }
-  .vision .vlabel { display: block; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #9fc3e8; margin-bottom: 3px; }
+  .vision { margin: 18px 0 0; padding: 12px 16px; background: #f4f6f9; border-left: 3px solid #16304f; border-radius: 0 6px 6px 0;
+            font-size: 15px; color: var(--text); }
+  .vision .vlabel { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #16304f; margin-bottom: 3px; }
   .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
-  .topic { border-radius: 8px; padding: 12px 14px 6px; border-top: 4px solid; }
-  .t1 { background: #eef3fa; border-color: #1f4e8c; } .t2 { background: #efedf7; border-color: #5b4b9a; } .t3 { background: #edf4ef; border-color: #2f7d5b; }
+  .topic { border-radius: 6px; padding: 12px 14px 6px; background: #f7f8fa; border: 1px solid #e6e9ee; }
   .topic h4 { margin: 0 0 8px; font-size: 15px; color: #1f2937; }
   .topic ul { list-style: none; padding: 0; margin: 0; }
   .topic li { font-size: 14px; margin-bottom: 6px; line-height: 1.35; }
@@ -184,7 +176,7 @@
 
   /* Justified body text on wide screens (left-aligned on phones, where narrow columns would leave gaps) */
   @media (min-width: 641px) {
-    header .intro p, section > p, .dated li > span:last-child, .proj .desc {
+    header .intro p, section > p, .dated li > span:last-child, .proj .desc, .vision {
       text-align: justify; text-justify: inter-word;
       hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 5 4;
     }
@@ -277,7 +269,7 @@
   <h2>News</h2>
   <ul class="dated">
     <li><span class="d">Dec 2026</span><span>Paper on efficiency optimization of a double-volute centrifugal pump (RSM + CFD) accepted in <em>Proc. IMechE Part E: Journal of Process Mechanical Engineering</em>.</span></li>
-    <li><span class="d">Dec 2026</span><span><strong>Best Presentation Award (우수발표상)</strong> from the <a href="https://ksfm.org/" target="_blank" rel="noopener">Korean Society for Fluid Machinery</a> for the hubless rim-driven propeller paper presented at the KSFM 2025 Winter Conference.</span></li>
+    <li><span class="d">Dec 2026</span><span><strong>Best Presentation Award</strong> from the <a href="https://ksfm.org/" target="_blank" rel="noopener">Korean Society for Fluid Machinery</a> for the hubless rim-driven propeller paper presented at the KSFM 2025 Winter Conference.</span></li>
     <li><span class="d">Dec 2026</span><span>Presented “Performance Optimization of a Double-Volute Centrifugal Pump Using CFD and RSM” at the <a href="https://ksfm.org/" target="_blank" rel="noopener">KSFM 2026 Winter Conference</a>, Sheraton Jeju, December 1–5.</span></li>
     <li><span class="d">Nov 2026</span><span>Presented “Does Breathing Waveform Matter? Patient-Specific Waveform Boundary Conditions in CFD-Based OSA Severity Prediction” at the <a href="https://www.ksme.or.kr/" target="_blank" rel="noopener">KSME Annual Meeting 2026</a> International Session, ICC Jeju, November 11–14.</span></li>
     <li><span class="d">Nov 2026</span><span>Selected for the <strong>2026 GPP Overseas Joint Research Program</strong> (GADIST, GNU): upcoming research stay at the Fluid Engineering Laboratory of Prof. Koichi Nishibe, <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, January 17–31, 2027.</span></li>
@@ -323,7 +315,7 @@
     <article class="pillar c1">
       <h3><span class="num">1</span>Measure and Validate</h3>
       <div class="figs">
-        <figure><img src="assets/research/p1-a.jpg" alt="In-vitro urinary tract model with kidney, ureter and bladder" loading="lazy"><figcaption>In-vitro organ models and PIV</figcaption></figure>
+        <figure><img src="assets/research/p1-a.jpg" alt="In-vitro urinary tract model with kidney, ureter and bladder" loading="lazy"><figcaption>In-vitro models and PIV</figcaption></figure>
       </div>
       <p class="tagline">Build the physical model, measure the flow, and prove the simulation reproduces it.</p>
       <div class="tags"><a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Sci. Rep. 2025</a><a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Phys. Fluids 2025</a><a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">JMST 2026</a></div>
@@ -347,7 +339,7 @@
       <div class="tags"><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Phys. Fluids 2026</a><a href="#under-review">CBM (submitted)</a><a href="#under-review">JAFM (in revision)</a></div>
     </article>
   </div>
-  <div class="vision"><span class="vlabel">Long-term vision</span>Validated flow twins, from pumps and propulsors to biomedical devices, that designers, operators and clinicians can act on with confidence.</div>
+  <div class="vision"><span class="vlabel">Long-term vision</span>To develop experimentally validated digital twins of fluid systems, spanning turbomachinery, propulsion and biomedical devices, that support reliable design, operation and clinical decision-making.</div>
 
   <details>
     <summary class="meta">Publications by research theme</summary>
@@ -455,7 +447,7 @@
     <li><span class="d">2026</span><span><strong>Performance Optimization of a Double-Volute Centrifugal Pump Using CFD and RSM</strong> (CFD와 RSM을 이용한 이중 볼류트 원심펌프의 성능 최적화). Oral presentation, <a href="https://ksfm.org/" target="_blank" rel="noopener">Korean Society for Fluid Machinery 2026 Winter Conference</a> (30th anniversary), Sheraton Jeju, South Korea, December 1–5, 2026. Paper KSFM2026-20301.</span></li>
     <li><span class="d">2026</span><span><strong>Does Breathing Waveform Matter? Effect of Patient-Specific Waveform Boundary Conditions on CFD-Based Breathing Power and OSA Severity Prediction.</strong> International session, <a href="https://www.ksme.or.kr/" target="_blank" rel="noopener">Korean Society of Mechanical Engineers Annual Meeting 2026</a>, ICC Jeju, South Korea, November 11–14, 2026. Paper P00125.</span></li>
     <li><span class="d">2026</span><span><strong>OSA Diagnostic Index Prediction Using CFD and CNN-KAE.</strong> Oral presentation, <a href="https://www.ncfe.or.kr/" target="_blank" rel="noopener">14th National Congress on Fluids Engineering (14NCFE)</a>, South Korea, July 8–11, 2026.</span></li>
-    <li><span class="d">2025</span><span><strong>CFD Analysis of Duct Shape Effects on Thrust in Electric Hubless Rim-Driven Propellers.</strong> <a href="https://ksfm.org/board/sevent/article/269993" target="_blank" rel="noopener">Korean Society for Fluid Machinery 2025 Winter Conference</a>, South Korea, December 3–6, 2025. Paper KSFM2025-22119. <span class="muted">KSFM Best Presentation Award (우수발표상), awarded December 2026.</span></span></li>
+    <li><span class="d">2025</span><span><strong>CFD Analysis of Duct Shape Effects on Thrust in Electric Hubless Rim-Driven Propellers.</strong> <a href="https://ksfm.org/board/sevent/article/269993" target="_blank" rel="noopener">Korean Society for Fluid Machinery 2025 Winter Conference</a>, South Korea, December 3–6, 2025. Paper KSFM2025-22119. <span class="muted">KSFM Best Presentation Award, awarded December 2026.</span></span></li>
     <li><span class="d">2024</span><span><strong>Flow Performance and Encrustation Analysis of Ureteral Stents Using an In Vitro Urinary System.</strong> International session, <a href="https://ksme.or.kr/Proceedings/2024a/" target="_blank" rel="noopener">Korean Society of Mechanical Engineers Winter Conference</a>, South Korea, November 4–7, 2024.</span></li>
     <li><span class="d">2024</span><span><strong>Analysis of Encrustation Formation at a Double J Stent with a Controlled Flow Rate Using an In Vitro Bladder Model.</strong> <a href="https://besco.or.kr/" target="_blank" rel="noopener">Biomedical Engineering Society for Circulatory Disorders Summer Conference</a>, South Korea, March 4–6, 2024.</span></li>
     <li><span class="d">2023</span><span><strong>A Study on Renovated Double J Stent for Urine Drainage Performance.</strong> International session, <a href="https://ksme.or.kr/conference/conference01_1.asp?AC=0&amp;sub_param=1&amp;top_param=1" target="_blank" rel="noopener">Korean Society of Mechanical Engineers Annual Meeting</a>, South Korea, November 1–4, 2023.</span></li>
@@ -574,14 +566,14 @@
 
   <h4 class="sub">Research awards and fellowships</h4>
   <ul class="dated">
-    <li><span class="d">2026</span><span>Best Presentation Award (우수발표상), Korean Society for Fluid Machinery, for the 2025 Winter Conference paper</span></li>
-    <li><span class="d">2026</span><span>Selected, GPP Overseas Joint Research Program, GADIST, Gyeongsang National University</span></li>
-    <li><span class="d">2026</span><span>Certificate of Appreciation, Keynote Speaker, ISROMAC19 (19th International Symposium on Transport Phenomena and Dynamics of Rotating Machinery), Japan</span></li>
-    <li><span class="d">2026</span><span>Top Viewed Article certificate, Wiley, for the review paper published in <em>SPE Polymers</em></span></li>
-    <li><span class="d">2025–26</span><span>Young Pioneer Researcher Award, Gyeongsang National University, South Korea</span></li>
-    <li><span class="d">2025</span><span>Best Presentation Award, IAHR-Asia 2025 Conference (5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems), South Korea</span></li>
+    <li><span class="d">2026</span><span>Best Presentation Award, <a href="https://ksfm.org/" target="_blank" rel="noopener">Korean Society for Fluid Machinery</a>, for the <a href="https://ksfm.org/board/sevent/article/269993" target="_blank" rel="noopener">2025 Winter Conference</a> paper</span></li>
+    <li><span class="d">2026</span><span>Selected, <a href="https://www.gnu.ac.kr/aerodefense/na/ntt/selectNttInfo.do?nttSn=9096558&amp;mi=18458" target="_blank" rel="noopener">GPP Overseas Joint Research Program</a>, GADIST, Gyeongsang National University</span></li>
+    <li><span class="d">2026</span><span>Certificate of Appreciation, Keynote Speaker, <a href="https://isromac2026.com/" target="_blank" rel="noopener">ISROMAC19</a> (19th International Symposium on Transport Phenomena and Dynamics of Rotating Machinery), Japan</span></li>
+    <li><span class="d">2026</span><span>Top Viewed Article certificate, Wiley, for the <a href="https://doi.org/10.1002/pls2.10161" target="_blank" rel="noopener">review paper published in <em>SPE Polymers</em></a></span></li>
+    <li><span class="d">2025–26</span><span><a href="https://chem.gnu.ac.kr/board/view?bd_id=news01&amp;wr_id=602&amp;main=1" target="_blank" rel="noopener">Young Pioneer Researcher Award</a>, Gyeongsang National University, South Korea</span></li>
+    <li><span class="d">2025</span><span>Best Presentation Award, <a href="https://iahr-asia2025.org/" target="_blank" rel="noopener">IAHR-Asia 2025 Conference</a> (5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems), South Korea</span></li>
     <li><span class="d">2025–</span><span>GNU Fellowship, Gyeongsang National University</span></li>
-    <li><span class="d">2024–26</span><span>Miyan Publications Rewards, IUBAT, Bangladesh</span></li>
+    <li><span class="d">2024–26</span><span><a href="https://news.iubat.ac.bd/article.php?post_id=bb7ba8e893b885b645697215d64dd68a" target="_blank" rel="noopener">Miyan Publications Rewards</a>, IUBAT, Bangladesh</span></li>
   </ul>
 
   <h4 class="sub">Academic excellence</h4>
@@ -592,10 +584,11 @@
 
   <h3>Training and certifications</h3>
   <ul class="dated">
-    <li><span class="d">2026</span><span>Summer Training Course, Fluid Engineering Division, Korean Society of Mechanical Engineers (KSME)</span></li>
-    <li><span class="d">2026</span><span>Ansys course certificates: Computational Fluid Dynamics in Turbomachinery; Intro to Heat Transfer in Fluids; Governing Equations of Fluids</span></li>
-    <li><span class="d">2026</span><span>MathWorks course certificates: Machine Learning Techniques in MATLAB; Deep Learning Onramp; Introduction to Finite Element Analysis with MATLAB; Introduction to Linear Algebra with MATLAB</span></li>
-    <li><span class="d">2026</span><span>Research Ethics for Graduate Students (Science and Engineering), Korea Institute of Human Resources Development in Science and Technology (KIRD)</span></li>
+    <li><span class="d">2026</span><span>Summer Training Course, Fluid Engineering Division, <a href="https://www.ksme.or.kr/" target="_blank" rel="noopener">Korean Society of Mechanical Engineers (KSME)</a></span></li>
+    <li><span class="d">2026</span><span>Ansys course certificates: <a href="https://innovation.ansys.com/badges/badge/Y29tcHV0YXRpb25hbC1mbHVpZC1keW5hbWljcy1pbi10dXJib21hY2hpbmVyeS01" target="_blank" rel="noopener">Computational Fluid Dynamics in Turbomachinery</a>; <a href="https://innovation.ansys.com/badges/badge/aW50cm8tdG8taGVhdC10cmFuc2Zlci1pbi1mbHVpZHMtMjkw" target="_blank" rel="noopener">Intro to Heat Transfer in Fluids</a>; <a href="https://innovation.ansys.com/badges/badge/Z292ZXJuaW5nLWVxdWF0aW9ucy1vZi1mbHVpZHMtNzg1" target="_blank" rel="noopener">Governing Equations of Fluids</a></span></li>
+    <li><span class="d">2026</span><span>MathWorks course certificates: <a href="https://www.credly.com/badges/31586ec4-f1fc-4483-a1c8-b0369892b1a8" target="_blank" rel="noopener">Machine Learning Essentials in MATLAB</a>; <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=83b2bb28-5d39-4d12-a206-150b3d8393f3" target="_blank" rel="noopener">Deep Learning Onramp</a>; <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=d0349fd1-a956-41bb-a7e9-38ef722fbcaf" target="_blank" rel="noopener">Introduction to Finite Element Analysis with MATLAB</a>; <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=554f9243-6444-4dfe-a8af-7ac8543e542a" target="_blank" rel="noopener">Introduction to Linear Algebra with MATLAB</a></span></li>
+    <li><span class="d">2026</span><span>Research Ethics for Graduate Students (Science and Engineering), Korea Institute of Human Resources Development in Science and Technology (KIRD) <span class="muted">· Credential ID 2026-12-31-E-A-001195</span></span></li>
+    <li><span class="d">2026</span><span>Building an R&amp;D Career in Korea: From Graduate Student to Industry Researcher, KIRD <span class="muted">· Credential ID 2026-03-25-C-S-001093</span></span></li>
     <li><span class="d">2025</span><span>Practical Engineering: Product Design and Mass Production Review, Comento job boot camp in association with Gyeongsang National University</span></li>
     <li><span class="d">2017</span><span>Certificate for Computer-Aided Mechanical Design, IUBAT, Bangladesh</span></li>
     <li><span class="d">2014</span><span>Certificate Award with One-Year Membership, British Council, Bangladesh (top book-reading participant)</span></li>
@@ -603,9 +596,10 @@
 
   <h3>Professional and institutional service</h3>
   <ul class="dated">
-    <li><span class="d">2025</span><span>Conference staff, 5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems (IAHR-Asia 2025), South Korea</span></li>
-    <li><span class="d">2024</span><span>Conference staff, 26th International Congress of Theoretical and Applied Mechanics (ICTAM 2024), South Korea</span></li>
-    <li><span class="d">2022–23</span><span>Organizing staff (faculty member), IUBAT 6th Convocation (July 2022) and 7th Convocation (July 2023), Dhaka, Bangladesh</span></li>
+    <li><span class="d">2025</span><span>Conference staff, <a href="https://iahr-asia2025.org/" target="_blank" rel="noopener">5th IAHR Asian Working Group Symposium on Hydraulic Machinery and Systems (IAHR-Asia 2025)</a>, South Korea</span></li>
+    <li><span class="d">2024</span><span>Conference staff, <a href="https://www.ictam2024.org/" target="_blank" rel="noopener">26th International Congress of Theoretical and Applied Mechanics (ICTAM 2024)</a>, South Korea</span></li>
+    <li><span class="d">2022–23</span><span>Organizing staff (faculty member), IUBAT <a href="https://iubat.edu/iubat-convocation-2022/" target="_blank" rel="noopener">6th Convocation (July 2022)</a> and <a href="https://iubat.edu/iubat-convocation-2023-held/" target="_blank" rel="noopener">7th Convocation (July 2023)</a>, Dhaka, Bangladesh</span></li>
+    <li><span class="d">2021</span><span>Organizer, <a href="https://iubat.edu/events/iubat-physics-olympiad-2021/" target="_blank" rel="noopener">IUBAT Physics Olympiad 2021</a>, IUBAT, Bangladesh</span></li>
   </ul>
 </section>
 
