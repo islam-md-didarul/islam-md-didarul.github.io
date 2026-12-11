@@ -42,15 +42,15 @@
   nav .name { font-weight: 700; color: var(--text); margin-right: auto; }
 
   /* Header / about */
-  header { display: flex; gap: 40px; align-items: center; padding: 40px 0 8px; }
+  header { display: flex; gap: 28px; align-items: flex-end; padding: 40px 0 8px; }
   header .intro { flex: 1; min-width: 0; }
   header img {
-    width: 210px; height: auto; flex-shrink: 0;
+    width: 200px; height: auto; flex-shrink: 0;
     border: 1px solid var(--rule);
     border-radius: 4px;
   }
   h1 { font-size: 30px; margin: 0 0 4px; line-height: 1.2; }
-  .role { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
+  .role { color: var(--muted); margin: 0 0 14px; font-size: 15px; white-space: nowrap; }
   .links { margin: 12px 0 0; font-size: 15px; }
   .links a { white-space: nowrap; }
   .links a:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 4px 0 9px; }
@@ -134,6 +134,15 @@
   .topic li { font-size: 14px; margin-bottom: 6px; line-height: 1.35; }
   .topic li span { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
 
+
+  /* Justified body text */
+  header .intro p, section > p, .dated li > span:last-child, .pubs .txt, .entries li, .plist li,
+  section > ul:not(.dated) > li, .contact-text { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+  header .intro .role, header .intro .links, .links, .meta, nav, .vision, .tagline, .topic li, .figs figcaption { text-align: left; hyphens: manual; }
+  header .intro p, section > p, .dated li > span:last-child, .pubs .txt, .entries li, .plist li { hyphenate-limit-chars: 10 5 4; }
+  .vision { text-align: center; }
+  .figs figcaption { text-align: center; }
+
   /* Definition-style lists (education, experience, projects) */
   .entries { list-style: none; padding: 0; }
   .entries li { margin-bottom: 12px; }
@@ -155,6 +164,7 @@
   @media (max-width: 640px) {
     header { flex-direction: column-reverse; align-items: flex-start; gap: 20px; padding-top: 28px; }
     header img { width: 150px; }
+    .role { white-space: normal; }
     h1 { font-size: 26px; }
     .cols { grid-template-columns: 1fr; }
     .agenda { grid-template-columns: 1fr; }
@@ -519,7 +529,7 @@
 
 <section id="contact">
   <h2>Contact</h2>
-  <p>
+  <p style="text-align:left;">
     Md. Didarul Islam<br>
     Flow Information Lab<br>
     Department of Mechanical and Aerospace Engineering<br>
