@@ -154,6 +154,17 @@
   .entries li { margin-bottom: 12px; }
   .entries .t { font-weight: 600; display: block; }
 
+  /* Research projects: period on the left, details on the right */
+  .proj { list-style: none; padding: 0; }
+  .proj li { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 12px 0; margin: 0; border-bottom: 1px solid #eee; }
+  .proj li:last-child { border-bottom: 0; }
+  .proj .d { color: var(--muted); font-size: 14.5px; white-space: nowrap; padding-top: 1px; }
+  .proj .t { font-weight: 600; display: block; }
+  .proj .t .status { margin-left: 6px; vertical-align: 1px; }
+  .proj .meta, .proj .desc { display: block; }
+  .proj .desc { margin-top: 4px; }
+  .proj .out { margin-top: 4px; }
+
   .plist li { margin-bottom: 14px; }
   .plist .ko { display: block; color: var(--muted); font-size: 13.5px; margin: 1px 0 3px; }
 
@@ -171,6 +182,15 @@
     font-size: 14px; color: var(--muted);
   }
 
+  /* Justified body text on wide screens (left-aligned on phones, where narrow columns would leave gaps) */
+  @media (min-width: 641px) {
+    header .intro p, section > p, .dated li > span:last-child, .proj .desc {
+      text-align: justify; text-justify: inter-word;
+      hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 5 4;
+    }
+    header .intro .role, .links, p.meta, #contact p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  }
+
   @media (max-width: 640px) {
     header { flex-direction: column-reverse; align-items: flex-start; gap: 20px; padding-top: 28px; }
     header img { width: 150px; }
@@ -180,6 +200,7 @@
     .agenda { grid-template-columns: 1fr; }
     .arrow { transform: rotate(90deg); }
     .topics { grid-template-columns: 1fr; }
+    .proj li { grid-template-columns: 1fr; gap: 2px; }
     .dated li { grid-template-columns: 78px 1fr; gap: 10px; }
     nav .name { width: 100%; }
     .pubs li { gap: 10px; }
@@ -462,15 +483,57 @@
 
 <section id="projects">
   <h2>Research Projects</h2>
-  <ul class="entries">
-    <li><span class="t">GPP Overseas Joint Research Program — Tokyo City University</span><span class="meta">GADIST, Gyeongsang National University · Upcoming, Jan 17–31, 2027</span><br>Research stay at the <a href="https://grp.tcu.ac.jp/fluideng/" target="_blank" rel="noopener">Fluid Engineering Laboratory</a> (Prof. Koichi Nishibe), <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, Japan: joint research on firefighting fluid machinery and experimental and analysis methods.</li>
-    <li><span class="t">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems</span><span class="meta">Korea–Switzerland international collaboration · Nov 2026–Oct 2029</span><br>Transient (start-up, shutdown and load-change) operation of water energy storage systems, combining CFD and experimental analysis with AI-based risk mapping to support safer and more reliable operation.</li>
-    <li><span class="t">3D Upper Airway Medical Twin for Non-invasive OSA Diagnosis</span><span class="meta">Glocal R&amp;D Research Center · 2025–present</span><br>CFD-based upper-airway modeling, patient-specific breathing analysis, and reduced-order prediction using Koopman and CNN-based methods.</li>
-    <li><span class="t">Global Aerospace Digital Composites Pioneering Research</span><span class="meta">GADIST Research Center, Gyeongsang National University · 2025–present</span><br>Research support at the intersection of computational engineering, aerospace systems, digital analysis, and advanced composite applications.</li>
-    <li><span class="t">Rim-Driven Pump Equipped Firefighting Drone</span><span class="meta">College of Space and Aeronautics Research Center, GNU · 2025–2026</span><br>Hydraulic performance analysis and shape optimization of rim-driven pumping systems for high-rise firefighting applications.</li>
-    <li><span class="t">CFD Analysis for Small-Hydropower By-Pass Piping</span><span class="meta">K-water · 2025</span><br>Computational assessment of internal flow behavior and hydraulic performance for small-hydropower by-pass piping systems.</li>
-    <li><span class="t">Optimal Thrombin Injection for Femoral Artery Pseudoaneurysm</span><span class="meta">National Research Foundation of Korea · 2023–2025</span><br>In-vitro and computational investigation of injection location, thrombosis behavior, treatment success, and embolism risk.</li>
-    <li><span class="t">Double J Ureteral Stent Improvement Study</span><span class="meta">National Research Foundation of Korea · 2023–2024</span><br>Experimental and CFD evaluation of urine drainage, flow obstruction, stenosis effects, and encrustation behavior in ureteral stents.</li>
+
+  <h3>Current and upcoming</h3>
+  <ul class="proj">
+    <li><span class="d">Jan 2027</span><div>
+      <span class="t">GPP Overseas Joint Research Program: Tokyo City University <span class="status">Upcoming</span></span>
+      <span class="meta">Funded by GADIST, Gyeongsang National University</span>
+      <span class="desc">Research stay (January 17–31) at the <a href="https://grp.tcu.ac.jp/fluideng/" target="_blank" rel="noopener">Fluid Engineering Laboratory</a> of Prof. Koichi Nishibe, <a href="https://www.tcu.ac.jp/english/" target="_blank" rel="noopener">Tokyo City University</a>, Japan: joint research on firefighting fluid machinery and experimental and analysis methods.</span>
+    </div></li>
+    <li><span class="d">2026–2029</span><div>
+      <span class="t">Safer Transient Operation and AI-Based Risk Mapping for Water Energy Storage Systems <span class="status">Ongoing</span></span>
+      <span class="meta">Korea–Switzerland international collaboration · Nov 2026–Oct 2029</span>
+      <span class="desc">Transient (start-up, shutdown and load-change) operation of water energy storage systems, combining CFD and experimental analysis with AI-based risk mapping to support safer and more reliable operation.</span>
+    </div></li>
+    <li><span class="d">2025–present</span><div>
+      <span class="t">3D Upper Airway Medical Twin for Non-invasive OSA Diagnosis <span class="status">Ongoing</span></span>
+      <span class="meta">Glocal R&amp;D Research Center</span>
+      <span class="desc">CFD-based upper-airway modeling, patient-specific breathing analysis, and reduced-order prediction using Koopman and CNN-based methods.</span>
+      <span class="meta out">Related publications: <a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Phys. Fluids 2026</a> · <a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">Phys. Fluids 2024</a></span>
+    </div></li>
+    <li><span class="d">2025–present</span><div>
+      <span class="t">Global Aerospace Digital Composites Pioneering Research <span class="status">Ongoing</span></span>
+      <span class="meta">GADIST Research Center, Gyeongsang National University</span>
+      <span class="desc">Research support at the intersection of computational engineering, aerospace systems, digital analysis, and advanced composite applications.</span>
+    </div></li>
+  </ul>
+
+  <h3>Completed</h3>
+  <ul class="proj">
+    <li><span class="d">2025–2026</span><div>
+      <span class="t">Rim-Driven Pump Equipped Firefighting Drone</span>
+      <span class="meta">College of Space and Aeronautics Research Center, GNU</span>
+      <span class="desc">Hydraulic performance analysis and shape optimization of rim-driven pumping systems for high-rise firefighting applications.</span>
+      <span class="meta out">Related publications: <a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">JMST 2026 (pump)</a> · <a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">JMST 2026 (propeller ducts)</a></span>
+    </div></li>
+    <li><span class="d">2025</span><div>
+      <span class="t">CFD Analysis for Small-Hydropower By-Pass Piping</span>
+      <span class="meta">K-water</span>
+      <span class="desc">Computational assessment of internal flow behavior and hydraulic performance for small-hydropower by-pass piping systems.</span>
+    </div></li>
+    <li><span class="d">2023–2025</span><div>
+      <span class="t">Optimal Thrombin Injection for Femoral Artery Pseudoaneurysm</span>
+      <span class="meta">National Research Foundation of Korea</span>
+      <span class="desc">In-vitro and computational investigation of injection location, thrombosis behavior, treatment success, and embolism risk.</span>
+      <span class="meta out">Related publications: <a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener">J. Thromb. Haemost. 2026</a> · <a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Phys. Fluids 2025</a></span>
+    </div></li>
+    <li><span class="d">2023–2024</span><div>
+      <span class="t">Double J Ureteral Stent Improvement Study</span>
+      <span class="meta">National Research Foundation of Korea</span>
+      <span class="desc">Experimental and CFD evaluation of urine drainage, flow obstruction, stenosis effects, and encrustation behavior in ureteral stents.</span>
+      <span class="meta out">Related publications: <a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Sci. Rep. 2025</a> · <a href="https://doi.org/10.1007/s00345-024-04920-7" target="_blank" rel="noopener">World J. Urol. 2024</a></span>
+    </div></li>
   </ul>
 </section>
 
