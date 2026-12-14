@@ -80,7 +80,7 @@
   .glance span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
 
   /* Sections */
-  section { padding: 44px 0 4px; }
+  section { padding: 30px 0 4px; }
   h2 {
     font-size: 21px; margin: 0 0 14px; padding-bottom: 6px;
     border-bottom: 1px solid var(--rule);
@@ -384,6 +384,23 @@
   .rall { margin-top: 14px; }
   .rall .rlists { margin-top: 12px; }
   .fignote { margin-top: 10px; }
+
+  /* Portrait card */
+  header { align-items: flex-start; gap: 32px; }
+  .portrait { flex: 0 0 236px; margin: 6px 0 0; padding: 8px 8px 10px; border: 1px solid #dde2e8; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(15, 35, 70, 0.08); }
+  header .portrait img { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 6px; box-shadow: none; }
+  .portrait figcaption { margin-top: 9px; text-align: center; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .portrait figcaption strong { display: block; font-size: 14px; color: var(--text); }
+  @media (max-width: 640px) { .portrait { flex: none; width: 170px; margin: 0; } .portrait figcaption { display: none; } }
+  @media (prefers-color-scheme: dark) { .portrait { background: #171c22; border-color: #2e3640; box-shadow: none; } }
+
+  /* Portrait card matched to the intro block */
+  @media (min-width: 641px) {
+    header { align-items: stretch; gap: 30px; padding-bottom: 0; }
+    .portrait { flex: 0 0 270px; margin: 8px 0 0; display: flex; flex-direction: column; }
+    header .portrait img { flex: 1 1 0; height: 0; min-height: 260px; object-fit: cover; object-position: 50% 20%; }
+    header .links { margin-bottom: 0; }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -452,7 +469,10 @@
       <a href="https://www.linkedin.com/in/islam-md-didarul" target="_blank" rel="noopener">LinkedIn</a>
     </p>
   </div>
-  <img src="assets/profile.png" onerror="this.onerror=null;this.src='assets/profile.jpg'" alt="Portrait of Md. Didarul Islam" width="600" height="750" fetchpriority="high">
+  <figure class="portrait">
+    <img src="assets/profile.png" onerror="this.onerror=null;this.src='assets/profile.jpg'" alt="Portrait of Md. Didarul Islam" width="600" height="750" fetchpriority="high">
+    <figcaption><strong>Doctoral Researcher</strong>Flow Information Lab<br>Gyeongsang National University<br>South Korea</figcaption>
+  </figure>
 </header>
 <section id="news">
   <h2>News</h2>
@@ -518,7 +538,6 @@
     <div class="rlink" aria-hidden="true"></div>
     <div class="rvision"><span class="rvl">Long-term vision</span><span class="rvt">Experimentally validated digital twins of fluid systems for reliable design, operation and clinical decision-making.</span></div>
   </div>
-  <p class="fignote">Figures are adapted from the papers linked in each panel. Select a figure to enlarge it.</p>
   <details class="rall">
     <summary class="toggle">All publications by research area</summary>
   <div class="rlists">
