@@ -130,16 +130,26 @@
             background: #f1f3f6; color: #444; border: 1px solid #d9dde3; white-space: nowrap; }
 
   /* Research themes */
-  .agenda { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; gap: 10px; align-items: stretch; margin-top: 18px; }
-  .pillar { border: 1px solid var(--rule); border-top: 3px solid #16304f; border-radius: 6px; padding: 0 0 14px; background: #fff;
+  .agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; margin-top: 18px; }
+  .pillar { border: 1px solid var(--rule); border-top: 3px solid #16304f; border-radius: 6px; padding: 12px 12px 14px; background: #fff;
             display: flex; flex-direction: column; }
-  .pillar h3 { margin: 0; padding: 12px 12px 2px; color: var(--text); font-size: 15.5px; }
+  .pillar h3 { margin: 0 0 10px; color: var(--text); font-size: 15.5px; line-height: 1.3; min-height: 2.6em; }
+  .pfig { margin: 0 0 10px; }
+  .pfig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+  .pfig figcaption { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; text-align: center; min-height: 4.05em; }
+  .pbody { display: flex; flex-direction: column; flex: 1; }
+  .pbody .tags { padding: 0; }
   .pillar .num { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%;
                  background: #16304f; color: #fff; font-size: 12px; margin-right: 8px; vertical-align: 1px; }
   .figs { padding: 10px 10px 0; }
   .figs figure { margin: 0; }
   .figs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
   .figs figcaption { font-size: 12.5px; font-weight: 600; color: #2a3340; text-align: center; margin-top: 4px; }
+  .kr { font-size: 13.5px; line-height: 1.5; margin: 0 0 8px; flex: 1; }
+  .kr .src { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .methods { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .klabel { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .tags .klabel { flex-basis: 100%; margin-bottom: 0; }
   .tagline { font-size: 13.5px; color: #1f2937; margin: 12px 12px 10px; flex: 1; line-height: 1.45; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
   .tags a { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid #d5dbe3; background: #f4f6f9; color: #2c4466; white-space: nowrap; }
@@ -152,7 +162,7 @@
   .vision { margin: 18px 0 0; padding: 12px 16px; background: #f4f6f9; border-left: 3px solid #16304f; border-radius: 0 6px 6px 0;
             font-size: 15px; color: var(--text); }
   .vision .vlabel { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #16304f; margin-bottom: 3px; }
-  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+  .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
   .topic { border-radius: 6px; padding: 12px 14px 6px; background: #f7f8fa; border: 1px solid #e6e9ee; }
   .topic h4 { margin: 0 0 8px; font-size: 15px; color: #1f2937; }
   .topic ul { list-style: none; padding: 0; margin: 0; }
@@ -215,6 +225,7 @@
     .cols { grid-template-columns: 1fr; }
     .glance { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
     .agenda { grid-template-columns: 1fr; }
+    .pillar h3 { min-height: 0; }
     .arrow { transform: rotate(90deg); }
     .topics { grid-template-columns: 1fr; }
     .proj li { grid-template-columns: 1fr; gap: 2px; }
@@ -228,7 +239,7 @@
   @media (prefers-color-scheme: dark) {
     :root { --text: #e4e7eb; --muted: #9aa3ad; --link: #7fb2f0; --rule: #2e3640; --bg: #12161b; --accent: #7fb2f0; }
     .pubs li, .proj li { border-bottom-color: #232a33; }
-    .pubs .thumb, .figs img { background: #fff; border-color: #2e3640; box-shadow: none; }
+    .pubs .thumb, .figs img, .pfig img { background: #fff; border-color: #2e3640; box-shadow: none; }
     .pillar { background: #171c22; border-top-color: #7fb2f0; }
     .pillar .num { background: #7fb2f0; color: #12161b; }
     .figs figcaption { color: var(--text); }
@@ -370,75 +381,94 @@
 <section id="research">
   <h2>Research</h2>
   <p>
-    My research follows three connected directions: measurements that can be trusted, high-fidelity simulations that
-    resolve the physics, and data-driven models that make them fast enough to guide design, operation and clinical decisions.
+    My research addresses three application areas through one integrated workflow: in-vitro experiments and PIV to measure
+    the flow, CFD to resolve it, and data-driven reduced-order models to predict it quickly.
   </p>
 
   <div class="agenda">
-    <article class="pillar c1">
-      <h3><span class="num">1</span>Measure and Validate</h3>
-      <div class="figs">
-        <figure><img src="assets/research/p1-a.jpg" alt="In-vitro urinary tract model with kidney, ureter and bladder" loading="lazy"><figcaption>In-vitro models and PIV</figcaption></figure>
+    <article class="pillar">
+      <h3>Upper-airway flow and sleep apnea</h3>
+      <figure class="pfig">
+        <a href="assets/research/theme-airway.jpg" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/research/theme-airway.jpg" alt="Collage: patient CT scans and 3D upper-airway model, CFD pressure fields for three patient groups, computational mesh, reduced-order model mode contours, data pipeline, predicted breathing power loop, and breathing power diagrams" loading="lazy"></a>
+        <figcaption><em>Phys. Fluids</em> 36, 091903 (2024); 38, 021917 (2026).</figcaption>
+      </figure>
+      <div class="pbody">
+        <p class="kr"><span class="klabel">Key results</span>In CFD of 27 patient-specific airways, the sleep apnea group showed the largest breathing power (32.6 against 24.9 and 21.0 × 10<sup>−3</sup> N·m/s for the normal and overweight groups). <span class="src">(Phys. Fluids 2024)</span> A CNN–Koopman reduced-order model now predicts this indicator at a fraction of the CFD cost. <span class="src">(Phys. Fluids 2026)</span></p>
+        <p class="methods">CFD · breathing power diagram · Koopman reduced-order model</p>
+        <div class="tags"><span class="klabel">Key papers</span><a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">Phys. Fluids 2024</a><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Phys. Fluids 2026</a><a href="#under-review">CBM (submitted)</a></div>
       </div>
-      <p class="tagline">Build the physical model, measure the flow, and prove the simulation reproduces it.</p>
-      <div class="tags"><a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Sci. Rep. 2025</a><a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Phys. Fluids 2025</a><a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">JMST 2026</a></div>
     </article>
-    <div class="arrow" aria-hidden="true"></div>
-    <article class="pillar c2">
-      <h3><span class="num">2</span>Simulate and Optimize</h3>
-      <div class="figs">
-        <figure><img src="assets/research/p2-a.jpg" alt="Upper-airway pressure fields for OSA, normal and overweight groups" loading="lazy"><figcaption>Upper-airway and pump CFD</figcaption></figure>
+    <article class="pillar">
+      <h3>Vascular and urinary devices</h3>
+      <figure class="pfig">
+        <a href="assets/research/theme-devices.jpg" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/research/theme-devices.jpg" alt="Collage: in-vitro urinary tract test rig, CFD velocity fields through ureteral stents, stent surfaces before and after the 21-day test, SEM images of encrustation, pseudoaneurysm models, in-vitro thrombin injection outcomes, and predicted fibrin distribution" loading="lazy"></a>
+        <figcaption><em>Sci. Rep.</em> 15, 22034 (2025); <em>Phys. Fluids</em> 37, 081923 (2025); <em>J. Thromb. Haemost.</em> 24, 2201 (2026).</figcaption>
+      </figure>
+      <div class="pbody">
+        <p class="kr"><span class="klabel">Key results</span>In a 21-day in-vitro urinary tract test, a single J stent gathered less than half the encrustation of double J stents (0.025 g against 0.053–0.057 g). <span class="src">(Sci. Rep. 2025)</span> For femoral pseudoaneurysms, a thrombosis model supports injecting thrombin for at least 8 s at no more than 500 IU. <span class="src">(Phys. Fluids 2025)</span></p>
+        <p class="methods">In-vitro models · CFD · thrombosis modeling</p>
+        <div class="tags"><span class="klabel">Key papers</span><a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Sci. Rep. 2025</a><a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Phys. Fluids 2025</a><a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener">JTH 2026</a><a href="https://doi.org/10.1007/s00345-024-04920-7" target="_blank" rel="noopener">World J. Urol. 2024</a></div>
       </div>
-      <p class="tagline">Resolve the flow physics of airways, implants and pumps, then search the design space for better geometry and operation.</p>
-      <div class="tags"><a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">Phys. Fluids 2024</a><a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">AEJ 2025</a><a href="https://doi.org/10.1002/ird.70189" target="_blank" rel="noopener">Irrig. Drain. 2026</a></div>
     </article>
-    <div class="arrow" aria-hidden="true"></div>
-    <article class="pillar c3">
-      <h3><span class="num">3</span>Learn and Predict</h3>
-      <div class="figs">
-        <figure><img src="assets/research/p3-a.jpg" alt="CNN-Koopman autoencoder architecture" loading="lazy"><figcaption>CNN–Koopman autoencoder</figcaption></figure>
+    <article class="pillar">
+      <h3>Pumps and rim-driven propulsion</h3>
+      <figure class="pfig">
+        <a href="assets/research/theme-pumps.jpg" target="_blank" rel="noopener" title="Open the full-size figure"><img src="assets/research/theme-pumps.jpg" alt="Collage: PIV experiment, propeller duct geometry, rim-driven pump model, blade pressure contours, velocity vectors at the duct outlet, flow-rate design map, PIV and CFD velocity profiles, firefighting drone schematic and discharge distance chart" loading="lazy"></a>
+        <figcaption><em>J. Mech. Sci. Technol.</em> 40, 6501 and 6535 (2026).</figcaption>
+      </figure>
+      <div class="pbody">
+        <p class="kr"><span class="klabel">Key results</span>A redesigned duct trailing edge raised the thrust and efficiency of a hubless rim-driven propeller by up to 17%, with the CFD validated against PIV. <span class="src">(JMST 2026)</span> An optimized rim-driven pump extended a firefighting drone’s water discharge distance by 15.4% at a height of 75 m. <span class="src">(JMST 2026)</span></p>
+        <p class="methods">CFD · PIV validation · design optimization</p>
+        <div class="tags"><span class="klabel">Key papers</span><a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">JMST 2026 (propeller)</a><a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">JMST 2026 (pump)</a><a href="https://doi.org/10.1063/5.0243408" target="_blank" rel="noopener">Phys. Fluids 2024</a><a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">AEJ 2025</a></div>
       </div>
-      <p class="tagline">Compress the physics into fast, interpretable models for diagnosis, prediction and design exploration.</p>
-      <div class="tags"><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Phys. Fluids 2026</a><a href="#under-review">CBM (submitted)</a><a href="#under-review">JAFM (in revision)</a></div>
     </article>
   </div>
   <div class="vision"><span class="vlabel">Long-term vision</span>To develop experimentally validated digital twins of fluid systems, spanning turbomachinery, propulsion and biomedical devices, that support reliable design, operation and clinical decision-making.</div>
 
   <details>
-    <summary class="meta">Publications by research theme</summary>
+    <summary class="meta">All publications by research theme</summary>
     <div class="topics">
-      <div class="topic t1">
-        <h4>Biofluids and medical twins</h4>
+      <div class="topic">
+        <h4>Upper-airway flow and sleep apnea</h4>
         <ul>
-          <li><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Koopman ROM for OSA</a> <span>Phys. Fluids ’26</span></li>
+          <li><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">Koopman reduced-order model for OSA</a> <span>Phys. Fluids ’26</span></li>
           <li><a href="#under-review">Patient-specific breathing waveforms</a> <span>CBM, submitted</span></li>
           <li><a href="https://doi.org/10.1063/5.0223081" target="_blank" rel="noopener">OSA by BMI, breathing diagram</a> <span>Phys. Fluids ’24</span></li>
+          <li><a href="#conferences">CNN-KAE OSA index prediction</a> <span>NCFE ’26</span></li>
+        </ul>
+      </div>
+      <div class="topic">
+        <h4>Vascular and urinary devices</h4>
+        <ul>
           <li><a href="https://doi.org/10.1016/j.jtha.2026.02.033" target="_blank" rel="noopener">Thrombin injection outcomes</a> <span>JTH ’26</span></li>
           <li><a href="https://doi.org/10.1063/5.0279546" target="_blank" rel="noopener">Thrombosis models</a> <span>Phys. Fluids ’25</span></li>
           <li><a href="https://doi.org/10.1038/s41598-025-04248-1" target="_blank" rel="noopener">Ureteral stent flow and encrustation</a> <span>Sci. Rep. ’25</span></li>
           <li><a href="https://doi.org/10.1007/s00345-024-04920-7" target="_blank" rel="noopener">Renovated double J stents</a> <span>World J. Urol. ’24</span></li>
         </ul>
       </div>
-      <div class="topic t2">
-        <h4>Pumps, propulsion and hydraulic systems</h4>
+      <div class="topic">
+        <h4>Pumps and rim-driven propulsion</h4>
         <ul>
           <li><a href="https://doi.org/10.1007/s12206-026-0817-5" target="_blank" rel="noopener">Hubless rim-driven propeller ducts</a> <span>JMST ’26</span></li>
           <li><a href="https://doi.org/10.1007/s12206-026-0820-x" target="_blank" rel="noopener">Rim-driven pump for firefighting drones</a> <span>JMST ’26</span></li>
+          <li><a href="#publications">RSM + CFD efficiency optimization</a> <span>JPME, accepted</span></li>
           <li><a href="https://doi.org/10.1002/ird.70189" target="_blank" rel="noopener">Double-volute pump design</a> <span>Irrig. Drain. ’26</span></li>
-          <li><a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">Cavitation and erosion</a> <span>AEJ ’25 · Phys. Fluids ’24</span></li>
+          <li><a href="#under-review">Multi-surrogate pump optimization</a> <span>JAFM, in revision</span></li>
+          <li><a href="https://doi.org/10.1016/j.aej.2024.11.060" target="_blank" rel="noopener">Cavitation and erosion effects</a> <span>AEJ ’25</span></li>
+          <li><a href="https://doi.org/10.1063/5.0223126" target="_blank" rel="noopener">Cavitation and erosion, numerical study</a> <span>Phys. Fluids ’24</span></li>
           <li><a href="https://doi.org/10.1002/ird.3119" target="_blank" rel="noopener">Solid–liquid two-phase flow</a> <span>Irrig. Drain. ’25</span></li>
           <li><a href="https://doi.org/10.1063/5.0243408" target="_blank" rel="noopener">Optimized impeller, experiment</a> <span>Phys. Fluids ’24</span></li>
           <li><a href="https://doi.org/10.47176/jafm.18.9.3428" target="_blank" rel="noopener">Back-turn booster operation</a> <span>JAFM ’25</span></li>
         </ul>
       </div>
-      <div class="topic t3">
-        <h4>Data-driven modeling and optimization</h4>
+      <div class="topic">
+        <h4>Other topics</h4>
         <ul>
-          <li><a href="https://doi.org/10.1063/5.0315426" target="_blank" rel="noopener">CNN–Koopman autoencoder</a> <span>Phys. Fluids ’26</span></li>
-          <li><a href="#under-review">Multi-surrogate pump optimization</a> <span>JAFM, in revision</span></li>
-          <li><a href="#publications">RSM + CFD efficiency optimization</a> <span>JPME, accepted</span></li>
-          <li><a href="https://doi.org/10.4081/jae.2026.2241" target="_blank" rel="noopener">Taguchi smart-farm microclimate</a> <span>J. Agric. Eng. ’26</span></li>
-          <li><a href="#conferences">CNN-KAE OSA index prediction</a> <span>NCFE ’26</span></li>
+          <li><a href="https://doi.org/10.4081/jae.2026.2241" target="_blank" rel="noopener">Smart-farm microclimate, CFD and Taguchi</a> <span>J. Agric. Eng. ’26</span></li>
+          <li><a href="https://doi.org/10.1016/j.medntd.2025.100379" target="_blank" rel="noopener">Additive manufacturing in bone science</a> <span>Med. Nov. Technol. Devices ’25</span></li>
+          <li><a href="https://doi.org/10.1002/pls2.10161" target="_blank" rel="noopener">Natural fiber-reinforced epoxy composites</a> <span>SPE Polym. ’25</span></li>
+          <li><a href="https://doi.org/10.1155/2023/9270064" target="_blank" rel="noopener">Eco-friendly biopolymers</a> <span>J. Nanomater. ’23</span></li>
+          <li><a href="https://doi.org/10.1016/j.jmbbm.2023.106151" target="_blank" rel="noopener">Fiber-reinforced epoxy composites, testing</a> <span>JMBBM ’23</span></li>
         </ul>
       </div>
     </div>
